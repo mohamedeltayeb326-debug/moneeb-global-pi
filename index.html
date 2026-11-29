@@ -61,7 +61,7 @@
                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     <span id="piUsername">Pioneer</span>
                 </span>
-                <button onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 border border-white/15 transition">
+                <button type="button" onclick="toggleLanguage()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5 border border-white/15 transition">
                     <i data-lucide="globe" class="w-3.5 h-3.5 text-gold"></i>
                     <span id="langLabel">English</span>
                 </button>
@@ -106,11 +106,11 @@
                         من أرض السودان إلى الأسواق العالمية. محاصيل تصديرية، معدات، أراضٍ، وعقود تجارية رقمية موثقة.
                     </p>
                     <div class="pt-2 flex gap-2.5">
-                        <button onclick="openActionModal('rfq', 'طلب عرض سعر مخصص (RFQ)')" class="bg-gold text-forest font-bold text-xs px-4 py-2.5 rounded-xl shadow hover:brightness-105 transition flex items-center gap-1.5">
+                        <button type="button" onclick="openActionModal('rfq', 'طلب عرض سعر مخصص (RFQ)')" class="bg-gold text-forest font-bold text-xs px-4 py-2.5 rounded-xl shadow hover:brightness-105 transition flex items-center gap-1.5">
                             <i data-lucide="file-text" class="w-4 h-4"></i>
                             <span data-i18n="btnQuote">طلب عرض سعر RFQ</span>
                         </button>
-                        <button onclick="openActionModal('sell', 'إدراج محصول جديد في السوق')" class="bg-white/15 text-white font-semibold text-xs px-4 py-2.5 rounded-xl border border-white/20 hover:bg-white/25 transition" data-i18n="btnSell">
+                        <button type="button" onclick="openActionModal('sell', 'إدراج محصول جديد في السوق')" class="bg-white/15 text-white font-semibold text-xs px-4 py-2.5 rounded-xl border border-white/20 hover:bg-white/25 transition" data-i18n="btnSell">
                             اعرض محصولك
                         </button>
                     </div>
@@ -122,7 +122,7 @@
             <section>
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="font-bold text-forest text-base" data-i18n="secCategories">أقسام المنظومة</h3>
-                    <button onclick="switchTab('market')" class="text-xs text-agriBlue font-semibold" data-i18n="viewAll">عرض الكل</button>
+                    <button type="button" onclick="switchTab('market')" class="text-xs text-agriBlue font-semibold" data-i18n="viewAll">عرض الكل</button>
                 </div>
                 <div class="grid grid-cols-4 gap-2.5 text-center">
                     <div onclick="filterMarket('crops')" class="bg-white p-3 rounded-xl shadow-sm border border-forest/5 flex flex-col items-center gap-1.5 cursor-pointer hover:border-gold transition">
@@ -156,7 +156,7 @@
             <section>
                 <div class="flex items-center justify-between mb-3">
                     <h3 class="font-bold text-forest text-base" data-i18n="secFeatured">محاصيل ذات أولوية تصديرية</h3>
-                    <button onclick="switchTab('market')" class="text-xs text-forest font-bold underline">10 محاصيل ←</button>
+                    <button type="button" onclick="switchTab('market')" class="text-xs text-forest font-bold underline">10 محاصيل ←</button>
                 </div>
                 <div id="featuredCropsContainer" class="space-y-3"></div>
             </section>
@@ -168,7 +168,7 @@
                         <span class="w-2.5 h-2.5 rounded-full bg-gold animate-pulse"></span>
                         <h3 class="font-bold text-forest text-sm" data-i18n="secBuyers">طلبات شراء نشطة (Buyers Requests)</h3>
                     </div>
-                    <button onclick="openActionModal('rfq', 'إضافة طلب شراء جديد')" class="text-xs text-forest font-bold underline" data-i18n="postRequest">+ أضف طلباً</button>
+                    <button type="button" onclick="openActionModal('rfq', 'إضافة طلب شراء جديد')" class="text-xs text-forest font-bold underline" data-i18n="postRequest">+ أضف طلباً</button>
                 </div>
                 <div class="bg-sand/70 rounded-xl p-3 border border-forest/10 space-y-2">
                     <div class="flex justify-between items-start">
@@ -179,7 +179,7 @@
                     </div>
                     <div class="flex items-center justify-between text-[11px] text-gray-600 pt-1">
                         <span>الدفع: اتفاق رقمي + Pi</span>
-                        <button onclick="openActionModal('rfq', 'تقديم عرض سعر: 40 طن سمسم')" class="text-forest font-bold hover:underline">تقديم عرض سعر ←</button>
+                        <button type="button" onclick="openActionModal('rfq', 'تقديم عرض سعر: 40 طن سمسم')" class="text-forest font-bold hover:underline">تقديم عرض سعر ←</button>
                     </div>
                 </div>
             </section>
@@ -209,10 +209,10 @@
 
             <!-- أزرار التصفية -->
             <div class="flex gap-2 overflow-x-auto hide-scrollbar pb-1">
-                <button onclick="renderMarketList('all')" class="filter-btn bg-forest text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">الكل (13)</button>
-                <button onclick="renderMarketList('crops')" class="filter-btn bg-white text-gray-700 border border-forest/15 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">🌾 المحاصيل (10)</button>
-                <button onclick="renderMarketList('equipment')" class="filter-btn bg-white text-gray-700 border border-forest/15 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">🚜 المعدات</button>
-                <button onclick="renderMarketList('inputs')" class="filter-btn bg-white text-gray-700 border border-forest/15 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">🌱 الأسمدة</button>
+                <button type="button" onclick="renderMarketList('all')" class="filter-btn bg-forest text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">الكل (13)</button>
+                <button type="button" onclick="renderMarketList('crops')" class="filter-btn bg-white text-gray-700 border border-forest/15 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">🌾 المحاصيل (10)</button>
+                <button type="button" onclick="renderMarketList('equipment')" class="filter-btn bg-white text-gray-700 border border-forest/15 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">🚜 المعدات</button>
+                <button type="button" onclick="renderMarketList('inputs')" class="filter-btn bg-white text-gray-700 border border-forest/15 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">🌱 الأسمدة</button>
             </div>
 
             <!-- قائمة المنتجات -->
@@ -239,7 +239,7 @@
                     <p class="text-xs text-gray-600 leading-relaxed">متصلة بقنوات الري الرئيسية، تربة طينية خصبة، صك ملكية موثق، متاحة للإيجار الموسمي أو الشراكة.</p>
                     <div class="pt-2 border-t flex items-center justify-between">
                         <span class="text-xs font-bold text-agriBlue">الاستثمار من: 25,000 Pi</span>
-                        <button onclick="openActionModal('invest', 'معاينة أرض 500 فدان - مشروع الجزيرة')" class="bg-gold text-forest text-xs font-bold px-3.5 py-2 rounded-xl">طلب ملف المشروع</button>
+                        <button type="button" onclick="openActionModal('invest', 'معاينة أرض 500 فدان - مشروع الجزيرة')" class="bg-gold text-forest text-xs font-bold px-3.5 py-2 rounded-xl">طلب ملف المشروع</button>
                     </div>
                 </div>
 
@@ -253,7 +253,7 @@
                     <p class="text-xs text-gray-600 leading-relaxed">رفع نقاوة السمسم إلى 99.9% وتعبئته في أكياس تصديرية مع ترميز QR للتصدير المباشر عبر بورتسودان.</p>
                     <div class="pt-2 border-t flex items-center justify-between">
                         <span class="text-xs font-bold text-agriBlue">حصة الشراكة: 15,000 Pi</span>
-                        <button onclick="openActionModal('invest', 'دراسة مشروع محطة غربلة القضارف')" class="bg-gold text-forest text-xs font-bold px-3.5 py-2 rounded-xl">طلب دراسة الجدوى</button>
+                        <button type="button" onclick="openActionModal('invest', 'دراسة مشروع محطة غربلة القضارف')" class="bg-gold text-forest text-xs font-bold px-3.5 py-2 rounded-xl">طلب دراسة الجدوى</button>
                     </div>
                 </div>
             </div>
@@ -306,11 +306,11 @@
                 </div>
                 <div class="p-4 flex items-center justify-between">
                     <span class="font-semibold text-gray-700">توثيق البائع / المصدر</span>
-                    <button onclick="openActionModal('verify', 'طلب توثيق حساب مزارع / مورد')" class="text-xs font-bold text-forest underline">تقديم مستندات التوثيق</button>
+                    <button type="button" onclick="openActionModal('verify', 'طلب توثيق حساب مزارع / مورد')" class="text-xs font-bold text-forest underline">تقديم مستندات التوثيق</button>
                 </div>
                 <div class="p-4 flex items-center justify-between">
                     <span class="font-semibold text-gray-700">إعادة الاتصال بمحفظة Pi</span>
-                    <button onclick="authenticatePiUser()" class="bg-forest text-white text-xs font-bold px-3 py-1.5 rounded-lg">تحديث الاتصال</button>
+                    <button type="button" onclick="authenticatePiUser()" class="bg-forest text-white text-xs font-bold px-3 py-1.5 rounded-lg">تحديث الاتصال</button>
                 </div>
             </div>
         </div>
@@ -320,23 +320,23 @@
     <!-- 7. شريط التنقل السفلي (5 عناصر تفاعلية) -->
     <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-gray-200 px-2 py-2 z-50 shadow-[0_-4px_12px_rgba(0,0,0,0.04)]">
         <div class="max-w-lg mx-auto grid grid-cols-5 text-center">
-            <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-forest font-bold">
+            <button type="button" onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-forest font-bold">
                 <i data-lucide="home" class="w-5 h-5"></i>
                 <span class="text-[10px]" data-i18n="navHome">الرئيسية</span>
             </button>
-            <button onclick="switchTab('market')" id="nav-market" class="nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-forest transition">
+            <button type="button" onclick="switchTab('market')" id="nav-market" class="nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-forest transition">
                 <i data-lucide="store" class="w-5 h-5"></i>
                 <span class="text-[10px]" data-i18n="navMarket">السوق</span>
             </button>
-            <button onclick="switchTab('invest')" id="nav-invest" class="nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-forest transition">
+            <button type="button" onclick="switchTab('invest')" id="nav-invest" class="nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-forest transition">
                 <i data-lucide="trending-up" class="w-5 h-5"></i>
                 <span class="text-[10px]" data-i18n="navInvest">الاستثمار</span>
             </button>
-            <button onclick="switchTab('orders')" id="nav-orders" class="nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-forest transition relative">
+            <button type="button" onclick="switchTab('orders')" id="nav-orders" class="nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-forest transition relative">
                 <i data-lucide="clipboard-list" class="w-5 h-5"></i>
                 <span class="text-[10px]" data-i18n="navOrders">طلباتي</span>
             </button>
-            <button onclick="switchTab('account')" id="nav-account" class="nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-forest transition">
+            <button type="button" onclick="switchTab('account')" id="nav-account" class="nav-btn flex flex-col items-center gap-1 text-gray-400 hover:text-forest transition">
                 <i data-lucide="user-circle" class="w-5 h-5"></i>
                 <span class="text-[10px]" data-i18n="navAccount">حسابي</span>
             </button>
@@ -348,7 +348,7 @@
         <div class="bg-white w-full max-w-md rounded-2xl p-5 space-y-4">
             <div class="flex items-center justify-between border-b pb-3">
                 <h3 id="modalTitle" class="font-bold text-forest text-base">إنشاء اتفاق رقمي / طلب صفقة</h3>
-                <button onclick="closeModal()" class="p-1 rounded-lg bg-gray-100 text-gray-600">
+                <button type="button" onclick="closeModal()" class="p-1 rounded-lg bg-gray-100 text-gray-600">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -379,7 +379,7 @@
                     </div>
                     <p class="text-[10px] text-gray-500">يتم تسجيل الاتفاق في سجل المنصة وتوليد رمز QR للمتابعة عبر شبكة Pi.</p>
                 </div>
-                <button id="payPiBtn" onclick="startPiAgreementPayment()" class="w-full bg-gold text-forest font-extrabold py-3 rounded-xl shadow hover:brightness-105 transition flex items-center justify-center gap-2">
+                <button id="payPiBtn" type="button" onclick="startPiAgreementPayment()" class="w-full bg-gold text-forest font-extrabold py-3 rounded-xl shadow hover:brightness-105 transition flex items-center justify-center gap-2">
                     <span>تأكيد الاتفاق والدفع عبر Pi (1 Pi)</span>
                 </button>
             </div>
@@ -391,7 +391,7 @@
         <div class="bg-white w-full max-w-sm rounded-2xl p-5 text-center space-y-3 border-2 border-gold">
             <div class="flex justify-between items-center border-b pb-2">
                 <span class="text-xs font-bold text-forest">شهادة تتبع الاتفاق الرقمي</span>
-                <button onclick="document.getElementById('qrModal').classList.add('hidden')" class="p-1 bg-gray-100 rounded-lg">
+                <button type="button" onclick="document.getElementById('qrModal').classList.add('hidden')" class="p-1 bg-gray-100 rounded-lg">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
@@ -432,6 +432,16 @@
             }
         ];
 
+        function refreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (e) {
+                console.warn('Lucide icons skipped:', e);
+            }
+        }
+
         function createProductCard(item) {
             return `
                 <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-forest/10 flex gap-3.5 items-center">
@@ -450,7 +460,7 @@
                         <p class="text-[11px] text-gray-500 mt-0.5">${item.min}</p>
                         <div class="flex items-center justify-between mt-2 pt-2 border-t border-gray-100">
                             <span class="font-english font-bold text-xs text-forest">${item.price}</span>
-                            <button onclick="openActionModal('order', '${item.name}')" class="bg-forest text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-forest/90">
+                            <button type="button" onclick="openActionModal('order', '${item.name}')" class="bg-forest text-white text-xs font-semibold px-3 py-1.5 rounded-lg hover:bg-forest/90">
                                 طلب الصفقة
                             </button>
                         </div>
@@ -460,6 +470,335 @@
         }
 
         function initLists() {
-            // عرض المحاصيل الـ 3 الأولى في الرئيسية
             const featuredEl = document.getElementById('featuredCropsContainer');
-            featuredEl.innerHTML = marketItems.filter(i => i.featured).map(createProductCard).join('');
+            if (featuredEl) {
+                featuredEl.innerHTML = marketItems.filter(i => i.featured).map(createProductCard).join('');
+            }
+            renderMarketList('all');
+            renderOrdersList();
+            refreshIcons();
+        }
+
+        function renderMarketList(category) {
+            const listEl = document.getElementById('fullMarketList');
+            if (!listEl) return;
+            const filtered = category === 'all' ? marketItems : marketItems.filter(i => i.cat === category);
+            listEl.innerHTML = filtered.map(createProductCard).join('');
+            refreshIcons();
+        }
+
+        function filterMarket(cat) {
+            switchTab('market');
+            renderMarketList(cat);
+        }
+
+        function renderOrdersList() {
+            const container = document.getElementById('ordersListContainer');
+            const badge = document.getElementById('ordersCountBadge');
+            if (badge) badge.innerText = `${digitalOrders.length} اتفاقات`;
+            if (!container) return;
+
+            container.innerHTML = digitalOrders.map((ord, idx) => `
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-forest/15 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="font-english text-xs font-bold text-agriBlue">${ord.id}</span>
+                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">${ord.status}</span>
+                    </div>
+                    <h4 class="font-bold text-sm text-gray-900">${ord.product}</h4>
+                    <div class="grid grid-cols-2 gap-2 text-xs text-gray-600 bg-sand/50 p-2.5 rounded-xl">
+                        <div>الكمية: <strong>${ord.quantity}</strong></div>
+                        <div>التسليم: <strong>${ord.location}</strong></div>
+                    </div>
+                    <div class="flex items-center justify-between pt-1">
+                        <span class="text-[10px] text-gray-400 font-english">TX: ${ord.txid.slice(0, 14)}...</span>
+                        <button type="button" onclick="showOrderQR(${idx})" class="bg-agriBlue text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1.5">
+                            <i data-lucide="qr-code" class="w-3.5 h-3.5 text-gold"></i> عرض رمز QR
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            refreshIcons();
+        }
+
+        function showOrderQR(index) {
+            const ord = digitalOrders[index];
+            if (!ord) return;
+            const qrData = encodeURIComponent(`MONEEB-SUDAN-AGRO|ID:${ord.id}|ITEM:${ord.product}|QTY:${ord.quantity}|LOC:${ord.location}|TX:${ord.txid}`);
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&color=164B35&data=${qrData}`;
+            
+            document.getElementById('qrImageContainer').innerHTML = `<img src="${qrUrl}" alt="QR Code" class="rounded-xl border p-2 shadow-sm">`;
+            document.getElementById('qrDetails').innerHTML = `
+                <div><strong>رقم الاتفاق:</strong> ${ord.id}</div>
+                <div><strong>المنتج:</strong> ${ord.product}</div>
+                <div><strong>الكمية:</strong> ${ord.quantity}</div>
+                <div><strong>نقطة التسليم:</strong> ${ord.location}</div>
+                <div><strong>حالة التوثيق:</strong> ${ord.status}</div>
+            `;
+            const modal = document.getElementById('qrModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        // التنقل بين التبويبات السفلية
+        function switchTab(tabName) {
+            const targetTab = document.getElementById('tab-' + tabName);
+            if (!targetTab) return;
+
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            targetTab.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-forest', 'font-bold');
+                btn.classList.add('text-gray-400');
+            });
+            const activeBtn = document.getElementById('nav-' + tabName);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-400');
+                activeBtn.classList.add('text-forest', 'font-bold');
+            }
+            refreshIcons();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // مسار دالة السيرفر في Vercel
+        const BACKEND_PAYMENT_ENDPOINT = '/api/pi-payment';
+        let piUser = null;
+        let currentPiUid = '';
+
+        function copyPiUid() {
+            const uidText = currentPiUid || document.getElementById('accountPiUid')?.innerText?.trim() || '';
+            if (!uidText || uidText === 'لم يتم تسجيل الدخول بعد') {
+                showStatus("يرجى تسجيل الدخول أولاً للحصول على UID الخاص بحسابك.", "warning");
+                return;
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(uidText).catch(() => {});
+            }
+            prompt('انسخ هذا الـ UID الخاص بحسابك لاختبار A2U:', uidText);
+        }
+
+        async function authenticatePiUser() {
+            if (!window.Pi || typeof window.Pi.authenticate !== 'function') return;
+            try {
+                const scopes = ['username', 'payments'];
+                const auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
+                piUser = auth.user;
+                currentPiUid = piUser?.uid || '';
+
+                if (piUser?.username) {
+                    document.getElementById('piUsername').innerText = '@' + piUser.username;
+                    document.getElementById('accountUsername').innerText = '@' + piUser.username;
+                }
+
+                if (currentPiUid) {
+                    const uidBox = document.getElementById('accountPiUid');
+                    if (uidBox) uidBox.innerText = currentPiUid;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(currentPiUid).catch(() => {});
+                    }
+                    prompt('انسخ هذا الـ UID الخاص بحسابك داخل تطبيق Moneeb Crops:', currentPiUid);
+                }
+            } catch (error) {
+                console.error("Pi Auth Error:", error);
+            }
+        }
+
+        async function onIncompletePaymentFound(payment) {
+            if (payment.transaction && payment.transaction.txid) {
+                await callBackend('complete', payment.identifier, payment.transaction.txid);
+            } else if (payment.identifier) {
+                await callBackend('approve', payment.identifier);
+            }
+        }
+
+        async function callBackend(action, paymentId, txid = null) {
+            const response = await fetch(BACKEND_PAYMENT_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action, paymentId, txid })
+            });
+            if (!response.ok) {
+                const errData = await response.json().catch(() => ({}));
+                throw new Error(errData.error || 'Server payment error');
+            }
+            return await response.json();
+        }
+
+        function saveNewAgreement(product, quantity, location, txid) {
+            const newOrder = {
+                id: 'AGR-2026-' + Math.floor(1000 + Math.random() * 9000),
+                product,
+                quantity: quantity + ' طن / وحدة',
+                location,
+                date: new Date().toISOString().split('T')[0],
+                status: 'موثق عبر Pi Network',
+                txid
+            };
+            digitalOrders.unshift(newOrder);
+            renderOrdersList();
+            switchTab('orders');
+        }
+
+        async function startPiAgreementPayment() {
+            const product = document.getElementById('modalProduct').value;
+            const quantity = document.getElementById('modalQuantity').value;
+            const location = document.getElementById('modalLocation').value;
+
+            if (!window.Pi || typeof window.Pi.createPayment !== 'function') {
+                // محاكاة في المتصفح العادي لمعاينة توليد الاتفاق ورمز QR
+                closeModal();
+                saveNewAgreement(product, quantity, location, 'demo_tx_' + Date.now());
+                showStatus("✅ تم إنشاء الاتفاق الرقمي وتوليد رمز QR (وضع المعاينة).", "success");
+                return;
+            }
+
+            const btn = document.getElementById('payPiBtn');
+            btn.disabled = true;
+            btn.innerText = "جاري الاتصال بمحفظة Pi...";
+
+            try {
+                if (!piUser) await authenticatePiUser();
+
+                window.Pi.createPayment({
+                    amount: 1.0,
+                    memo: `Sudan Agro Agreement: ${product} (${quantity})`,
+                    metadata: { platform: "MONEEB GLOBAL Sudan Agro", product, quantity, location }
+                }, {
+                    onReadyForServerApproval: async function(paymentId) {
+                        showStatus("جاري اعتماد المعاملة من السيرفر...", "info");
+                        await callBackend('approve', paymentId);
+                    },
+                    onReadyForServerCompletion: async function(paymentId, txid) {
+                        showStatus("جاري تأكيد التسجيل على البلوكشين...", "info");
+                        await callBackend('complete', paymentId, txid);
+                        closeModal();
+                        saveNewAgreement(product, quantity, location, txid);
+                        showStatus("✅ تم توثيق الاتفاق بنجاح على Pi Network!", "success");
+                    },
+                    onCancel: function() {
+                        closeModal();
+                        showStatus("تم إلغاء عملية الدفع.", "warning");
+                    },
+                    onError: function(error) {
+                        closeModal();
+                        showStatus("حدث خطأ أثناء الدفع: " + (error?.message || error), "error");
+                    }
+                });
+            } catch (err) {
+                showStatus("تعذر بدء الدفع: " + (err?.message || err), "error");
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "تأكيد الاتفاق والدفع عبر Pi (1 Pi)";
+            }
+        }
+
+        function showStatus(msg, type) {
+            const toast = document.getElementById('statusToast');
+            if (!toast) return;
+            toast.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-800', 'border-emerald-200', 'bg-amber-50', 'text-amber-800', 'border-amber-200', 'bg-red-50', 'text-red-800', 'border-red-200');
+            if (type === 'success') toast.classList.add('bg-emerald-50', 'text-emerald-800', 'border-emerald-200');
+            else if (type === 'error') toast.classList.add('bg-red-50', 'text-red-800', 'border-red-200');
+            else toast.classList.add('bg-amber-50', 'text-amber-800', 'border-amber-200');
+            toast.innerText = msg;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let currentLang = 'ar';
+        const translations = {
+            en: {
+                brandSub: "SUDAN AGRO • Digital Marketplace",
+                sesameTicker: "White Sesame (Gadarif): <strong class='text-gold'>420 Pi</strong> / Qantar",
+                gumTicker: "Gum Arabic (Hashab): <strong class='text-gold'>680 Pi</strong> / Qantar",
+                searchPlaceholder: "Search sesame, gum arabic, equipment, farmland...",
+                piBadge: "Powered by Pi Network Ecosystem",
+                heroTitle: "Sudan's Digital Agricultural Marketplace",
+                heroDesc: "From Sudan's Farms to Global Markets. Export crops, machinery, farmland, and verified digital trade agreements.",
+                btnQuote: "Request Quote (RFQ)",
+                btnSell: "List Your Crop",
+                secCategories: "Ecosystem Sectors",
+                viewAll: "View All",
+                catCrops: "Crops",
+                catEquip: "Equipment",
+                catInputs: "Fertilizers",
+                catLand: "Farmland",
+                secFeatured: "Priority Export Crops",
+                secBuyers: "Active Buyers Requests",
+                postRequest: "+ Post Request",
+                web3Title: "Digital Trade Agreements & QR",
+                web3Desc: "Every deal is documented with a digital agreement specifying quantity, quality, and delivery, plus a QR traceability code.",
+                navHome: "Home",
+                navMarket: "Market",
+                navInvest: "Invest",
+                navOrders: "Orders",
+                navAccount: "Account"
+            }
+        };
+
+        const arTexts = {};
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            arTexts[el.getAttribute('data-i18n')] = el.innerHTML;
+        });
+
+        function toggleLanguage() {
+            const html = document.documentElement;
+            const body = document.body;
+            const langLabel = document.getElementById('langLabel');
+
+            if (currentLang === 'ar') {
+                currentLang = 'en';
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                body.classList.remove('font-arabic');
+                body.classList.add('font-english');
+                langLabel.innerText = 'عربي';
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (translations.en[key]) el.innerHTML = translations.en[key];
+                });
+                document.querySelector('[data-i18n-placeholder]').placeholder = translations.en.searchPlaceholder;
+            } else {
+                currentLang = 'ar';
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                body.classList.remove('font-english');
+                body.classList.add('font-arabic');
+                langLabel.innerText = 'English';
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (arTexts[key]) el.innerHTML = arTexts[key];
+                });
+                document.querySelector('[data-i18n-placeholder]').placeholder = "ابحث عن سمسم، صمغ عربي، معدات، أراضٍ...";
+            }
+            refreshIcons();
+        }
+
+        function openActionModal(type, productName = '') {
+            const modal = document.getElementById('actionModal');
+            const input = document.getElementById('modalProduct');
+            if (productName) input.value = productName;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            refreshIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('actionModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initLists();
+            try {
+                if (window.Pi && typeof window.Pi.init === 'function') {
+                    window.Pi.init({ version: "2.0", sandbox: false });
+                    authenticatePiUser();
+                }
+            } catch (err) {
+                console.warn("Pi SDK init skipped outside Pi Browser:", err);
+            }
+        });
+    </script>
+</body>
+</html>
