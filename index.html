@@ -581,7 +581,7 @@
         async function authenticatePiUser() {
             if (!window.Pi || typeof window.Pi.authenticate !== 'function') return;
             try {
-                const scopes = ['username', 'payments'];
+                const scopes = ['username', 'payments', 'wallet_address'];
                 const auth = await window.Pi.authenticate(scopes, onIncompletePaymentFound);
                 piUser = auth.user;
                 currentPiUid = piUser?.uid || '';
