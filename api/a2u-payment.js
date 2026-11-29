@@ -13,8 +13,42 @@ module.exports = async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const { uid, recipient, amount, memo } = body;
+    const action = (body.action || 'create').toLowerCase();
 
+    if (action === 'complete') {
+      const paymentId = body.paymentId || body.payment_id || body.identifier;
+      const txid = body.txid || body.transactionId || body.transaction_id;
+
+      if (!paymentId || !txid) {
+        return res.status(400).json({
+          success: false,
+          error: 'paymentId and txid are required for complete action'
+        });
+      }
+
+      const piResponse = await fetch(
+        `https://api.minepi.com/v2/payments/${encodeURIComponent(paymentId)}/complete`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Key ${PI_API_KEY}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ txid })
+        }
+      );
+
+      const data = await piResponse.json().catch(() => ({}));
+      return res.status(piResponse.status).json({
+        success: piResponse.ok,
+        action: 'complete',
+        paymentId,
+        txid,
+        piApiResponse: data
+      });
+    }
+
+    const { uid, recipient, amount, memo } = body;
     if (!uid) {
       return res.status(400).json({ success: false, error: 'uid is required' });
     }
@@ -39,7 +73,7 @@ module.exports = async function handler(req, res) {
     return res.status(piResponse.status).json({
       success: piResponse.ok,
       action: 'create',
-      recipient,
+      recipient: recipient || '',
       amount: Number(amount) || 0.01,
       piApiResponse: data
     });
