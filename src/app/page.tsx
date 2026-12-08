@@ -20,6 +20,7 @@ export default function Home() {
           <a href="/equipment" style={{ background: "#fff", color: "#16a34a", padding: "8px 14px", borderRadius: 8, textDecoration: "none", margin: 4, display: "inline-block" }}>المعدات</a>
           <a href="/lands" style={{ background: "#fff", color: "#16a34a", padding: "8px 14px", borderRadius: 8, textDecoration: "none", margin: 4, display: "inline-block" }}>الأراضي</a>
           <a href="/order" style={{ background: "#facc15", color: "#000", padding: "8px 14px", borderRadius: 8, textDecoration: "none", margin: 4, display: "inline-block" }}>اطلب الآن</a>
+          <a href="/track" style={{ background: "#16a34a", color: "#fff", padding: "10px 18px", borderRadius: "8px", textDecoration: "none" }}>📦 تتبع شحنتك</a>
         </div>
       </div>
       <h2 style={{ textAlign: "center", marginTop: 24 }}>محاصيل السودان التصديرية</h2>
