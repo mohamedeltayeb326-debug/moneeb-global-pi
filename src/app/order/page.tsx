@@ -29,7 +29,7 @@ export default function OrderPage() {
   const [qty, setQty] = useState("1");
   const send = () => {
     const msg = "مرحبا سودان أغرو - MONEEB GLOBAL - أريد طلب: " + productName + " - الكمية: " + qty + " - الاسم: " + name + " - واتساب: " + phone;
-    window.open("https://wa.me/249000000000?text=" + encodeURIComponent(msg), "_blank");
+    window.open(`https://wa.me/905550654473?text=${encodeURIComponent(msg)}`, "_blank");
   };
   return (
     <main dir="rtl" style={{ padding: 20, fontFamily: "Arial", maxWidth: 500, margin: "0 auto" }}>
