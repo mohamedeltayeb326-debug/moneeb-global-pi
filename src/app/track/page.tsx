@@ -17,12 +17,6 @@ const STAGES = [
   { title: "شحن دولي", desc: "شحنتك اتشحنت وهي في طريقها للميناء العالمي" },
 ];
 
-const ESCROW_LABELS: any = {
-  agreement: "30% عند الاتفاق",
-  shipping: "40% عند الشحن من بورسودان",
-  delivery: "30% عند الوصول",
-};
-
 function TrackPageContent() {
   const searchParams = useSearchParams();
   const code = searchParams.get("code") || "";
@@ -82,21 +76,29 @@ function TrackPageContent() {
         <p style={{ color: "#666", margin: 0 }}>المرحلة الحالية</p>
         <h2 style={{ color: "#16a34a", margin: "10px 0" }}>{STAGES[currentStage]?.title}</h2>
         <p>{STAGES[currentStage]?.desc}</p>
+        <p style={{ color: "#666", fontSize: "14px", marginTop: "10px" }}>نتابع شحنتك معاك خطوة بخطوة، ونبلغك بأي جديد</p>
       </div>
 
-      <div style={{ background: "#fffbeb", border: "1px solid #f59e0b", borderRadius: "12px", padding: "20px", marginTop: "20px" }}>
-        <h3 style={{ textAlign: "center", marginTop: 0 }}>🔒 الضمان Escrow - 30% / 40% / 30%</h3>
-        <p style={{ textAlign: "center", color: "#666", fontSize: "14px" }}>فلوسك محجوزة عندنا، وما بتتحول للبائع إلا بعد ما تأكد الاستلام في كل مرحلة</p>
-        {escrow.length === 0 && <p style={{ textAlign: "center" }}>لا توجد دفعات ضمان لهذه الشحنة بعد</p>}
-        {escrow.map((e: any) => (
-          <div key={e.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px", background: "#fff", border: "1px solid #eee", borderRadius: "8px", marginBottom: "8px" }}>
-            <span>{ESCROW_LABELS[e.stage] || e.stage} - {e.percent}%</span>
-            <span style={{ fontWeight: "bold", color: e.status === "released" ? "#16a34a" : "#b45309" }}>
-              {e.status === "released" ? "تم التحويل ✓" : e.status === "refunded" ? "تم الاسترجاع" : "محجوز 🔒"}
-            </span>
-          </div>
-        ))}
+      <div style={{ background: "#eff6ff", border: "1px solid #3b82f6", borderRadius: "12px", padding: "20px", marginTop: "20px", textAlign: "center" }}>
+        <h3 style={{ marginTop: 0 }}>🤝 التتبع للاطمئنان</h3>
+        <p style={{ color: "#444", fontSize: "15px" }}>هدف التتبع هنا إنك تكون مطمن على شحنتك، وتشوفها وين وصلت، من غير أي ضغط بمواعيد ثابتة</p>
+        <p style={{ color: "#666", fontSize: "14px" }}>لو حصل أي تأخير أو تغيير، بنبلغك ونتفق معاك على الحل المناسب</p>
       </div>
+
+      {escrow.length > 0 && (
+        <div style={{ background: "#fffbeb", border: "1px solid #f59e0b", borderRadius: "12px", padding: "20px", marginTop: "20px" }}>
+          <h3 style={{ textAlign: "center", marginTop: 0 }}>الدفع على مراحل - حسب الاتفاق</h3>
+          <p style={{ textAlign: "center", color: "#666", fontSize: "14px" }}>الدفع بيتم على مراحل حسب ما اتفقنا، والضمان الكامل اختياري للي يطلبه</p>
+          {escrow.map((e: any) => (
+            <div key={e.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px", background: "#fff", border: "1px solid #eee", borderRadius: "8px", marginBottom: "8px" }}>
+              <span>{e.stage === "agreement" ? "30% عند الاتفاق" : e.stage === "shipping" ? "40% عند الشحن من بورسودان" : "30% عند الوصول"} - {e.percent}%</span>
+              <span style={{ fontWeight: "bold", color: e.status === "released" ? "#16a34a" : "#b45309" }}>
+                {e.status === "released" ? "تم ✓" : e.status === "refunded" ? "تم الاسترجاع" : "حسب الاتفاق"}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div style={{ marginTop: "20px" }}>
         {STAGES.map((stage, index) => {
