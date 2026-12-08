@@ -12,7 +12,7 @@ export default function EquipmentPage() {
         <p style={{ fontSize: '17px', color: '#555' }}>معدات أصلية مع ضمان، توصيل من بورتسودان إلى كل ولايات السودان</p>
       </header>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '20px' }}>
         {items.map((p) => (
           <div key={p.id} style={{ border: '1px solid #e5e5e5', borderRadius: '12px', overflow: 'hidden', background: '#fff', boxShadow: '0 2px 8px rgba(0,0,0,0.08)' }}>
             <div style={{ height: '180px', overflow: 'hidden', background: '#f3f3f3', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#999' }}>
