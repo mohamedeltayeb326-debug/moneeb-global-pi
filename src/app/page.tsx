@@ -23,6 +23,8 @@ export default function Home() {
           <a href="/track" style={{ background: "#16a34a", color: "#fff", padding: "10px 18px", borderRadius: "8px", textDecoration: "none" }}>📦 تتبع شحنتك</a>
         </div>
       </div>
+      <a href={"https://wa.me/905550654473?text=" + encodeURIComponent("أريد عرض منتج على موقع سودان أغرو\n\nاسمي:\nنوع المنتج: محصول / معدات / سماد / أرض\nاسم المنتج:\nالكمية المتوفرة:\nالسعر:\nالمدينة:\nصور المنتج:")} target="_blank" style={{ display: "block", textAlign: "center", background: "#f59e0b", color: "#fff", padding: 14, borderRadius: 8, marginTop: 12, fontWeight: "bold", textDecoration: "none" }}>اعرض منتجك - للتجار والمزارعين</a>
+<section style={{ padding: 20, background: "#f0fdf4", borderRadius: 12, marginTop: 16 }}><h2>الأسعار اليوم</h2><p>آخر تحديث: اليوم</p><p>سمسم أبيض: ___ دولار / طن</p><p>سمسم أحمر: ___ دولار / طن</p><p>صمغ عربي: ___ دولار / طن</p><p>كركدي: ___ دولار / طن</p><p>فول سوداني: ___ دولار / طن</p></section>
       <h2 style={{ textAlign: "center", marginTop: 24 }}>محاصيل السودان التصديرية</h2>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16, marginTop: 12 }}>
         {crops.map((c) => (
