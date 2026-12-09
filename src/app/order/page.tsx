@@ -16,7 +16,7 @@ function OrderForm() {
   const isValid = name.trim() !== '' && phone.trim().length >= 9 && qty.trim() !== '' && Number(qty) > 0;
   const send = async () => {
     if (!isValid) { alert('من فضلك أكمل كل الخانات: الاسم + رقم الواتساب + الكمية'); return; }
-    await supabase.from('orders').insert([{ product: productName, quantity: Number(qty), unit: unit, customer_name: name, customer_phone: phone, customer_city: '', notes: '', whatsapp_sent: true }]);
+    await supabase.from('customer_orders').insert([{ product: productName, quantity: Number(qty), unit: unit, customer_name: name, customer_phone: phone, customer_city: '', notes: '', whatsapp_sent: true }]);
     const msg = `طلب جديد من موقع سودان أجرو\n\nالمنتج: ${productName}\nالكمية: ${qty} ${unit}\nاسم الزبون: ${name}\nرقم الزبون: ${phone}`;
     window.open(`https://wa.me/905550654473?text=${encodeURIComponent(msg)}`, '_blank');
   };
