@@ -22,9 +22,64 @@ export default function Home() {
           <a href="/order" style={{ background: "#facc15", color: "#000", padding: "8px 14px", borderRadius: 8, textDecoration: "none", margin: 4, display: "inline-block" }}>اطلب الآن</a>
           <a href="/track" style={{ background: "#16a34a", color: "#fff", padding: "10px 18px", borderRadius: "8px", textDecoration: "none" }}>📦 تتبع شحنتك</a>
         </div>
+{/* شريط الأسعار المتحرك - أعلى قسم الأسعار */}
+<div style={{ background: "#1a5c2a", color: "#fff", overflow: "hidden", padding: "10px 0", position: "sticky", top: 0, zIndex: 100 }}>
+  <style>{`
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    .marquee-track {
+      display: flex;
+      gap: 40px;
+      whiteSpace: nowrap;
+      animation: marquee 25s linear infinite;
+      width: max-content;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+  `}</style>
+  <div style={{ display: "flex", alignItems: "center", gap: 12, paddingRight: 16 }}>
+    <span style={{ background: "#fff", color: "#1a5c2a", padding: "4px 12px", borderRadius: 20, fontSize: 13, fontWeight: "bold", whiteSpace: "nowrap" }}>🌾 الأسعار اليوم</span>
+    <div className="marquee-track">
+      {[
+        { name: "سمسم أبيض", price: "___" },
+        { name: "سمسم أحمر", price: "___" },
+        { name: "صمغ عربي", price: "___" },
+        { name: "كركدي", price: "___" },
+        { name: "فول سوداني", price: "___" },
+        { name: "سمسم أبيض", price: "___" },
+        { name: "سمسم أحمر", price: "___" },
+        { name: "صمغ عربي", price: "___" },
+        { name: "كركدي", price: "___" },
+        { name: "فول سوداني", price: "___" },
+      ].map((item, i) => (
+        <span key={i} style={{ fontSize: 15, whiteSpace: "nowrap" }}>
+          <b>{item.name}:</b> <span style={{ color: "#ffeb3b", fontWeight: "bold" }}>{item.price} دولار / طن</span>
+          <span style={{ marginRight: 40, color: "#a5d6a7" }}>•</span>
+        </span>
+      ))}
+    </div>
+  </div>
+</div>
+
+{/* كروت الأسعار */}
+<div style={{ padding: "24px 20px", background: "#f8f9fa" }}>
+  <div style={{ maxWidth: 900, margin: "0 auto", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: 16 }}>
+    {[
+      { name: "سمسم أبيض", price: "___", emoji: "🌱" },
+      { name: "سمسم أحمر", price: "___", emoji: "🟤" },
+      { name: "صمغ عربي", price: "___", emoji: "🌳" },
+      { name: "كركدي", price: "___", emoji: "🌺" },
+      { name: "فول سوداني", price: "___", emoji: "🥜" },
+    ].map((item) => (
+      <div key={item.name} style={{ background: "#fff", border: "1px solid #e0e0e0", borderRadius: 12, padding: 20, textAlign: "center" }}>
+        <div style={{ fontSize: 32 }}>{item.emoji}</div>
+        <h3 style={{ margin: "10px 0 5px" }}>{item.name}</h3>
+        <div style={{ fontSize: 24, fontWeight: "bold", color: "#1a5c2a", margin: "10px 0" }}>{item.price} <span style={{ fontSize: 13, fontWeight: "normal", color: "#666" }}>دولار / طن</span></div>
       </div>
-      <a href={"https://wa.me/905550654473?text=" + encodeURIComponent("أريد عرض منتج على موقع سودان أغرو\n\nاسمي:\nنوع المنتج: محصول / معدات / سماد / أرض\nاسم المنتج:\nالكمية المتوفرة:\nالسعر:\nالمدينة:\nصور المنتج:")} target="_blank" style={{ display: "block", textAlign: "center", background: "#f59e0b", color: "#fff", padding: 14, borderRadius: 8, marginTop: 12, fontWeight: "bold", textDecoration: "none" }}>اعرض منتجك - للتجار والمزارعين</a>
-<section style={{ padding: 20, background: "#f0fdf4", borderRadius: 12, marginTop: 16 }}><h2>الأسعار اليوم</h2><p>آخر تحديث: اليوم</p><p>سمسم أبيض: ___ دولار / طن</p><p>سمسم أحمر: ___ دولار / طن</p><p>صمغ عربي: ___ دولار / طن</p><p>كركدي: ___ دولار / طن</p><p>فول سوداني: ___ دولار / طن</p></section>
+    ))}
+  </div>
+</div>
       <h2 style={{ textAlign: "center", marginTop: 24 }}>محاصيل السودان التصديرية</h2>
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 16, marginTop: 12 }}>
         {crops.map((c) => (
