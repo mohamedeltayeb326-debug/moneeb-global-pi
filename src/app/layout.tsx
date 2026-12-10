@@ -2,8 +2,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ar" dir="rtl">
       <body style={{ margin: 0, fontFamily: "sans-serif" }}>
-        <header style={{ background: "#1a5c2a", color: "white", padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <div style={{ fontWeight: "bold", fontSize: 16 }}>🌾 MONEEB GLOBAL - سودان أجرو</div>
+              <header style={{ background: "#1a5c2a", color: "white", padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <img src="/logo-leaf.jpg" alt="Sudan Agro" style={{ height: 38, width: 38, borderRadius: 8, objectFit: "cover" }} />
+        <span style={{ fontWeight: "bold" }}>MONEEB GLOBAL - سودان أجرو</span>
+      </div>
           <details style={{ position: "relative" }}>
             <summary style={{ cursor: "pointer", fontSize: 22, listStyle: "none" }}>☰</summary>
             <div style={{ position: "absolute", left: 0, top: 48, background: "white", color: "black", width: 280, borderRadius: 12, boxShadow: "0 4px 16px rgba(0,0,0,0.2)", padding: "12px 0", zIndex: 100, maxHeight: "80vh", overflowY: "auto" }}>
