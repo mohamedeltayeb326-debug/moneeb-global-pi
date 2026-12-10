@@ -1,119 +1,35 @@
-"use client";
+const crops = [
+  { id: "red-sesame", name: "سمسم أحمر", desc: "سمسم أحمر سوداني عالي الجودة، للتصدير والطحينة والحلويات.", img: "/red-sesame.jpg" },
+  { id: "white-sesame", name: "سمسم أبيض", desc: "سمسم أبيض نقي، مطلوب في أسواق الخليج وآسيا.", img: "/white-sesame.jpg" },
+  { id: "gum-arabic", name: "صمغ عربي", desc: "صمغ عربي سوداني أصلي، من أفضل الأنواع في العالم.", img: "/gum-arabic.jpg" },
+  { id: "peanuts", name: "فول سوداني", desc: "فول سوداني سوداني، حبة كبيرة وطعم ممتاز.", img: "/peanuts.jpg" },
+  { id: "baobab", name: "تبلدي", desc: "تبلدي سوداني طبيعي، غني بالفيتامينات والألياف.", img: "/baobab.jpg" },
+];
 
 export default function Home() {
-  const prices = [
-    { name: "سمسم أبيض", price: "___", emoji: "🌱", key: "white-sesame" },
-    { name: "سمسم أحمر", price: "___", emoji: "🟤", key: "red-sesame" },
-    { name: "صمغ عربي", price: "___", emoji: "🌳", key: "gum-arabic" },
-    { name: "كركدي", price: "___", emoji: "🌺", key: "hibiscus" },
-    { name: "فول سوداني", price: "___", emoji: "🥜", key: "peanuts" },
-  ];
-
-  const crops = [
-    { name: "سمسم أبيض", desc: "سمسم سوداني فاخر عالي الجودة للتصدير", key: "white-sesame", emoji: "🌱" },
-    { name: "سمسم أحمر", desc: "سمسم أحمر طبيعي بجودة ممتازة", key: "red-sesame", emoji: "🟤" },
-    { name: "صمغ عربي", desc: "أجود أنواع الصمغ العربي من السودان", key: "gum-arabic", emoji: "🌳" },
-    { name: "كركدي", desc: "كركدي سوداني أحمر طبيعي 100%", key: "hibiscus", emoji: "🌺" },
-    { name: "فول سوداني", desc: "فول سوداني ممتاز للتصنيع والتصدير", key: "peanuts", emoji: "🥜" },
-    { name: "تبلدي / قنقليز", desc: "مسحوق التبلدي الطبيعي الغني بالفيتامينات", key: "baobab", emoji: "🍈" },
-    { name: "عدسية / لوبيا", desc: "عدسية سودانية عالية الجودة", key: "adasia", emoji: "🫘" },
-    { name: "سنا مكي", desc: "سنا مكي طبيعي للتصدير", key: "senna", emoji: "🌿" },
-    { name: "ليمون مجفف", desc: "ليمون مجفف طبيعي", key: "dried-lemon", emoji: "🍋" },
-  ];
-
   return (
-    <div style={{ fontFamily: "sans-serif", direction: "rtl", background: "#fbfdfb", color: "#1a1a1a" }}>
-
-      <div style={{ background: "#0f3d1e", color: "#fff", overflow: "hidden", padding: "9px 0", position: "sticky", top: 0, zIndex: 50 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12, paddingRight: 16 }}>
-          <span style={{ background: "#ffeb3b", color: "#0f3d1e", padding: "5px 14px", borderRadius: 999, fontSize: 13, fontWeight: "bold", whiteSpace: "nowrap" }}>
-            🌾 الأسعار اليوم
-          </span>
-          <div className="marquee-track">
-            {[...prices, ...prices].map((item, i) => (
-              <span key={i} style={{ fontSize: 14, whiteSpace: "nowrap" }}>
-                <b>{item.name}:</b> <span style={{ color: "#ffeb3b", fontWeight: "bold" }}>{item.price} دولار / طن</span>
-                <span style={{ marginRight: 36, color: "#7fb685" }}>•</span>
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      <section style={{ maxWidth: 1100, margin: "14px auto 0", padding: "0 20px" }}>
-        <div style={{ background: "linear-gradient(135deg, #0f3d1e 0%, #1a6b33 60%, #2e9e4f 100%)", borderRadius: 24, padding: "48px 28px", color: "#fff", textAlign: "center", position: "relative", overflow: "hidden" }}>
-          <span style={{ position: "absolute", top: 20, right: 30, fontSize: 80, opacity: 0.15 }}>🌾</span>
-          <span style={{ position: "absolute", bottom: 10, left: 30, fontSize: 60, opacity: 0.15 }}>🌍</span>
-          <span style={{ background: "rgba(255,255,255,0.18)", padding: "6px 14px", borderRadius: 999, fontSize: 13, fontWeight: "bold" }}>✦ من المزارع السودانية مباشرة إلى العالم</span>
-          <h1 style={{ fontSize: 42, margin: "18px 0 10px", lineHeight: 1.2 }}>محاصيل سودانية أصلية<br />بجودة تصدير عالمية</h1>
-          <p style={{ fontSize: 17, maxWidth: 680, margin: "0 auto 24px", lineHeight: 1.9, color: "#e6f4ea" }}>
-            سمسم، صمغ عربي، كركدي، فول سوداني وأكثر — فحص جودة، تتبع كامل من المزرعة إلى ميناء بورسودان، ودفع على مراحل.
-          </p>
-          <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
-            <a href="/order" style={{ background: "#ffeb3b", color: "#0f3d1e", padding: "14px 30px", borderRadius: 999, textDecoration: "none", fontWeight: "bold", fontSize: 16 }}>اطلب محصولك الآن</a>
-            <a href="https://wa.me/905550654473" target="_blank" style={{ background: "#fff", color: "#0f3d1e", padding: "14px 28px", borderRadius: 999, textDecoration: "none", fontWeight: "bold", fontSize: 16 }}>💬 واتساب مباشر</a>
-          </div>
-          <div style={{ display: "flex", gap: 20, justifyContent: "center", marginTop: 28, flexWrap: "wrap", fontSize: 14, color: "#d6ecd9" }}>
-            <span>✅ فحص جودة قبل الشحن</span>
-            <span>📦 تتبع من المزرعة إلى بورسودان</span>
-            <span>🤝 دفع 30% / 40% / 30%</span>
-          </div>
+    <div>
+      <section style={{ background: "linear-gradient(135deg, #1a5c2a, #2d7a3a)", color: "white", textAlign: "center", padding: "50px 16px" }}>
+        <h1 style={{ fontSize: 32, margin: "0 0 12px" }}>محاصيل سودانية أصلية</h1>
+        <p style={{ fontSize: 18, margin: "0 0 24px" }}>بجودة تصدير عالمية - من المزرعة إلى بورسودان للعالم</p>
+        <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+          <a href="/order" style={{ background: "white", color: "#1a5c2a", padding: "12px 24px", borderRadius: 8, fontWeight: "bold", textDecoration: "none" }}>اطلب محصولك الآن</a>
+          <a href="https://wa.me/905550654473" style={{ background: "#25D366", color: "white", padding: "12px 24px", borderRadius: 8, fontWeight: "bold", textDecoration: "none" }}>واتساب مباشر</a>
         </div>
       </section>
-
-      <section style={{ maxWidth: 1100, margin: "0 auto", padding: "36px 20px 10px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
-          <div>
-            <h2 style={{ margin: 0, fontSize: 26, color: "#0f3d1e" }}>💰 الأسعار اليوم</h2>
-            <p style={{ margin: "6px 0 0", color: "#777", fontSize: 14 }}>الأسعار قابلة للتغيير حسب السوق والجودة والكمية</p>
-          </div>
-          <span style={{ background: "#e8f5e9", color: "#2e7d32", padding: "7px 14px", borderRadius: 999, fontSize: 13, fontWeight: "bold" }}>آخر تحديث: اليوم</span>
-        </div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(190px, 1fr))", gap: 14 }}>
-          {prices.map((item) => (
-            <div key={item.key} style={{ background: "#fff", border: "1px solid #eee", borderRadius: 18, padding: "22px 16px", textAlign: "center", boxShadow: "0 4px 16px rgba(0,0,0,0.04)" }}>
-              <div style={{ width: 52, height: 52, background: "#f0f7f0", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 26, margin: "0 auto" }}>{item.emoji}</div>
-              <h3 style={{ margin: "12px 0 4px", fontSize: 17 }}>{item.name}</h3>
-              <div style={{ fontSize: 22, fontWeight: "bold", color: "#0f3d1e", margin: "8px 0" }}>{item.price} <span style={{ fontSize: 12, fontWeight: "normal", color: "#888" }}>دولار / طن</span></div>
-              <a href={`/order?product=${item.key}`} style={{ display: "block", background: "#0f3d1e", color: "#fff", padding: "9px", borderRadius: 999, textDecoration: "none", fontSize: 14, fontWeight: "bold" }}>اطلب الآن</a>
+            <section style={{ padding: "30px 16px", maxWidth: 1100, margin: "0 auto" }}>
+        <h2 style={{ textAlign: "center", fontSize: 26, margin: "0 0 24px" }}>محاصيلنا الرئيسية</h2>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(250px, 1fr))", gap: 20 }}>
+          {crops.map((item) => (
+            <div key={item.id} style={{ background: "white", borderRadius: 12, overflow: "hidden", boxShadow: "0 4px 20px rgba(0,0,0,0.1)", textAlign: "center", paddingBottom: 16 }}>
+              <img src={item.img} alt={item.name} style={{ width: "100%", height: 200, objectFit: "cover" }} />
+              <h3 style={{ fontSize: 20, margin: "14px 0 8px" }}>{item.name}</h3>
+              <p style={{ color: "#555", fontSize: 14, padding: "0 14px", minHeight: 40 }}>{item.desc}</p>
+              <a href={`/order?product=${item.id}`} style={{ display: "inline-block", background: "#1a5c2a", color: "white", padding: "10px 22px", borderRadius: 8, fontWeight: "bold", textDecoration: "none", marginTop: 8 }}>اطلب الآن</a>
             </div>
           ))}
         </div>
       </section>
-
-      <section style={{ maxWidth: 1100, margin: "0 auto", padding: "36px 20px" }}>
-        <h2 style={{ textAlign: "center", fontSize: 28, color: "#0f3d1e", margin: "0 0 8px" }}>محاصيلنا السودانية</h2>
-        <p style={{ textAlign: "center", color: "#777", margin: "0 0 20px" }}>كل المحاصيل السودانية للتصدير - جودة مضمونة من المزارع مباشرة</p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 14 }}>
-          {crops.map((c) => (
-            <div key={c.key} style={{ background: "#fff", border: "1px solid #eee", borderRadius: 18, padding: 20, display: "flex", gap: 14, alignItems: "flex-start" }}>
-              <span style={{ fontSize: 30, background: "#f0f7f0", width: 52, height: 52, borderRadius: 14, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{c.emoji}</span>
-              <div>
-                <h3 style={{ margin: "0 0 6px", fontSize: 17 }}>{c.name}</h3>
-                <p style={{ margin: 0, color: "#777", fontSize: 14, lineHeight: 1.6 }}>{c.desc}</p>
-                <a href={`/order?product=${c.key}`} style={{ display: "inline-block", marginTop: 10, color: "#0f3d1e", fontWeight: "bold", fontSize: 14, textDecoration: "none" }}>اطلب الآن →</a>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section style={{ maxWidth: 1100, margin: "0 auto", padding: "0 20px 36px" }}>
-        <div style={{ background: "#0f3d1e", borderRadius: 24, padding: "32px 24px", color: "#fff", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 20, textAlign: "center" }}>
-          <div><div style={{ fontSize: 28 }}>✅</div><h4 style={{ margin: "10px 0 6px" }}>جودة مضمونة</h4><p style={{ margin: 0, color: "#c8e6c9", fontSize: 14 }}>فحص جودة قبل الشحن</p></div>
-          <div><div style={{ fontSize: 28 }}>📦</div><h4 style={{ margin: "10px 0 6px" }}>تتبع كامل</h4><p style={{ margin: 0, color: "#c8e6c9", fontSize: 14 }}>من المزرعة إلى بورسودان</p></div>
-          <div><div style={{ fontSize: 28 }}>🤝</div><h4 style={{ margin: "10px 0 6px" }}>دفع على مراحل</h4><p style={{ margin: 0, color: "#c8e6c9", fontSize: 14 }}>30% / 40% / 30% حسب الاتفاق</p></div>
-          <div><div style={{ fontSize: 28 }}>💬</div><h4 style={{ margin: "10px 0 6px" }}>تواصل مباشر</h4><p style={{ margin: 0, color: "#c8e6c9", fontSize: 14 }}>واتساب مباشر معنا</p></div>
-        </div>
-      </section>
-
-      <footer style={{ background: "#0f3d1e", color: "#fff", padding: "32px 20px", textAlign: "center" }}>
-        <h3 style={{ margin: "0 0 8px" }}>MONEEB GLOBAL - Sudan Agro</h3>
-        <p style={{ margin: "0 0 18px", color: "#a5d6a7" }}>منصة سودانية عالمية للمحاصيل الزراعية</p>
-        <a href="https://wa.me/905550654473" target="_blank" style={{ display: "inline-block", background: "#25D366", color: "#fff", padding: "12px 28px", borderRadius: 999, textDecoration: "none", fontWeight: "bold" }}>تواصل واتساب 💬</a>
-        <p style={{ marginTop: 16, fontSize: 13, color: "#7fb685" }}>© 2026 MONEEB GLOBAL - جميع الحقوق محفوظة</p>
-      </footer>
-
     </div>
   );
 }
