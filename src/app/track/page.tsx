@@ -1,7 +1,9 @@
 "use client";
+
 export const dynamic = "force-dynamic";
+
 import { useEffect, useState, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams, useParams, useRouter } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
 
 const supabase = createClient(
@@ -20,7 +22,13 @@ const STAGES = [
 
 function TrackPageContent() {
   const searchParams = useSearchParams();
-  const code = searchParams.get("code") || "";
+  const params = useParams();
+  const router = useRouter();
+  const [inputCode, setInputCode] = useState("");
+
+  // الكود بيجي من الرابط /track/SD-48291 أو من ?code=SD-48291
+  const code = (params.id as string) || searchParams.get("code") || "";
+
   const [shipment, setShipment] = useState<any>(null);
   const [escrow, setEscrow] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -39,26 +47,43 @@ function TrackPageContent() {
     fetchData();
   }, [code]);
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!inputCode.trim()) return;
+    router.push(`/track/${inputCode.trim()}`);
+  };
+
   if (!code) {
     return (
-      <div style={{ textAlign: "center", padding: "50px" }}>
+      <div style={{ textAlign: "center", padding: "50px", direction: "rtl" }}>
         <h2>تتبع شحنتك</h2>
         <p>اكتب كود التتبع بتاعك، مثال: SD-48291</p>
-        <form action="/track" method="get">
-          <input name="code" placeholder="SD-48291" style={{ padding: "12px", fontSize: "18px", textAlign: "center", borderRadius: "8px", border: "1px solid #ccc" }} />
+        <form onSubmit={handleSearch}>
+          <input
+            value={inputCode}
+            onChange={(e) => setInputCode(e.target.value)}
+            placeholder="SD-48291"
+            style={{ padding: "12px", fontSize: "18px", textAlign: "center", borderRadius: "8px", border: "1px solid #ccc" }}
+          />
           <br /><br />
-          <button style={{ padding: "12px 30px", fontSize: "18px", background: "#16a34a", color: "#fff", border: "none", borderRadius: "8px", cursor: "pointer" }}>تتبع</button>
+          <button type="submit" style={{ padding: "12px 30px", fontSize: "18px", background: "#16a34a", color: "#fff", border: "none", borderRadius: "8px", cursor: "pointer" }}>تتبع</button>
         </form>
+        <p style={{ marginTop: 20 }}>
+          <a href="/track/SD-48291" style={{ color: "#16a34a" }}>جرب مثال: SD-48291</a>
+        </p>
       </div>
     );
   }
+
   if (loading) return <div style={{ textAlign: "center", padding: "50px" }}>جاري تحميل شحنتك...</div>;
+
   if (notFound) {
     return (
-      <div style={{ textAlign: "center", padding: "50px" }}>
+      <div style={{ textAlign: "center", padding: "50px", direction: "rtl" }}>
         <h2>كود غير صحيح</h2>
         <p>تأكد من الكود اللي وصلك على واتساب، مثال: SD-48291</p>
-        <a href="/track">جرب كود تاني</a>
+        <p>الكود اللي جربته: <b>{code}</b></p>
+        <a href="/track" style={{ color: "#16a34a" }}>جرب كود تاني</a>
       </div>
     );
   }
