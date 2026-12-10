@@ -1,24 +1,43 @@
-import './globals.css';
-
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ar" dir="rtl">
-      <body style={{ margin: 0, fontFamily: 'Arial, sans-serif', background: '#f9f9f9' }}>
-        <header style={{ background: '#1a5c2a', color: '#fff', padding: '12px 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, zIndex: 100 }}>
-          <a href="/" style={{ color: '#fff', textDecoration: 'none', fontSize: '20px', fontWeight: 'bold' }}>🌾 سودان أجرو - MONEEB GLOBAL</a>
-          <details style={{ position: 'relative' }}>
-            <summary style={{ listStyle: 'none', cursor: 'pointer', fontSize: '26px', padding: '4px 10px', background: '#fff', color: '#1a5c2a', borderRadius: '8px', userSelect: 'none' }}>☰</summary>
-            <div style={{ position: 'absolute', left: 0, top: '48px', background: '#fff', borderRadius: '12px', boxShadow: '0 4px 20px rgba(0,0,0,0.2)', minWidth: '220px', overflow: 'hidden', color: '#333' }}>
-              <a href="/" style={{ display: 'block', padding: '12px 16px', textDecoration: 'none', color: '#333', borderBottom: '1px solid #eee' }}>🌾 المحاصيل الرئيسية</a>
-              <a href="/fertilizers" style={{ display: 'block', padding: '12px 16px', textDecoration: 'none', color: '#333', borderBottom: '1px solid #eee' }}>🧪 الأسمدة</a>
-              <a href="/equipment" style={{ display: 'block', padding: '12px 16px', textDecoration: 'none', color: '#333', borderBottom: '1px solid #eee' }}>🚜 المعدات الزراعية</a>
-              <a href="/lands" style={{ display: 'block', padding: '12px 16px', textDecoration: 'none', color: '#333', borderBottom: '1px solid #eee' }}>🌍 الأراضي الزراعية</a>
-              <a href="/order" style={{ display: 'block', padding: '12px 16px', textDecoration: 'none', color: '#1a5c2a', fontWeight: 'bold' }}>📩 اطلب الآن</a>
+      <body style={{ margin: 0, fontFamily: "sans-serif" }}>
+        <header style={{ background: "#1a5c2a", color: "white", padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div style={{ fontWeight: "bold", fontSize: 16 }}>🌾 MONEEB GLOBAL - سودان أجرو</div>
+          <details style={{ position: "relative" }}>
+            <summary style={{ cursor: "pointer", fontSize: 22, listStyle: "none" }}>☰</summary>
+            <div style={{ position: "absolute", left: 0, top: 48, background: "white", color: "black", width: 280, borderRadius: 12, boxShadow: "0 4px 16px rgba(0,0,0,0.2)", padding: "12px 0", zIndex: 100, maxHeight: "80vh", overflowY: "auto" }}>
+              <a href="/" style={{ display: "block", padding: "12px 16px", textDecoration: "none", color: "black" }}>🏠 الرئيسية</a>
+              <a href="/fertilizers" style={{ display: "block", padding: "12px 16px", textDecoration: "none", color: "black" }}>🌱 أسمدة</a>
+              <a href="/equipment" style={{ display: "block", padding: "12px 16px", textDecoration: "none", color: "black" }}>🚜 معدات</a>
+              <a href="/lands" style={{ display: "block", padding: "12px 16px", textDecoration: "none", color: "black" }}>🌾 أراضي زراعية</a>
+              <a href="/order" style={{ display: "block", padding: "12px 16px", textDecoration: "none", color: "black", fontWeight: "bold", background: "#f0f7f0" }}>🛒 اطلب الآن</a>
+
+              {/* الأسعار اليوم - في القائمة المنسدلة */}
+              <div style={{ marginTop: 8, paddingTop: 12, borderTop: "1px solid #eee" }}>
+                <div style={{ padding: "0 16px 10px", fontWeight: "bold", color: "#1a5c2a", fontSize: 14 }}>🌾 الأسعار اليوم</div>
+                {[
+                  { name: "سمسم أبيض", price: "___", key: "white-sesame" },
+                  { name: "سمسم أحمر", price: "___", key: "red-sesame" },
+                  { name: "صمغ عربي", price: "___", key: "gum-arabic" },
+                  { name: "كركدي", price: "___", key: "hibiscus" },
+                  { name: "فول سوداني", price: "___", key: "peanuts" },
+                ].map((item) => (
+                  <a key={item.key} href={`/order?product=${item.key}`} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 12px", background: "#f8f9fa", margin: "0 8px 6px", borderRadius: 10, textDecoration: "none", color: "#333", fontSize: 14 }}>
+                    <span style={{ fontWeight: "bold" }}>{item.name}</span>
+                    <span>
+                      <span style={{ color: "#1a5c2a", fontWeight: "bold" }}>{item.price}</span>
+                      <span style={{ color: "#888", fontSize: 12 }}> دولار / طن</span>
+                                            <span style={{ color: "#1a5c2a", marginRight: 6 }}>→</span>
+                    </span>
+                  </a>
+                ))}
+                <p style={{ fontSize: 12, color: "#888", textAlign: "center", margin: "4px 0 8px" }}>اضغط على أي محصول للطلب</p>
+              </div>
             </div>
           </details>
         </header>
-        {children}
-        <footer style={{ textAlign: 'center', padding: '20px', color: '#777', fontSize: '13px' }}>سودان أجرو - MONEEB GLOBAL - من السودان إلى العالم - بورتسودان</footer>
+        <main>{children}</main>
       </body>
     </html>
   );
