@@ -1,38 +1,148 @@
-'use client';
-import { Suspense, useState } from 'react';
+"use client";
+
+import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { createClient } from '@supabase/supabase-js';
-const supabase = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
-const names: Record<string, string> = { 'white-sesame': 'سمسم أبيض', 'red-sesame': 'سمسم أحمر', 'gum-arabic': 'صمغ عربي', hibiscus: 'كركديه', peanuts: 'فول سوداني', baobab: 'تبلدي', lobia: 'لوبيا / عدسية', senna: 'سنا', lemon: 'ليمون مجفف' };
-const units: Record<string, string> = { 'white-sesame': 'طن', 'red-sesame': 'طن', 'gum-arabic': 'طن', hibiscus: 'طن', peanuts: 'طن', baobab: 'طن', lobia: 'طن', senna: 'طن', lemon: 'طن' };
-function OrderForm() {
-  const params = useSearchParams();
-  const product = params.get('product') || '';
-  const productName = names[product] || product || 'منتج';
-  const unit = units[product] || 'طن';
-  const [name, setName] = useState('');
-  const [phone, setPhone] = useState('');
-  const [qty, setQty] = useState('1');
-  const isValid = name.trim() !== '' && phone.trim().length >= 9 && qty.trim() !== '' && Number(qty) > 0;
-  const send = async () => {
-    if (!isValid) { alert('من فضلك أكمل كل الخانات: الاسم + رقم الواتساب + الكمية'); return; }
-    await supabase.from('customer_orders').insert([{ product: productName, quantity: Number(qty), unit: unit, customer_name: name, customer_phone: phone, customer_city: '', notes: '', whatsapp_sent: true }]);
-    const msg = `طلب جديد من موقع سودان أجرو\n\nالمنتج: ${productName}\nالكمية: ${qty} ${unit}\nاسم الزبون: ${name}\nرقم الزبون: ${phone}`;
-    window.open(`https://wa.me/905550654473?text=${encodeURIComponent(msg)}`, '_blank');
+
+const products: Record<string, string> = {
+  "white-sesame": "سمسم أبيض",
+  "red-sesame": "سمسم أحمر",
+  "gum-arabic": "صمغ عربي",
+  "hibiscus": "كركديه",
+  "peanuts": "فول سوداني",
+  "baobab": "تبلدي / قنقليز",
+  "adasia": "عدسية / لوبيا",
+  "senna": "سنا مكي",
+  "dried-lemon": "ليمون مجفف",
+};
+
+function OrderFormInner() {
+  const searchParams = useSearchParams();
+  const productKey = searchParams.get('product') || '';
+  const productName = products[productKey] || productKey || '';
+
+  const [form, setForm] = useState({
+    name: '',
+    phone: '',
+    country: '',
+    city: '',
+    product: productName,
+    quantity: '',
+    notes: '',
+  });
+
+  const [error, setError] = useState('');
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    setForm({ ...form, [e.target.name]: e.target.value });
   };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    // التحقق - كل الحقول مطلوبة
+    if (!form.name.trim()) {
+      setError('من فضلك أدخل الاسم الكامل');
+      return;
+    }
+    if (!form.phone.trim() || form.phone.trim().length < 9) {
+      setError('رقم الهاتف غير صحيح - يجب أن يكون 9 أرقام على الأقل');
+      return;
+    }
+    if (!form.country.trim()) {
+      setError('من فضلك أدخل الدولة');
+      return;
+    }
+    if (!form.city.trim()) {
+      setError('من فضلك أدخل المدينة');
+      return;
+    }
+    if (!form.product.trim()) {
+      setError('من فضلك اختر المنتج');
+      return;
+    }
+    if (!form.quantity.trim()) {
+      setError('من فضلك أدخل الكمية المطلوبة');
+      return;
+    }
+
+    setError('');
+
+    const msg = `طلب جديد من Sudan Agro 🌾
+
+الاسم: ${form.name}
+الهاتف: ${form.phone}
+الدولة: ${form.country}
+المدينة: ${form.city}
+المنتج: ${form.product}
+الكمية: ${form.quantity}
+ملاحظات: ${form.notes || 'لا توجد'}`;
+
+    const whatsappNumber = '905550654473';
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+  };
+
+  const inputStyle: React.CSSProperties = {
+    width: '100%',
+    padding: '12px',
+    marginBottom: '12px',
+    border: '1px solid #ddd',
+    borderRadius: '8px',
+    fontSize: '16px',
+    boxSizing: 'border-box',
+    direction: 'rtl',
+  };
+
   return (
-    <div style={{ maxWidth: 480, margin: '40px auto', padding: 20, direction: 'rtl', fontFamily: 'sans-serif' }}>
-      <h1>اطلب الآن - {productName}</h1>
-      <p>الوحدة: {unit}</p>
-      <label>الاسم الكامل *</label>
-      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="مثال: محمد أحمد" style={{ display: 'block', width: '100%', padding: 12, margin: '8px 0 16px', border: '1px solid #ccc', borderRadius: 8 }} />
-      <label>رقم الواتساب *</label>
-      <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="مثال: 249912345678" style={{ display: 'block', width: '100%', padding: 12, margin: '8px 0 16px', border: '1px solid #ccc', borderRadius: 8 }} />
-      <label>الكمية ({unit}) *</label>
-      <input value={qty} onChange={(e) => setQty(e.target.value)} placeholder="مثال: 1" style={{ display: 'block', width: '100%', padding: 12, margin: '8px 0 16px', border: '1px solid #ccc', borderRadius: 8 }} />
-      <button onClick={send} style={{ width: '100%', padding: 14, background: '#16a34a', color: '#fff', border: 'none', borderRadius: 8, fontSize: 16, fontWeight: 'bold', cursor: 'pointer' }}>إرسال عبر واتساب + حفظ الطلب</button>
-      {!isValid && (<p style={{ color: '#dc2626', marginTop: 12, fontSize: 14 }}>أكمل كل الخانات: الاسم + رقم الواتساب (9 أرقام على الأقل) + الكمية</p>)}
+    <div style={{ maxWidth: 600, margin: '0 auto', padding: 20, direction: 'rtl', fontFamily: 'sans-serif' }}>
+      <h1 style={{ textAlign: 'center', color: '#1a5c2a' }}>نموذج الطلب - Sudan Agro</h1>
+      <p style={{ textAlign: 'center', color: '#666' }}>املأ كل الحقول المطلوبة لإرسال طلبك عبر واتساب</p>
+
+      {error && (
+        <div style={{ background: '#ffe6e6', color: '#d00', padding: 12, borderRadius: 8, marginBottom: 16, textAlign: 'center' }}>
+          {error}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit}>
+        <label>الاسم الكامل *</label>
+        <input name="name" value={form.name} onChange={handleChange} placeholder="اكتب اسمك الكامل" style={inputStyle} required />
+
+        <label>رقم الهاتف / واتساب *</label>
+        <input name="phone" value={form.phone} onChange={handleChange} placeholder="مثال: 90555xxxxxx" style={inputStyle} required />
+
+        <label>الدولة *</label>
+        <input name="country" value={form.country} onChange={handleChange} placeholder="مثال: السعودية" style={inputStyle} required />
+
+        <label>المدينة *</label>
+        <input name="city" value={form.city} onChange={handleChange} placeholder="مثال: الرياض" style={inputStyle} required />
+
+        <label>المنتج *</label>
+        <select name="product" value={form.product} onChange={handleChange} style={inputStyle} required>
+          <option value="">اختر المنتج</option>
+          {Object.values(products).map((p) => (
+            <option key={p} value={p}>{p}</option>
+          ))}
+        </select>
+
+        <label>الكمية المطلوبة *</label>
+        <input name="quantity" value={form.quantity} onChange={handleChange} placeholder="مثال: 10 طن" style={inputStyle} required />
+
+        <label>ملاحظات</label>
+        <textarea name="notes" value={form.notes} onChange={handleChange} placeholder="أي تفاصيل إضافية (اختياري)" style={{ ...inputStyle, minHeight: 80 }} />
+
+        <button type="submit" style={{ width: '100%', padding: 14, background: '#1a5c2a', color: '#fff', border: 'none', borderRadius: 8, fontSize: 18, cursor: 'pointer', fontWeight: 'bold' }}>
+          إرسال الطلب عبر واتساب
+        </button>
+      </form>
     </div>
   );
 }
-export default function OrderPage() { return (<Suspense><OrderForm /></Suspense>); }
+
+export default function OrderForm() {
+  return (
+    <Suspense fallback={<div style={{ padding: 20, textAlign: 'center' }}>جارٍ تحميل نموذج الطلب...</div>}>
+      <OrderFormInner />
+    </Suspense>
+  );
+}
