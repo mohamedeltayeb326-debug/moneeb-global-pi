@@ -1,8 +1,8 @@
 const crops = [
-  { id: "red-sesame", name: "سمسم أحمر", desc: "سمسم أحمر سوداني عالي الجودة، للتصدير والطحينة والحلويات.", img: "/red-sesame.jpg" },
+  { id: "red-sesame", name: "سمسم أحمر", desc: "سمسم أحمر سوداني عالي الجودة، للتصدير والطحينة والحلويات.", img: "/red-sesame.jpeg" },
   { id: "white-sesame", name: "سمسم أبيض", desc: "سمسم أبيض نقي، مطلوب في أسواق الخليج وآسيا.", img: "/white-sesame.jpg" },
-  { id: "gum-arabic", name: "صمغ عربي", desc: "صمغ عربي سوداني أصلي، من أفضل الأنواع في العالم.", img: "/gum-arabic.jpg" },
-  { id: "peanuts", name: "فول سوداني", desc: "فول سوداني سوداني، حبة كبيرة وطعم ممتاز.", img: "/peanuts.jpg" },
+  { id: "gum-arabic", name: "صمغ عربي", desc: "صمغ عربي سوداني أصلي، من أفضل الأنواع في العالم.", img: "/gum-arabic.jpeg" },
+  { id: "peanuts", name: "فول سوداني", desc: "فول سوداني سوداني، حبة كبيرة وطعم ممتاز.", img: "/peanuts.jpeg" },
   { id: "baobab", name: "تبلدي", desc: "تبلدي سوداني طبيعي، غني بالفيتامينات والألياف.", img: "/baobab.jpg" },
 ];
 
