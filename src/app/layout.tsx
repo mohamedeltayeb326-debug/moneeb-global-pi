@@ -4,7 +4,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body style={{ margin: 0, fontFamily: "sans-serif" }}>
               <header style={{ background: "#1a5c2a", color: "white", padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <img src="/images/logo.png" alt="Sudan Agro" style={{ height: 60, width: 170, objectFit: "contain", background: "white", padding: 4, borderRadius: 8 }} />
+        <img src="/images/logo.png" alt="Sudan Agro" style={{ height: 62, width: 62, objectFit: "contain", background: "white", padding: 6, borderRadius: "50%" }} />
         <span style={{ fontWeight: "bold" }}>MONEEB GLOBAL - سودان أجرو</span>
       </div>
           <details style={{ position: "relative" }}>
