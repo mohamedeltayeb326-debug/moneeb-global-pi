@@ -1,11 +1,10 @@
 const crops = [
-  { id: "red-sesame", name: "سمسم أحمر", desc: "سمسم أحمر سوداني عالي الجودة، للتصدير والطحينة والحلويات.", img: "/red-sesame.jpeg" },
-  { id: "white-sesame", name: "سمسم أبيض", desc: "سمسم أبيض نقي، مطلوب في أسواق الخليج وآسيا.", img: "/white-sesame.jpg" },
-  { id: "gum-arabic", name: "صمغ عربي", desc: "صمغ عربي سوداني أصلي، من أفضل الأنواع في العالم.", img: "/gum-arabic.jpeg" },
-  { id: "peanuts", name: "فول سوداني", desc: "فول سوداني سوداني، حبة كبيرة وطعم ممتاز.", img: "/peanuts.jpeg" },
-  { id: "baobab", name: "تبلدي", desc: "تبلدي سوداني طبيعي، غني بالفيتامينات والألياف.", img: "/baobab.jpg" },
-];
-
+  { id: 1, name: "سمسم أحمر", desc: "سمسم أحمر سوداني عالي الجودة، للتصدير والطحينة والحلويات.", img: "/images/red-sesame.jpeg" },
+  { id: 2, name: "سمسم أبيض", desc: "سمسم أبيض نقي، مطلوب في أسواق الخليج وآسيا.", img: "/images/white-sesame.jpg" },
+  { id: 3, name: "صمغ عربي", desc: "صمغ عربي سوداني أصلي، من أفضل الأنواع في العالم.", img: "/images/gum-arabic.jpeg" },
+  { id: 4, name: "فول سوداني", desc: "فول سوداني سوداني، حبة كبيرة وطعم ممتاز.", img: "/images/peanuts.jpeg" },
+  { id: 5, name: "تبلدي", desc: "تبلدي سوداني طبيعي، غني بالفيتامينات والألياف.", img: "/images/baobab.jpg" },
+]; 
 export default function Home() {
   return (
     <div>
