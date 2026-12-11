@@ -4,7 +4,8 @@ const crops = [
   { id: 3, name: "صمغ عربي", desc: "صمغ عربي سوداني أصلي، من أفضل الأنواع في العالم.", img: "/images/gum-arabic.jpeg" },
   { id: 4, name: "فول سوداني", desc: "فول سوداني سوداني، حبة كبيرة وطعم ممتاز.", img: "/images/peanuts.jpeg" },
   { id: 5, name: "تبلدي", desc: "تبلدي سوداني طبيعي، غني بالفيتامينات والألياف.", img: "/images/baobab.jpg" },
-]; 
+    { id: 6, name: "كركديه", desc: "كركديه سوداني أحمر داكن، للعصائر والتصدير، جودة عالية.", img: "/images/hibiscus.jpeg" },
+];
 export default function Home() {
   return (
     <div>
