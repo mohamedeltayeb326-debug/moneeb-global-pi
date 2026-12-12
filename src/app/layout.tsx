@@ -4,7 +4,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body style={{ margin: 0, fontFamily: "sans-serif" }}>
               <header style={{ background: "#1a5c2a", color: "white", padding: "10px 16px", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <img src="/images/logo.png" alt="Sudan Agro" style={{ height: 62, width: 62, objectFit: "contain", background: "white", padding: 6, borderRadius: "50%" }} />
+        <img src="/images/logo.png" alt="Sudan Agro" style={{ height: 62, width: 62, objectFit: "contain", background: "white", padding: 6, borderRadius: "50%" }} />git add src/app/layout.tsx
         <span style={{ fontWeight: "bold" }}>MONEEB GLOBAL - سودان أجرو</span>
       </div>
           <details style={{ position: "relative" }}>
@@ -20,10 +20,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div style={{ marginTop: 8, paddingTop: 12, borderTop: "1px solid #eee" }}>
                 <div style={{ padding: "0 16px 10px", fontWeight: "bold", color: "#1a5c2a", fontSize: 14 }}>🌾 الأسعار اليوم</div>
                 {[
-                  { name: "سمسم أبيض", price: "___", key: "white-sesame" },
-                  { name: "سمسم أحمر", price: "___", key: "red-sesame" },
-                  { name: "صمغ عربي", price: "___", key: "gum-arabic" },
-                  { name: "كركدي", price: "___", key: "hibiscus" },
+                  { name: "سمسم أبيض", price: "32,500", key: "white-sesame" },
+{ name: "سمسم أحمر", price: "30,000 SDG", key: "red-sesame" },
+{ name: "صمغ عربي", price: "18,000", key: "gum-arabic" },
+{ name: "فول سوداني", price: "15,500 SDG", key: "peanuts" },
+{ name: "كركديه", price: "12,000 SDG", key: "hibiscus" },
+{ name: "تبلدي", price: "12,000 SDG", key: "baobab" },
                   { name: "فول سوداني", price: "___", key: "peanuts" },
                 ].map((item) => (
                   <a key={item.key} href={`/order?product=${item.key}`} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 12px", background: "#f8f9fa", margin: "0 8px 6px", borderRadius: 10, textDecoration: "none", color: "#333", fontSize: 14 }}>

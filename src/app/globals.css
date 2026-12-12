@@ -3,7 +3,7 @@
 @tailwind utilities;
 @keyframes marquee {
   0% { transform: translateX(0); }
-  100% { transform: translateX(50%); }
+  100% { transform: translateX(-50%); }
 }
 .marquee-track {
   display: flex;
@@ -15,3 +15,4 @@
 .marquee-track:hover {
   animation-play-state: paused;
 }
+img { filter: saturate(1.15) sepia(0.12) contrast(1.05); }

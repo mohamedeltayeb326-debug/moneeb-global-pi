@@ -1,8 +1,10 @@
 export default function LandsPage() {
   const items = [
-    { id: 'gedaref', name: 'أرض القضارف - 100 فدان', desc: 'أرض خصبة للسمسم والذرة في القضارف، قريبة من الطريق الرئيسي، بها بئر مياه', price: 'السعر عند الطلب', img: '/images/gedaref.jpg' },
-    { id: 'gezira', name: 'أرض الجزيرة - 50 فدان', desc: 'أرض مروية في مشروع الجزيرة، مناسبة للكركديه والفول السوداني والخضروات', price: 'السعر عند الطلب', img: '/images/gezira.jpg' },
-    { id: 'northern', name: 'أرض الشمالية - 200 فدان', desc: 'أرض على النيل في الشمالية، مناسبة للقمح والتمور، مع طاقة شمسية', price: 'السعر عند الطلب', img: '/images/northern.jpg' },
+{ id: 'buy-land', name: 'شراء أرض زراعية', desc: '...', img: '', price: 'حسب الاتفاق' },
+{ id: 'rent-land', name: 'إيجار أرض زراعية', desc: '...', img: '', price: 'حسب الاتفاق' },
+{ id: 'sell-land', name: 'بيع أرض زراعية', desc: '...', img: '', price: 'حسب الاتفاق' },
+{ id: 'agri-investment', name: 'استثمار زراعي', desc: '...', img: '', price: 'حسب الاتفاق' },
+
   ];
 
   return (

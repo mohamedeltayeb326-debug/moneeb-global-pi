@@ -12,14 +12,22 @@ const products: Record<string, string> = {
   "baobab": "تبلدي / قنقليز",
   "adasia": "عدسية / لوبيا",
   "senna": "سنا مكي",
-  "dried-lemon": "ليمون مجفف",
+  "dried-lemon": "ليمون مجفف","tractor": "تراكتور زراعي",
+"plow": "محرات / ديسك",
+"water-pump": "مضخة مياه",
+"pump": "مضخة مياه",
+"harvester": "حصادة",
+"seeder": "بذارة",
+"sprayer": "رشاش مبيدات",
+"buy-land": "شراء أرض زراعية",
+"rent-land": "إيجار أرض زراعية",
+"sell-land": "بيع أرض زراعية",
+"agri-investment": "استثمار زراعي",
 };
-
 function OrderFormInner() {
-  const searchParams = useSearchParams();
-  const productKey = searchParams.get('product') || '';
-  const productName = products[productKey] || productKey || '';
-
+const searchParams = useSearchParams();
+const productKey = searchParams.get('product') || '';
+const productName = products[productKey] || productKey || '';
   const [form, setForm] = useState({
     name: '',
     phone: '',
