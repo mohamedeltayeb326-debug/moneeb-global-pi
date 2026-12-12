@@ -1,32 +1,38 @@
-"use client";
+'use client';
 
 import { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 
 const products: Record<string, string> = {
+  // المحاصيل
   "white-sesame": "سمسم أبيض",
   "red-sesame": "سمسم أحمر",
   "gum-arabic": "صمغ عربي",
-  "hibiscus": "كركديه",
   "peanuts": "فول سوداني",
-  "baobab": "تبلدي / قنقليز",
+  "hibiscus": "كركديه",
+  "baobab": "باوباب",
   "adasia": "عدسية / لوبيا",
   "senna": "سنا مكي",
-  "dried-lemon": "ليمون مجفف","tractor": "تراكتور زراعي",
-"plow": "محرات / ديسك",
-"pump": "مضخة مياه",
-"harvester": "حصادة",
-"seeder": "بذارة",
-"sprayer": "رشاش مبيدات",
-"buy-land": "شراء أرض زراعية",
-"rent-land": "إيجار أرض زراعية",
-"sell-land": "بيع أرض زراعية",
-"agri-investment": "استثمار زراعي",
+  "dried-lemon": "ليمون مجفف",
+  // المعدات - 3 بس زي صفحة المعدات
+  "tractor": "تراكتور زراعي",
+  "harvester": "حصادة",
+  "pump": "مضخة مياه",
+  // الأراضي - عامة لكل السودان
+  "buy-land": "شراء أرض زراعية",
+  "rent-land": "إيجار أرض زراعية",
+  "sell-land": "بيع أرض زراعية",
+  "agri-investment": "استثمار زراعي",
 };
+
+const equipmentIds = ['tractor', 'harvester', 'pump'];
+const landIds = ['buy-land', 'rent-land', 'sell-land', 'agri-investment'];
+
 function OrderFormInner() {
-const searchParams = useSearchParams();
-const productKey = searchParams.get('product') || '';
-const productName = products[productKey] || productKey || '';
+  const searchParams = useSearchParams();
+  const productKey = searchParams.get('product') || '';
+  const productName = products[productKey] || productKey || '';
+
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -35,115 +41,69 @@ const productName = products[productKey] || productKey || '';
     product: productName,
     quantity: '',
     notes: '',
-  });const quantityHint =
-  form.product.includes('أرض') || form.product.includes('استثمار')
-    ? 'مثال: 100 فدان'
-    : form.product.includes('تراكتور') || form.product.includes('مضخة') || form.product.includes('حصادة') || form.product.includes('محرات') || form.product.includes('بذارة') || form.product.includes('رشاش')
-    ? 'مثال: 1 قطعة'
-    : 'مثال: 10 طن';
+  });
 
-  const [error, setError] = useState('');
+  // الكمية حسب نوع المنتج
+  const quantityHint =
+    form.product.includes('أرض') || form.product.includes('استثمار')
+      ? 'مثال: 100 فدان'
+      : form.product.includes('تراكتور') || form.product.includes('مضخة') || form.product.includes('حصادة')
+      ? 'مثال: 1 قطعة'
+      : 'مثال: 10 طن';
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  // فلترة القائمة حسب القسم
+  const visibleIds = equipmentIds.includes(productKey)
+    ? equipmentIds
+    : landIds.includes(productKey)
+    ? landIds
+    : Object.keys(products).filter((k) => !equipmentIds.includes(k) && !landIds.includes(k));
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-
-    // التحقق - كل الحقول مطلوبة
-    if (!form.name.trim()) {
-      setError('من فضلك أدخل الاسم الكامل');
+    if (!form.name || !form.phone || !form.country || !form.city || !form.product || !form.quantity) {
+      alert('من فضلك املأ كل الحقول المطلوبة');
       return;
     }
-    if (!form.phone.trim() || form.phone.trim().length < 9) {
-      setError('رقم الهاتف غير صحيح - يجب أن يكون 9 أرقام على الأقل');
-      return;
-    }
-    if (!form.country.trim()) {
-      setError('من فضلك أدخل الدولة');
-      return;
-    }
-    if (!form.city.trim()) {
-      setError('من فضلك أدخل المدينة');
-      return;
-    }
-    if (!form.product.trim()) {
-      setError('من فضلك اختر المنتج');
-      return;
-    }
-    if (!form.quantity.trim()) {
-      setError('من فضلك أدخل الكمية المطلوبة');
-      return;
-    }
-
-    setError('');
-
-    const msg = `طلب جديد من Sudan Agro 🌾
-
-الاسم: ${form.name}
-الهاتف: ${form.phone}
-الدولة: ${form.country}
-المدينة: ${form.city}
-المنتج: ${form.product}
-الكمية: ${form.quantity}
-ملاحظات: ${form.notes || 'لا توجد'}`;
-
-    const whatsappNumber = '905550654473';
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(msg)}`;
-    window.open(url, '_blank');
-  };
-
-  const inputStyle: React.CSSProperties = {
-    width: '100%',
-    padding: '12px',
-    marginBottom: '12px',
-    border: '1px solid #ddd',
-    borderRadius: '8px',
-    fontSize: '16px',
-    boxSizing: 'border-box',
-    direction: 'rtl',
+    const msg = `طلب جديد من Sudan Agro\n\nالاسم: ${form.name}\nالهاتف / واتساب: ${form.phone}\nالدولة: ${form.country}\nالمدينة: ${form.city}\nالمنتج: ${form.product}\nالكمية المطلوبة: ${form.quantity}\nملاحظات: ${form.notes}`;
+    window.open(`https://wa.me/905550654473?text=${encodeURIComponent(msg)}`, '_blank');
   };
 
   return (
-    <div style={{ maxWidth: 600, margin: '0 auto', padding: 20, direction: 'rtl', fontFamily: 'sans-serif' }}>
-      <h1 style={{ textAlign: 'center', color: '#1a5c2a' }}>نموذج الطلب - Sudan Agro</h1>
-      <p style={{ textAlign: 'center', color: '#666' }}>املأ كل الحقول المطلوبة لإرسال طلبك عبر واتساب</p>
+    <div style={{ maxWidth: 700, margin: '0 auto', padding: 20, direction: 'rtl' }}>
+      <h1 style={{ textAlign: 'center', color: '#14532d' }}>Sudan Agro - نموذج الطلب</h1>
+      <p style={{ textAlign: 'center' }}>املأ كل الحقول المطلوبة لإرسال طلبك عبر واتساب</p>
 
-      {error && (
-        <div style={{ background: '#ffe6e6', color: '#d00', padding: 12, borderRadius: 8, marginBottom: 16, textAlign: 'center' }}>
-          {error}
-        </div>
-      )}
-
-      <form onSubmit={handleSubmit}>
+      <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 15 }}>
         <label>الاسم الكامل *</label>
-        <input name="name" value={form.name} onChange={handleChange} placeholder="اكتب اسمك الكامل" style={inputStyle} required />
+        <input name="name" value={form.name} onChange={handleChange} placeholder="اكتب اسمك الكامل" required />
 
         <label>رقم الهاتف / واتساب *</label>
-        <input name="phone" value={form.phone} onChange={handleChange} placeholder="مثال: 90555xxxxxx" style={inputStyle} required />
+        <input name="phone" value={form.phone} onChange={handleChange} placeholder="مثال: 90555xxxxxx" required />
 
         <label>الدولة *</label>
-        <input name="country" value={form.country} onChange={handleChange} placeholder="مثال: السعودية" style={inputStyle} required />
+        <input name="country" value={form.country} onChange={handleChange} placeholder="مثال: السعودية" required />
 
         <label>المدينة *</label>
-        <input name="city" value={form.city} onChange={handleChange} placeholder="مثال: الرياض" style={inputStyle} required />
+        <input name="city" value={form.city} onChange={handleChange} placeholder="مثال: الرياض" required />
 
         <label>المنتج *</label>
-        <select name="product" value={form.product} onChange={handleChange} style={inputStyle} required>
-          <option value="">اختر المنتج</option>
-          {Object.values(products).map((p) => (
-            <option key={p} value={p}>{p}</option>
+        <select name="product" value={form.product} onChange={handleChange} required>
+          {visibleIds.map((id) => (
+            <option key={id} value={products[id]}>{products[id]}</option>
           ))}
         </select>
 
         <label>الكمية المطلوبة *</label>
-        <input name="quantity" value={form.quantity} onChange={handleChange} placeholder={quantityHint} style={inputStyle} required />
+        <input name="quantity" value={form.quantity} onChange={handleChange} placeholder={quantityHint} required />
 
         <label>ملاحظات</label>
-        <textarea name="notes" value={form.notes} onChange={handleChange} placeholder="أي تفاصيل إضافية (اختياري)" style={{ ...inputStyle, minHeight: 80 }} />
+        <textarea name="notes" value={form.notes} onChange={handleChange} placeholder="أي تفاصيل إضافية (اختياري)" />
 
-        <button type="submit" style={{ width: '100%', padding: 14, background: '#1a5c2a', color: '#fff', border: 'none', borderRadius: 8, fontSize: 18, cursor: 'pointer', fontWeight: 'bold' }}>
+        <button type="submit" style={{ background: '#14532d', color: 'white', padding: 15, border: 'none', borderRadius: 8, fontSize: 16, cursor: 'pointer' }}>
           إرسال الطلب عبر واتساب
         </button>
       </form>
@@ -151,9 +111,9 @@ const productName = products[productKey] || productKey || '';
   );
 }
 
-export default function OrderForm() {
+export default function OrderPage() {
   return (
-    <Suspense fallback={<div style={{ padding: 20, textAlign: 'center' }}>جارٍ تحميل نموذج الطلب...</div>}>
+    <Suspense>
       <OrderFormInner />
     </Suspense>
   );
