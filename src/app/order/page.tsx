@@ -14,7 +14,6 @@ const products: Record<string, string> = {
   "senna": "سنا مكي",
   "dried-lemon": "ليمون مجفف","tractor": "تراكتور زراعي",
 "plow": "محرات / ديسك",
-"water-pump": "مضخة مياه",
 "pump": "مضخة مياه",
 "harvester": "حصادة",
 "seeder": "بذارة",
@@ -36,7 +35,12 @@ const productName = products[productKey] || productKey || '';
     product: productName,
     quantity: '',
     notes: '',
-  });
+  });const quantityHint =
+  form.product.includes('أرض') || form.product.includes('استثمار')
+    ? 'مثال: 100 فدان'
+    : form.product.includes('تراكتور') || form.product.includes('مضخة') || form.product.includes('حصادة') || form.product.includes('محرات') || form.product.includes('بذارة') || form.product.includes('رشاش')
+    ? 'مثال: 1 قطعة'
+    : 'مثال: 10 طن';
 
   const [error, setError] = useState('');
 
@@ -134,7 +138,7 @@ const productName = products[productKey] || productKey || '';
         </select>
 
         <label>الكمية المطلوبة *</label>
-        <input name="quantity" value={form.quantity} onChange={handleChange} placeholder="مثال: 10 طن" style={inputStyle} required />
+        <input name="quantity" value={form.quantity} onChange={handleChange} placeholder={quantityHint} style={inputStyle} required />
 
         <label>ملاحظات</label>
         <textarea name="notes" value={form.notes} onChange={handleChange} placeholder="أي تفاصيل إضافية (اختياري)" style={{ ...inputStyle, minHeight: 80 }} />
