@@ -1,202 +1,107 @@
+# MONEEB GLOBAL – Sudan Agro
 
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head> 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Moneeb Global Hub - خدمات تجارية وعامة</title>
-    <!-- تضمين Pi SDK الرسمية -->
-    <script src="https://sdk.minepi.com/pi-sdk.js"></script>
-    <style>
-        :root {
-            --primary-color: #6a1b9a; /* اللون البنفسجي المميز لشبكة Pi */
-            --secondary-color: #f3e5f5;
-            --accent-color: #ffb300;
-            --text-color: #333;
-            --bg-color: #f9f9f9;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-        }
-        header {
-            background: var(--primary-color);
-            color: white;
-            padding: 20px;
-            text-align: center;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        .user-status {
-            font-size: 14px;
-            margin-top: 8px;
-            color: var(--accent-color);
-            font-weight: bold;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 20px auto;
-            padding: 0 15px;
-        }
-        .section-title {
-            border-bottom: 2px solid var(--primary-color);
-            padding-bottom: 5px;
-            margin-top: 30px;
-            color: var(--primary-color);
-        }
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin-top: 15px;
-        }
-        .card {
-            background: white;
-            border-radius: 10px;
-            padding: 20px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-            text-align: center;
-            transition: transform 0.2s;
-        }
-        .card:hover {
-            transform: translateY(-5px);
-        }
-        .card h3 {
-            margin-top: 0;
-            color: var(--primary-color);
-        }
-        .btn {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: 10px;
-            transition: background 0.2s;
-        }
-        .btn:hover {
-            background-color: #4a148c;
-        }
-        .price {
-            color: #d32f2f;
-            font-weight: bold;
-            font-size: 1.1em;
-            margin: 10px 0;
-        }
-    </style>
-</head>
-<body>
+Order authentic Sudanese agricultural products — sesame, gum arabic, peanuts, hibiscus, baobab — plus farm equipment, fertilizers and land services. Sign in with **Pi**, reserve an order with a **Pi deposit**, and **track the shipment** from the farm to Port Sudan.
 
-    <header>
-        <h1>Moneeb Global Hub</h1>
-        <p>منصة الخدمات التجارية العامة على Pi Network</p>
-        <div id="userInfo" class="user-status">جاري الاتصال بحساب Pi...</div>
-    </header>
+Built for the **Pi Next hackathon** and the Pi Network ecosystem.
+> Independent project. Not an official Pi Core Team product.
 
-    <div class="container">
-        <!-- قسم المتجر التجاري -->
-        <h2 class="section-title">🛒 المتجر التجاري (Commercial Store)</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>اسم المنتج أو الخدمة الأولى</h3>
-                <p>اكتب هنا وصفاً مختصراً للمنتج أو الخدمة التي تقدمها للعملاء.</p>
-                <div class="price">5.0 Pi</div>
-                <button class="btn" onclick="buyService('prod_01', 'اسم المنتج الأول', 5.0)">شراء الآن</button>
-            </div>
-            <div class="card">
-                <h3>اسم المنتج أو الخدمة الثانية</h3>
-                <p>وصف تفصيلي للخدمة أو السلعة الرقمية أو الحقيقية المعروضة للبيع.</p>
-                <div class="price">15.0 Pi</div>
-                <button class="btn" onclick="buyService('prod_02', 'اسم المنتج الثاني', 15.0)">شراء الآن</button>
-            </div>
-        </div>
+## Features
 
-        <!-- قسم الخدمات العامة -->
-        <h2 class="section-title">🌐 الخدمات العامة والمجتمعية (Public Services)</h2>
-        <div class="grid">
-            <div class="card">
-                <h3>عنوان الخدمة العامة الأولى</h3>
-                <p>شرح مبسط عن هذه الخدمة المجتمعية أو العامة وكيف يستفيد منها مستخدمو التطبيق.</p>
-                <button class="btn" onclick="openPublicService('GeneralService1')">استعراض الخدمة</button>
-            </div>
-            <div class="card">
-                <h3>عنوان الخدمة العامة الثانية</h3>
-                <p>شرح مبسط عن خدمة أخرى (مثل الدعم، دليل الأماكن، أو التواصل المباشر).</p>
-                <button class="btn" onclick="openPublicService('GeneralService2')">التفاصيل</button>
-            </div>
-        </div>
-    </div>
+- **Pi sign-in** (`username` + `payments` scopes) with the Pi SDK.
+- **Pi reservation deposit**: server-side approval and completion through the Pi Platform API. The server validates the user, the amount and the payment metadata before approving.
+- **WhatsApp ordering**: every order can also be sent as a ready-made WhatsApp message (including the Pi payment ID and TXID after a deposit).
+- **Shipment tracking** by code (`/track/SD-48291`): six stages from farm purchase to international shipping, plus staged payment status.
+- **Payment records** in Supabase (`pi_payments`) for reconciliation.
+- **5 languages** with RTL support: English, Arabic, Turkish, Chinese, French.
+- Catalog pages for equipment, fertilizers and agricultural land, a printable invoice page, and a privacy policy.
 
-    <script>
-        // تهيئة Pi SDK
-        const Pi = window.Pi;
-        Pi.init({ version: "2.0", sandbox: true });
+## How the Pi payment flow works
 
-        let currentUser = null;
+```
+Browser (Pi Browser)                Next.js server                    Pi Platform API
+────────────────────                ──────────────                    ───────────────
+Pi.authenticate()  ───────────────────────────────────────────────►  user + accessToken
+Pi.createPayment()
+  onReadyForServerApproval ──► POST /api/pi/approve
+                                 GET  /me (verify user)  ─────────►
+                                 GET  /payments/:id  ─────────────►  check uid, amount, metadata
+                                 POST /payments/:id/approve ──────►
+                                 upsert pi_payments (approved)
+  user signs in wallet
+  onReadyForServerCompletion ► POST /api/pi/complete
+                                 POST /payments/:id/complete ─────►
+                                 upsert pi_payments (completed + txid)
+WhatsApp confirmation with payment ID + TXID
+```
 
-        // تسجيل الدخول التلقائي للمستخدم عبر Pi Browser
-        async function authenticateUser() {
-            try {
-                const scopes = ['username', 'payments'];
-                const user = await Pi.authenticate(scopes, (payment) => {
-                    console.log("دفعة معلقة تم العثور عليها:", payment);
-                });
-                currentUser = user;
-                document.getElementById('userInfo').innerText = `مرحباً بك، @${user.username}`;
-            } catch (error) {
-                console.error("خطأ في المصادقة:", error);
-                document.getElementById('userInfo').innerText = "يرجى فتح التطبيق عبر Pi Browser لتسجيل الدخول";
-            }
-        }
+Incomplete payments found at sign-in are completed or cancelled automatically (`/api/pi/complete`, `/api/pi/cancel`).
 
-        window.onload = authenticateUser;
+## Tech stack
 
-        // دالة إتمام الشراء والدفع عبر Pi SDK
-        async function buyService(serviceId, serviceName, amountPi) {
-            if (!currentUser) {
-                alert("يرجى تسجيل الدخول عبر متصفح Pi أولاً.");
-                return;
-            }
+Next.js 15 (App Router) · React 19 · TypeScript · Pi SDK 2.0 · Supabase (Postgres) · Vercel
 
-            try {
-                const paymentData = {
-                    amount: amountPi,
-                    memo: `شراء خدمة: ${serviceName}`,
-                    metadata: { serviceId: serviceId }
-                };
+## Getting started
 
-                const callbacks = {
-                    onReadyForServerApproval: async (paymentId) => {
-                        console.log("جاهز لموافقة السيرفر:", paymentId);
-                        // إرسال paymentId إلى السيرفر الخلفي للموافقة لاحقاً
-                    },
-                    onReadyForServerCompletion: async (paymentId, txid) => {
-                        console.log("تم الدفع بنجاح، رقم المعاملة:", txid);
-                        alert(`تمت عملية الشراء بنجاح للخدمة: ${serviceName}!`);
-                        // إبلاغ السيرفر بإتمام المعاملة ومنح الخدمة
-                    },
-                    onCancel: (paymentId) => {
-                        console.log("تم إلغاء الدفع:", paymentId);
-                    },
-                    onError: (error, payment) => {
-                        console.error("حدث خطأ أثناء الدفع:", error);
-                        alert("حدث خطأ أثناء إتمام عملية الدفع.");
-                    }
-                };
+```bash
+npm install
+cp .env.example .env.local   # then fill in the values below
+npm run dev                  # http://localhost:3000
+```
 
-                Pi.createPayment(paymentData, callbacks);
-            } catch (err) {
-                console.error("خطأ في إنشاء طلب الدفع:", err);
-            }
-        }
+### Environment variables
 
-        function openPublicService(serviceType) {
-            alert(`جاري فتح قسم: ${serviceType}`);
-        }
-    </script>
-</body>
-</html>
+| Variable | Where | Description |
+|---|---|---|
+| `PI_API_KEY` | server only | App API key from the Pi Developer Console |
+| `NEXT_PUBLIC_PI_SANDBOX` | public | `true` for Testnet/sandbox, `false` for Mainnet |
+| `NEXT_PUBLIC_PI_DEPOSIT` | public | Reservation deposit in Pi (default `1`) |
+| `NEXT_PUBLIC_SUPABASE_URL` | public | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | public | Supabase anon key (shipment tracking reads) |
+| `SUPABASE_SERVICE_ROLE_KEY` | **server only** | Used by the API routes to write `pi_payments`. Never expose it or commit it. |
+
+### Database
+
+1. Open Supabase → **SQL Editor** and run [`supabase/pi_payments.sql`](supabase/pi_payments.sql). It creates the `pi_payments` table with Row Level Security enabled and no public policies, so only the server (service role) can read or write it.
+2. The tracking page also expects two tables that already exist in the project:
+   - `shipments(code, crop_name, current_stage)`
+   - `escrow_payments(id, shipment_code, stage, percent, status)`
+
+   Keep Row Level Security enabled on them and expose only what the public tracking page needs.
+
+### Testing Pi sign-in and payments
+
+Pi authentication and payments only work inside **Pi Browser** (or the Pi sandbox). Deploy to Vercel (or use a tunnel), register the app URL in the Pi Developer Console, keep `NEXT_PUBLIC_PI_SANDBOX=true`, and open the app from Pi Browser. Outside Pi Browser, ordering through WhatsApp still works.
+
+## Project structure
+
+```
+src/app/
+  page.tsx, layout.tsx          home + shell (header, footer)
+  PiProvider.tsx                Pi SDK loading, sign-in, createPayment
+  LangProvider.tsx              language + RTL handling
+  translations.ts, catalog.ts   all UI text (5 languages)
+  order/                        order form + WhatsApp + Pi deposit
+  track/ , track/[id]/          shipment tracking
+  equipment/ fertilizers/ lands/  catalog pages
+  invoice/                      printable invoice (internal tool)
+  privacy/                      privacy policy
+  api/pi/approve|complete|cancel  Pi server-side payment routes (+ _db.ts, _lib.ts)
+supabase/pi_payments.sql        payments table
+```
+
+## Security notes
+
+- `PI_API_KEY` and `SUPABASE_SERVICE_ROLE_KEY` are server-only secrets.
+- The app never asks for or sees a Pi passphrase.
+- The approve route rejects payments whose user, amount or metadata don't match what the server expects.
+- Consider adding rate limiting to `/api/pi/*` before going to Mainnet.
+
+## Privacy
+
+See [`/privacy`](src/app/privacy.ts). Order details are sent only through WhatsApp when the user chooses to; deposit records (payment ID, TXID, amount, product, Pi user ID and username) are stored in Supabase.
+
+---
+
+## ملخص بالعربية
+
+موقع لتصدير المحاصيل السودانية (سمسم، صمغ عربي، فول سوداني، كركديه، باوباب) والمعدات والأسمدة والأراضي. يتيح تسجيل الدخول عبر **Pi**، وحجز الطلب بـ**عربون Pi**، وإرسال الطلب عبر واتساب، و**تتبّع الشحنة** من المزرعة إلى بورتسودان. يدعم خمس لغات (الإنجليزية، العربية، التركية، الصينية، الفرنسية). لتشغيله: ثبّت الحزم بـ `npm install`، واملأ متغيرات البيئة في `.env.local`، وشغّل ملف `supabase/pi_payments.sql` في Supabase، ثم `npm run dev`. الدفع وتسجيل الدخول عبر Pi يعملان داخل **Pi Browser** فقط.
