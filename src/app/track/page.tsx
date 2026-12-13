@@ -3,151 +3,157 @@
 export const dynamic = "force-dynamic";
 
 import { useEffect, useState, Suspense } from "react";
+import Link from "next/link";
 import { useSearchParams, useParams, useRouter } from "next/navigation";
 import { createClient } from "@supabase/supabase-js";
+import { t, type Dict } from "../translations";
+import { useLang } from "../LangProvider";
+import { WHATSAPP_NUMBER } from "../products";
 
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://placeholder.supabase.co",
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "placeholder-key"
-);
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
 
-const STAGES = [
-  { title: "شراء من المزارع", desc: "تم شراء محصولك من المزارع وتأكيد الطلب" },
-  { title: "فحص الجودة", desc: "شحنتك بتتفحص الآن للتأكد من الجودة" },
-  { title: "تعبئة", desc: "شحنتك بتتعبأ الآن في عبوات مخصصة للتصدير" },
-  { title: "نقل داخلي", desc: "شحنتك في الطريق الآن داخل السودان" },
-  { title: "وصول بورسودان", desc: "شحنتك وصلت بورسودان وجاهزة للشحن" },
-  { title: "شحن دولي", desc: "شحنتك اتشحنت وهي في طريقها للميناء العالمي" },
-];
+type Shipment = { code: string; crop_name: string; current_stage: number | null };
+type Escrow = { id: string | number; stage: string; percent: number; status: string };
+type Status = "idle" | "loading" | "ready" | "notfound" | "error";
 
-function TrackPageContent() {
+const STAGE_COUNT = 6;
+
+function readCode(raw: string | string[] | undefined, fallback: string | null) {
+  const value = (Array.isArray(raw) ? raw[0] : raw) || fallback || "";
+  try { return decodeURIComponent(value).trim(); } catch { return value.trim(); }
+}
+
+function TrackContent() {
+  const { lang } = useLang();
+  const tr = t[lang];
   const searchParams = useSearchParams();
-  const params = useParams();
+  const params = useParams<{ id?: string }>();
   const router = useRouter();
   const [inputCode, setInputCode] = useState("");
+  const code = readCode(params?.id, searchParams.get("code"));
 
-  // الكود بيجي من الرابط /track/SD-48291 أو من ?code=SD-48291
-  const code = (params.id as string) || searchParams.get("code") || "";
-
-  const [shipment, setShipment] = useState<any>(null);
-  const [escrow, setEscrow] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [notFound, setNotFound] = useState(false);
+  const [shipment, setShipment] = useState<Shipment | null>(null);
+  const [escrow, setEscrow] = useState<Escrow[]>([]);
+  const [status, setStatus] = useState<Status>("idle");
 
   useEffect(() => {
-    async function fetchData() {
-      if (!code) { setLoading(false); return; }
-      const { data } = await supabase.from("shipments").select("*").eq("code", code).single();
-      if (!data) { setNotFound(true); setLoading(false); return; }
-      setShipment(data);
+    if (!code) { setStatus("idle"); return; }
+    if (!supabase) { setStatus("error"); return; }
+    let cancelled = false;
+    setStatus("loading"); setShipment(null); setEscrow([]);
+    (async () => {
+      const { data, error } = await supabase.from("shipments").select("*").eq("code", code).maybeSingle();
+      if (cancelled) return;
+      if (error) { setStatus("error"); return; }
+      if (!data) { setStatus("notfound"); return; }
       const { data: esc } = await supabase.from("escrow_payments").select("*").eq("shipment_code", code).order("percent", { ascending: false });
-      if (esc) setEscrow(esc);
-      setLoading(false);
-    }
-    fetchData();
+      if (cancelled) return;
+      setShipment(data as Shipment); setEscrow((esc as Escrow[]) ?? []); setStatus("ready");
+    })();
+    return () => { cancelled = true; };
   }, [code]);
 
-  const handleSearch = (e: React.FormEvent) => {
+  const search = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!inputCode.trim()) return;
-    router.push(`/track/${inputCode.trim()}`);
+    if (inputCode.trim()) router.push(`/track/${encodeURIComponent(inputCode.trim())}`);
   };
+
+  const stageTitle = (i: number) => tr[`st${i + 1}` as keyof Dict];
+  const stageDesc = (i: number) => tr[`sd${i + 1}` as keyof Dict];
+  const escLabel: Record<string, string> = { agreement: tr.trAgree, shipping: tr.trShip };
 
   if (!code) {
     return (
-      <div style={{ textAlign: "center", padding: "50px", direction: "rtl" }}>
-        <h2>تتبع شحنتك</h2>
-        <p>اكتب كود التتبع بتاعك، مثال: SD-48291</p>
-        <form onSubmit={handleSearch}>
-          <input
-            value={inputCode}
-            onChange={(e) => setInputCode(e.target.value)}
-            placeholder="SD-48291"
-            style={{ padding: "12px", fontSize: "18px", textAlign: "center", borderRadius: "8px", border: "1px solid #ccc" }}
-          />
-          <br /><br />
-          <button type="submit" style={{ padding: "12px 30px", fontSize: "18px", background: "#16a34a", color: "#fff", border: "none", borderRadius: "8px", cursor: "pointer" }}>تتبع</button>
+      <div className="container narrow section center">
+        <h1 style={{ color: "var(--g800)" }}>{tr.trTitle}</h1>
+        <p className="muted">{tr.trAsk}</p>
+        <form onSubmit={search} className="form" style={{ alignItems: "center" }}>
+          <input dir="ltr" value={inputCode} onChange={(e) => setInputCode(e.target.value)} placeholder="SD-48291"
+            style={{ padding: 12, fontSize: 18, textAlign: "center", borderRadius: 10, border: "1px solid #cfdad2", width: "100%", maxWidth: 320 }} />
+          <button type="submit" className="btn btn-primary">{tr.trBtn}</button>
         </form>
-        <p style={{ marginTop: 20 }}>
-          <a href="/track/SD-48291" style={{ color: "#16a34a" }}>جرب مثال: SD-48291</a>
-        </p>
+        <p style={{ marginTop: 18 }}><Link href="/track/SD-48291" className="link">{tr.trTry}</Link></p>
       </div>
     );
   }
 
-  if (loading) return <div style={{ textAlign: "center", padding: "50px" }}>جاري تحميل شحنتك...</div>;
+  if (status === "idle" || status === "loading") return <div className="container section center muted">{tr.trLoading}</div>;
 
-  if (notFound) {
+  if (status === "error") {
     return (
-      <div style={{ textAlign: "center", padding: "50px", direction: "rtl" }}>
-        <h2>كود غير صحيح</h2>
-        <p>تأكد من الكود اللي وصلك على واتساب، مثال: SD-48291</p>
-        <p>الكود اللي جربته: <b>{code}</b></p>
-        <a href="/track" style={{ color: "#16a34a" }}>جرب كود تاني</a>
+      <div className="container narrow section center">
+        <h2>{tr.trErrT}</h2><p className="muted">{tr.trErrD}</p>
+        <Link href="/track" className="link">{tr.trBack}</Link>
       </div>
     );
   }
 
-  const currentStage = shipment.current_stage || 0;
+  if (status === "notfound" || !shipment) {
+    return (
+      <div className="container narrow section center">
+        <h2>{tr.trNfT}</h2><p className="muted">{tr.trNfD}</p>
+        <p>{tr.trTried} <b dir="ltr">{code}</b></p>
+        <Link href="/track" className="link">{tr.trAgain}</Link>
+      </div>
+    );
+  }
+
+  const current = Math.min(Math.max(Number(shipment.current_stage) || 0, 0), STAGE_COUNT - 1);
 
   return (
-    <div style={{ maxWidth: "600px", margin: "0 auto", padding: "20px", direction: "rtl" }}>
-      <h2 style={{ textAlign: "center" }}>تتبع شحنتك</h2>
-      <p style={{ textAlign: "center" }}>كود التتبع: <b>{shipment.code}</b></p>
+    <div className="container narrow section">
+      <h1 className="center" style={{ color: "var(--g800)" }}>{tr.trTitle}</h1>
+      <p className="center">{tr.trCode} <b dir="ltr">{shipment.code}</b></p>
 
-      <div style={{ background: "#f0fdf4", border: "1px solid #16a34a", borderRadius: "12px", padding: "20px", textAlign: "center" }}>
-        <p style={{ color: "#666", margin: 0 }}>المحصول</p>
-        <h3 style={{ margin: "5px 0" }}>{shipment.crop_name}</h3>
+      <div className="panel panel-g">
+        <p className="muted" style={{ margin: 0 }}>{tr.trCrop}</p>
+        <h3 style={{ margin: "4px 0" }}>{shipment.crop_name}</h3>
         <hr />
-        <p style={{ color: "#666", margin: 0 }}>المرحلة الحالية</p>
-        <h2 style={{ color: "#16a34a", margin: "10px 0" }}>{STAGES[currentStage]?.title}</h2>
-        <p>{STAGES[currentStage]?.desc}</p>
-        <p style={{ color: "#666", fontSize: "14px", marginTop: "10px" }}>نتابع شحنتك معاك خطوة بخطوة، ونبلغك بأي جديد</p>
+        <p className="muted" style={{ margin: 0 }}>{tr.trStage}</p>
+        <h2 style={{ color: "#16a34a", margin: "8px 0" }}>{stageTitle(current)}</h2>
+        <p>{stageDesc(current)}</p>
+        <p className="muted small">{tr.trCalm}</p>
       </div>
 
-      <div style={{ background: "#eff6ff", border: "1px solid #3b82f6", borderRadius: "12px", padding: "20px", marginTop: "20px", textAlign: "center" }}>
-        <h3 style={{ marginTop: 0 }}>🤝 التتبع للاطمئنان</h3>
-        <p style={{ color: "#444", fontSize: "15px" }}>هدف التتبع هنا إنك تكون مطمن على شحنتك، وتشوفها وين وصلت، من غير أي ضغط بمواعيد ثابتة</p>
-        <p style={{ color: "#666", fontSize: "14px" }}>لو حصل أي تأخير أو تغيير، بنبلغك ونتفق معاك على الحل المناسب</p>
+      <div className="panel panel-b">
+        <h3 style={{ marginTop: 0 }}>{tr.trBoxT}</h3>
+        <p>{tr.trBoxD1}</p>
+        <p className="muted small" style={{ margin: 0 }}>{tr.trBoxD2}</p>
       </div>
 
       {escrow.length > 0 && (
-        <div style={{ background: "#fffbeb", border: "1px solid #f59e0b", borderRadius: "12px", padding: "20px", marginTop: "20px" }}>
-          <h3 style={{ textAlign: "center", marginTop: 0 }}>الدفع على مراحل - حسب الاتفاق</h3>
-          <p style={{ textAlign: "center", color: "#666", fontSize: "14px" }}>الدفع بيتم على مراحل حسب ما اتفقنا، والضمان الكامل اختياري للي يطلبه</p>
-          {escrow.map((e: any) => (
-            <div key={e.id} style={{ display: "flex", justifyContent: "space-between", padding: "10px", background: "#fff", border: "1px solid #eee", borderRadius: "8px", marginBottom: "8px" }}>
-              <span>{e.stage === "agreement" ? "30% عند الاتفاق" : e.stage === "shipping" ? "40% عند الشحن من بورسودان" : "30% عند الوصول"} - {e.percent}%</span>
-              <span style={{ fontWeight: "bold", color: e.status === "released" ? "#16a34a" : "#b45309" }}>
-                {e.status === "released" ? "تم ✓" : e.status === "refunded" ? "تم الاسترجاع" : "حسب الاتفاق"}
-              </span>
+        <div className="panel panel-a">
+          <h3 className="center" style={{ marginTop: 0 }}>{tr.trEscT}</h3>
+          <p className="center muted small">{tr.trEscD}</p>
+          {escrow.map((e) => (
+            <div key={e.id} className="esc">
+              <span>{e.percent}% {escLabel[e.stage] ?? tr.trArrive}</span>
+              <b style={{ color: e.status === "released" ? "#16a34a" : "#b45309" }}>
+                {e.status === "released" ? tr.trDone : e.status === "refunded" ? tr.trRefund : tr.trPend}
+              </b>
             </div>
           ))}
         </div>
       )}
 
-      <div style={{ marginTop: "20px" }}>
-        {STAGES.map((stage, index) => {
-          const done = index < currentStage;
-          const active = index === currentStage;
-          return (
-            <div key={index} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px", background: active ? "#e8f5e9" : "#fff", border: "1px solid #eee", borderRadius: "8px", marginBottom: "8px" }}>
-              <span style={{ width: "28px", height: "28px", borderRadius: "50%", background: done || active ? "#16a34a" : "#ddd", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>{done ? "✓" : index + 1}</span>
-              <span style={{ fontWeight: active ? "bold" : "normal" }}>{stage.title}</span>
-            </div>
-          );
-        })}
+      <div style={{ marginTop: 20 }}>
+        {Array.from({ length: STAGE_COUNT }, (_, i) => (
+          <div key={i} className={`stage ${i === current ? "active" : ""}`}>
+            <span className={`dot ${i <= current ? "on" : ""}`}>{i < current ? "✓" : i + 1}</span>
+            <span>{stageTitle(i)}</span>
+          </div>
+        ))}
       </div>
 
-      <p style={{ textAlign: "center", color: "#888", fontSize: "14px", marginTop: "20px" }}>لو عندك أي استفسار، تواصل معنا على واتساب</p>
+      <p className="center muted small" style={{ marginTop: 20 }}>
+        <a className="link" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">{tr.trHelp}</a>
+      </p>
     </div>
   );
 }
 
 export default function TrackPage() {
-  return (
-    <Suspense fallback={<div style={{ textAlign: "center", padding: "50px" }}>جاري تحميل التتبع...</div>}>
-      <TrackPageContent />
-    </Suspense>
-  );
+  return (<Suspense><TrackContent /></Suspense>);
 }

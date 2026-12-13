@@ -1,80 +1,82 @@
 'use client';
-
-import { useState, useEffect } from 'react';
-import { t, type Lang } from './translations';
-
-const crops = [
-  { id: 'white-sesame', img: '/images/white-sesame.jpg', price: '32,500' },
-  { id: 'red-sesame', img: '/images/red-sesame.jpg', price: '30,000 SDG' },
-  { id: 'gum-arabic', img: '/images/gum-arabic.jpg', price: '18,000' },
-  { id: 'peanuts', img: '/images/peanuts.jpg', price: '15,500 SDG' },
-  { id: 'hibiscus', img: '/images/hibiscus.jpg', price: '12,000 SDG' },
-  { id: 'baobab', img: '/images/baobab.jpg', price: '12,000 SDG' },
-];
+import Link from 'next/link';
+import { t } from './translations';
+import { crops, formatPrice, WHATSAPP_NUMBER } from './products';
+import { useLang } from './LangProvider';
+import CardImage from './CardImage';
 
 export default function Home() {
-  const [lang, setLang] = useState<Lang>('ar');
-
-  useEffect(() => {
-    const readLang = () => {
-      const saved = localStorage.getItem('lang') as Lang | null;
-      if (saved) setLang(saved);
-    };
-    readLang();
-    // نتابع تغيير اللغة من الهيدر كل نص ثانية
-    const interval = setInterval(readLang, 500);
-    window.addEventListener('storage', readLang);
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener('storage', readLang);
-    };
-  }, []);
-
+  const { lang } = useLang();
   const tr = t[lang];
-
-  const cropNames: Record<string, string> = {
-    'white-sesame': tr.white,
-    'red-sesame': tr.red,
-    'gum-arabic': tr.gum,
-    'peanuts': tr.peanuts,
-    'hibiscus': tr.hibiscus,
-    'baobab': tr.baobab,
-  };
+  const faq = [[tr.q1, tr.a1], [tr.q2, tr.a2], [tr.q3, tr.a3], [tr.q4, tr.a4]];
+  const steps = [[tr.s1t, tr.s1d], [tr.s2t, tr.s2d], [tr.s3t, tr.s3d], [tr.s4t, tr.s4d]];
 
   return (
-    <div style={{ direction: lang === 'ar' ? 'rtl' : 'ltr' }}>
-      {/* Hero - القسم الأخضر */}
-      <section style={{ background: '#1a5c2a', color: 'white', textAlign: 'center', padding: '40px 16px' }}>
-        <h1 style={{ fontSize: 32, margin: 0 }}>{tr.heroTitle}</h1>
-        <p style={{ fontSize: 16, opacity: 0.9, marginTop: 10 }}>{tr.heroSub}</p>
-        <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 20, flexWrap: 'wrap' }}>
-          <a href="https://wa.me/905550654473" target="_blank" style={{ background: '#22c55e', color: 'white', padding: '12px 20px', borderRadius: 8, textDecoration: 'none', fontWeight: 'bold' }}>
-            {tr.track}
-          </a>
-          <a href="/order" style={{ background: 'white', color: '#1a5c2a', padding: '12px 20px', borderRadius: 8, textDecoration: 'none', fontWeight: 'bold' }}>
-            {tr.orderNowBtn}
-          </a>
+    <>
+      <section className="hero">
+        <div className="container">
+          <span className="badge">π {tr.heroBadge}</span>
+          <h1>{tr.heroTitle}</h1>
+          <p className="lead">{tr.heroSub}</p>
+          <div className="cta-row">
+            <Link href="/order" className="btn btn-gold">{tr.orderNowBtn}</Link>
+            <Link href="/track" className="btn btn-ghost">{tr.trackBtn}</Link>
+            <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="btn btn-wa">{tr.contactWa}</a>
+          </div>
+          <div className="chips">
+            <span className="chip">{tr.f1}</span><span className="chip">{tr.f2}</span><span className="chip">{tr.f3}</span>
+          </div>
         </div>
       </section>
 
-      {/* المحاصيل الرئيسية */}
-      <section style={{ padding: '30px 16px', maxWidth: 1100, margin: '0 auto' }}>
-        <h2 style={{ textAlign: 'center', fontSize: 24 }}>{tr.mainCrops}</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: 16, marginTop: 20 }}>
+      <section className="section container">
+        <h2 className="section-title">{tr.mainCrops}</h2>
+        <div className="grid">
           {crops.map((c) => (
-            <div key={c.id} style={{ border: '1px solid #eee', borderRadius: 12, overflow: 'hidden', background: 'white', boxShadow: '0 2px 8px rgba(0,0,0,0.05)' }}>
-              <img src={c.img} alt={cropNames[c.id]} style={{ width: '100%', height: 180, objectFit: 'cover' }} />
-              <div style={{ padding: 14, textAlign: 'center' }}>
-                <h3 style={{ margin: '0 0 8px' }}>{cropNames[c.id]}</h3>
-                <p style={{ margin: '0 0 12px', color: '#1a5c2a', fontWeight: 'bold' }}>{c.price} {tr.ton}</p>
-                <a href={`/order?product=${c.id}`} style={{ display: 'block', background: '#14532d', color: 'white', padding: '10px', borderRadius: 8, textDecoration: 'none', fontWeight: 'bold' }}>
-                  {tr.order}
-                </a>
+            <div key={c.id} className="card">
+              <div className="card-img"><CardImage src={c.img} alt={tr[c.nameKey]} /></div>
+              <div className="card-body">
+                <h3>{tr[c.nameKey]}</h3>
+                <div className="card-foot">
+                  <span className="price">{formatPrice(c.price)} <small>{tr.ton}</small></span>
+                  <Link href={`/order?product=${c.id}`} className="btn btn-primary btn-sm">{tr.order}</Link>
+                </div>
               </div>
             </div>
           ))}
         </div>
+        <p className="center muted small" style={{ marginTop: 14 }}>{tr.priceNote}</p>
       </section>
-    </div>
+
+      <section className="section alt">
+        <div className="container">
+          <h2 className="section-title">{tr.howTitle}</h2>
+          <div className="steps">
+            {steps.map(([title, desc], i) => (
+              <div key={i} className="step">
+                <div className="step-num">{i + 1}</div>
+                <h3>{title}</h3>
+                <p className="muted">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section container">
+        <div className="pi-banner">
+          <h2>π {tr.piTitle}</h2>
+          <p>{tr.piDesc}</p>
+          <p className="small">🔒 {tr.piNote}</p>
+        </div>
+      </section>
+
+      <section className="section container narrow faq">
+        <h2 className="section-title">{tr.faqT}</h2>
+        {faq.map(([q, a], i) => (
+          <details key={i}><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </section>
+    </>
   );
 }
