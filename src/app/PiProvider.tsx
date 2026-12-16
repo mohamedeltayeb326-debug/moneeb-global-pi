@@ -8,18 +8,20 @@ declare global {
 
 export type PiUser = { uid: string; username: string };
 type PayArgs = { amount: number; memo: string; metadata: Record<string, unknown> };
-type PayResult = { paymentId: string; txid: string };
+type PayResult = { paymentId: string; txid: string; trackingCode?: string; orderId?: string };
 
 type PiCtx = {
   ready: boolean;
   busy: boolean;
   user: PiUser | null;
+  token: () => string | null;
   signIn: () => Promise<PiUser | null>;
   pay: (a: PayArgs) => Promise<PayResult>;
 };
 
 const PiContext = createContext<PiCtx>({
   ready: false, busy: false, user: null,
+  token: () => null,
   signIn: async () => null,
   pay: async () => { throw new Error('pi_unavailable'); },
 });
@@ -80,15 +82,21 @@ export function PiProvider({ children }: { children: React.ReactNode }) {
         post('/api/pi/approve', { paymentId, accessToken: token.current }).catch(reject);
       },
       onReadyForServerCompletion: (paymentId: string, txid: string) => {
-        post('/api/pi/complete', { paymentId, txid }).then(() => resolve({ paymentId, txid })).catch(reject);
+        post('/api/pi/complete', { paymentId, txid })
+          .then((r) => resolve({ paymentId, txid, trackingCode: r.trackingCode, orderId: r.orderId }))
+          .catch(reject);
       },
-      onCancel: () => reject(new Error('cancelled')),
+      onCancel: (paymentId: string) => {
+        // نغلق الدفعة والطلب المعلّق على الخادم (نتجاهل أي خطأ)
+        post('/api/pi/cancel', { paymentId }).catch(() => {});
+        reject(new Error('cancelled'));
+      },
       onError: (err: Error) => reject(err),
     });
   }), []);
 
   return (
-    <PiContext.Provider value={{ ready, busy, user, signIn, pay }}>
+    <PiContext.Provider value={{ ready, busy, user, token: () => token.current, signIn, pay }}>
       <Script src="https://sdk.minepi.com/pi-sdk.js" strategy="afterInteractive" onReady={onReady} />
       {children}
     </PiContext.Provider>

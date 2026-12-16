@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-import { crops, WHATSAPP_NUMBER } from "../products";
+import { PRICE_PI, WHATSAPP_NUMBER } from "../products";
+
+const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 7 });
 
 const items = [
   { id: "white-sesame", name: "السمسم الأبيض" },
@@ -11,7 +13,7 @@ const items = [
   { id: "baobab", name: "الباوباب" },
 ];
 
-const priceOf = (id: string) => crops.find((c) => c.id === id)?.price ?? 0;
+const priceOf = (id: string) => PRICE_PI[id] ?? 0;
 
 export default function InvoicePage() {
   const [buyer, setBuyer] = useState("");
@@ -88,7 +90,7 @@ export default function InvoicePage() {
             <label>الكمية (طن)
               <input type="number" min={1} value={qty} onChange={(e) => setQty(Number(e.target.value) || 0)} style={{ ...field, width: "100%", marginTop: 6 }} />
             </label>
-            <label>السعر للطن (SDG)
+            <label>السعر للطن (Pi)
               <input type="number" min={0} value={price} onChange={(e) => setPrice(Number(e.target.value) || 0)} style={{ ...field, width: "100%", marginTop: 6 }} />
             </label>
           </div>
@@ -106,15 +108,15 @@ export default function InvoicePage() {
               <tr style={{ textAlign: "center", borderBottom: "1px solid #eee" }}>
                 <td style={{ padding: 12 }}>{product}</td>
                 <td style={{ padding: 12 }}>{qty} طن</td>
-                <td style={{ padding: 12 }}>{price.toLocaleString("en-US")} SDG</td>
-                <td style={{ padding: 12, fontWeight: "bold", color: "#1a5c2a" }}>{total.toLocaleString("en-US")} SDG</td>
+                <td style={{ padding: 12 }}>{fmt(price)} Pi</td>
+                <td style={{ padding: 12, fontWeight: "bold", color: "#1a5c2a" }}>{fmt(total)} Pi</td>
               </tr>
             </tbody>
           </table>
 
           <div style={{ textAlign: "left", background: "#f0f7f0", padding: 16, borderRadius: 12, marginBottom: 20 }}>
-            <p style={{ fontSize: 18, margin: 0 }}><b>الإجمالي الكلي: {total.toLocaleString("en-US")} SDG</b></p>
-            <p style={{ color: "#666", margin: "8px 0 0" }}>طريقة الدفع: Pi / تحويل - التتبع متاح من الشراء حتى الشحن إلى بورتسودان</p>
+            <p style={{ fontSize: 18, margin: 0 }}><b>الإجمالي الكلي: {fmt(total)} Pi</b></p>
+            <p style={{ color: "#666", margin: "8px 0 0" }}>طريقة الدفع: Pi - التتبع متاح من الشراء حتى الشحن إلى بورتسودان</p>
           </div>
 
           <button className="no-print" onClick={handlePrint} style={{ width: "100%", padding: 14, background: "#1a5c2a", color: "white", border: "none", borderRadius: 10, fontSize: 16, fontWeight: "bold", cursor: "pointer" }}>

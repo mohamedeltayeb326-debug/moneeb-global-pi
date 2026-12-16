@@ -5,17 +5,12 @@ export const dynamic = "force-dynamic";
 import { useEffect, useState, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, useParams, useRouter } from "next/navigation";
-import { createClient } from "@supabase/supabase-js";
 import { t, type Dict } from "../translations";
 import { useLang } from "../LangProvider";
 import { WHATSAPP_NUMBER } from "../products";
+import { nameOf } from "../productNames";
 
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const SUPABASE_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-const supabase = SUPABASE_URL && SUPABASE_KEY ? createClient(SUPABASE_URL, SUPABASE_KEY) : null;
-
-type Shipment = { code: string; crop_name: string; current_stage: number | null };
-type Escrow = { id: string | number; stage: string; percent: number; status: string };
+type Tracking = { code: string; productId?: string; productName?: string; quantity?: number; unit?: string; stage: number; paidAt?: string | null };
 type Status = "idle" | "loading" | "ready" | "notfound" | "error";
 
 const STAGE_COUNT = 6;
@@ -34,24 +29,21 @@ function TrackContent() {
   const [inputCode, setInputCode] = useState("");
   const code = readCode(params?.id, searchParams.get("code"));
 
-  const [shipment, setShipment] = useState<Shipment | null>(null);
-  const [escrow, setEscrow] = useState<Escrow[]>([]);
+  const [data, setData] = useState<Tracking | null>(null);
   const [status, setStatus] = useState<Status>("idle");
 
   useEffect(() => {
     if (!code) { setStatus("idle"); return; }
-    if (!supabase) { setStatus("error"); return; }
     let cancelled = false;
-    setStatus("loading"); setShipment(null); setEscrow([]);
-    (async () => {
-      const { data, error } = await supabase.from("shipments").select("*").eq("code", code).maybeSingle();
-      if (cancelled) return;
-      if (error) { setStatus("error"); return; }
-      if (!data) { setStatus("notfound"); return; }
-      const { data: esc } = await supabase.from("escrow_payments").select("*").eq("shipment_code", code).order("percent", { ascending: false });
-      if (cancelled) return;
-      setShipment(data as Shipment); setEscrow((esc as Escrow[]) ?? []); setStatus("ready");
-    })();
+    setStatus("loading"); setData(null);
+    fetch(`/api/track/${encodeURIComponent(code)}`, { cache: "no-store" })
+      .then(async (r) => {
+        if (cancelled) return;
+        if (r.status === 404) { setStatus("notfound"); return; }
+        if (!r.ok) { setStatus("error"); return; }
+        setData((await r.json()) as Tracking); setStatus("ready");
+      })
+      .catch(() => { if (!cancelled) setStatus("error"); });
     return () => { cancelled = true; };
   }, [code]);
 
@@ -62,7 +54,6 @@ function TrackContent() {
 
   const stageTitle = (i: number) => tr[`st${i + 1}` as keyof Dict];
   const stageDesc = (i: number) => tr[`sd${i + 1}` as keyof Dict];
-  const escLabel: Record<string, string> = { agreement: tr.trAgree, shipping: tr.trShip };
 
   if (!code) {
     return (
@@ -74,7 +65,6 @@ function TrackContent() {
             style={{ padding: 12, fontSize: 18, textAlign: "center", borderRadius: 10, border: "1px solid #cfdad2", width: "100%", maxWidth: 320 }} />
           <button type="submit" className="btn btn-primary">{tr.trBtn}</button>
         </form>
-        <p style={{ marginTop: 18 }}><Link href="/track/SD-48291" className="link">{tr.trTry}</Link></p>
       </div>
     );
   }
@@ -90,7 +80,7 @@ function TrackContent() {
     );
   }
 
-  if (status === "notfound" || !shipment) {
+  if (status === "notfound" || !data) {
     return (
       <div className="container narrow section center">
         <h2>{tr.trNfT}</h2><p className="muted">{tr.trNfD}</p>
@@ -100,16 +90,17 @@ function TrackContent() {
     );
   }
 
-  const current = Math.min(Math.max(Number(shipment.current_stage) || 0, 0), STAGE_COUNT - 1);
+  const current = Math.min(Math.max(Number(data.stage) || 0, 0), STAGE_COUNT - 1);
+  const product = data.productId ? nameOf(data.productId, lang) : data.productName ?? "";
 
   return (
     <div className="container narrow section">
       <h1 className="center" style={{ color: "var(--g800)" }}>{tr.trTitle}</h1>
-      <p className="center">{tr.trCode} <b dir="ltr">{shipment.code}</b></p>
+      <p className="center">{tr.trCode} <b dir="ltr">{data.code}</b></p>
 
       <div className="panel panel-g">
         <p className="muted" style={{ margin: 0 }}>{tr.trCrop}</p>
-        <h3 style={{ margin: "4px 0" }}>{shipment.crop_name}</h3>
+        <h3 style={{ margin: "4px 0" }}>{product}{data.quantity ? ` — ${data.quantity}${data.unit === "ton" ? " t" : ""}` : ""}</h3>
         <hr />
         <p className="muted" style={{ margin: 0 }}>{tr.trStage}</p>
         <h2 style={{ color: "#16a34a", margin: "8px 0" }}>{stageTitle(current)}</h2>
@@ -122,21 +113,6 @@ function TrackContent() {
         <p>{tr.trBoxD1}</p>
         <p className="muted small" style={{ margin: 0 }}>{tr.trBoxD2}</p>
       </div>
-
-      {escrow.length > 0 && (
-        <div className="panel panel-a">
-          <h3 className="center" style={{ marginTop: 0 }}>{tr.trEscT}</h3>
-          <p className="center muted small">{tr.trEscD}</p>
-          {escrow.map((e) => (
-            <div key={e.id} className="esc">
-              <span>{e.percent}% {escLabel[e.stage] ?? tr.trArrive}</span>
-              <b style={{ color: e.status === "released" ? "#16a34a" : "#b45309" }}>
-                {e.status === "released" ? tr.trDone : e.status === "refunded" ? tr.trRefund : tr.trPend}
-              </b>
-            </div>
-          ))}
-        </div>
-      )}
 
       <div style={{ marginTop: 20 }}>
         {Array.from({ length: STAGE_COUNT }, (_, i) => (

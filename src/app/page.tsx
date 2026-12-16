@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { t } from './translations';
-import { crops, formatPrice, WHATSAPP_NUMBER } from './products';
+import { PRICE_PI, SANDBOX, WHATSAPP_NUMBER, crops, formatPi } from './products';
 import { useLang } from './LangProvider';
 import CardImage from './CardImage';
 
@@ -38,7 +38,7 @@ export default function Home() {
               <div className="card-body">
                 <h3>{tr[c.nameKey]}</h3>
                 <div className="card-foot">
-                  <span className="price">{formatPrice(c.price)} <small>{tr.ton}</small></span>
+                  <span className="price">{formatPi(PRICE_PI[c.id])} <small>{tr.ton}</small></span>
                   <Link href={`/order?product=${c.id}`} className="btn btn-primary btn-sm">{tr.order}</Link>
                 </div>
               </div>
@@ -46,6 +46,7 @@ export default function Home() {
           ))}
         </div>
         <p className="center muted small" style={{ marginTop: 14 }}>{tr.priceNote}</p>
+        {SANDBOX && <p className="center small sandbox" style={{ maxWidth: 480, margin: '8px auto 0' }}>{tr.sandboxNote}</p>}
       </section>
 
       <section className="section alt">
