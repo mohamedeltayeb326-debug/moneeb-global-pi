@@ -21,10 +21,16 @@ export async function GET() {
         const ctrl = new AbortController();
         const timer = setTimeout(() => ctrl.abort(), 6000);
         const r = await fetch(`${PI_API}/payments/incomplete_server_payments`, {
-          headers: { Authorization: `Key ${key}` }, cache: 'no-store', signal: ctrl.signal,
+          headers: { Authorization: `Key ${key}` },
+          cache: 'no-store',
+          signal: ctrl.signal,
         });
         clearTimeout(timer);
-        pi = { reachable: true, keyValid: r.status === 401 || r.status === 403 ? false : r.ok ? true : null, status: r.status };
+        pi = {
+          reachable: true,
+          keyValid: r.status === 401 || r.status === 403 ? false : r.ok ? true : null,
+          status: r.status,
+        };
       } catch {
         pi = { reachable: false, keyValid: null };
       }
@@ -33,21 +39,40 @@ export async function GET() {
   }
 
   let ordersTableReachable: boolean | null = null;
+  let ordersError: string | null = null;
+
   const d = db();
-  if (d) {
-    const { error } = await d.from('orders').select('id').limit(1);
-    ordersTableReachable = !error;
+  if (!d) {
+    ordersTableReachable = false;
+    ordersError = 'db() returned null — check NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY';
+  } else {
+    try {
+      const { error } = await d.from('orders').select('id').limit(1);
+      if (error) {
+        ordersTableReachable = false;
+        ordersError = error.message;
+      } else {
+        ordersTableReachable = true;
+      }
+    } catch (err) {
+      ordersTableReachable = false;
+      ordersError = err instanceof Error ? err.message : String(err);
+    }
   }
 
-  return Response.json({
-    network: sandbox ? 'TESTNET (sandbox)' : 'MAINNET',
-    sandbox,
-    piApiKeySet: Boolean(key),
-    piApi: pi,
-    supabaseUrlSet: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL),
-    serviceRoleSet: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
-    ordersTableReachable,
-    siteUrl: SITE_URL,
-    validationKeyUrl: `${SITE_URL}/validation-key.txt`,
-  }, { headers: { 'Cache-Control': 'no-store' } });
+  return Response.json(
+    {
+      network: sandbox ? 'TESTNET (sandbox)' : 'MAINNET',
+      sandbox,
+      piApiKeySet: Boolean(key),
+      piApi: pi,
+      supabaseUrlSet: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL),
+      serviceRoleSet: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
+      ordersTableReachable,
+      ordersError,
+      siteUrl: SITE_URL,
+      validationKeyUrl: `${SITE_URL}/validation-key.txt`,
+    },
+    { headers: { 'Cache-Control': 'no-store' } }
+  );
 }
