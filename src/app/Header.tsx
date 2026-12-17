@@ -46,8 +46,8 @@ export default function Header() {
           <select className="lang-select" aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
             {langs.map((l) => (<option key={l.id} value={l.id}>{l.label}</option>))}
           </select>
-          <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>☰</button>
         </div>
+        <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>☰</button>
       </div>
       {hint && !user && <div className="hint-bar">{tr.openPi}</div>}
     </header>
