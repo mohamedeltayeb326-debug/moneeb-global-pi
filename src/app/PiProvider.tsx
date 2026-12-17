@@ -34,6 +34,17 @@ async function post(url: string, body: unknown) {
   return res.json().catch(() => ({}));
 }
 
+// Pi.authenticate قد لا يعود أبداً خارج Pi Browser، فنضع مهلة حتى لا يبقى الزر معطّلاً
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error('timeout')), ms);
+    promise.then(
+      (v) => { clearTimeout(timer); resolve(v); },
+      (e) => { clearTimeout(timer); reject(e); },
+    );
+  });
+}
+
 // دفعة لم تكتمل في جلسة سابقة: نكملها إن كان لها txid وإلا نلغيها
 function onIncompletePaymentFound(payment: any) {
   const paymentId = payment?.identifier;
@@ -62,7 +73,7 @@ export function PiProvider({ children }: { children: React.ReactNode }) {
     if (!window.Pi) return null;
     setBusy(true);
     try {
-      const auth = await window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound);
+      const auth = await withTimeout<any>(window.Pi.authenticate(['username', 'payments'], onIncompletePaymentFound), 30000);
       token.current = auth.accessToken;
       const u = { uid: auth.user.uid as string, username: auth.user.username as string };
       setUser(u);

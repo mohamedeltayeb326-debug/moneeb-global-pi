@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { t, langs, type Lang } from './translations';
 import { useLang } from './LangProvider';
 import { usePi } from './PiProvider';
+import { SANDBOX } from './products';
 
 export default function Header() {
   const { lang, setLang } = useLang();
@@ -27,6 +28,7 @@ export default function Header() {
           <img src="/images/logo.png" alt="Sudan Agro" width={44} height={44} />
           <span>MONEEB GLOBAL<small>Sudan Agro</small></span>
         </Link>
+        {SANDBOX && <span className="net-badge" title="Pi Testnet (sandbox)">TESTNET</span>}
 
         <nav className={`nav ${open ? 'open' : ''}`}>
           {links.map(([href, label]) => (

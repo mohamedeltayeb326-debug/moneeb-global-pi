@@ -56,9 +56,14 @@ npm run dev        # http://localhost:3000
 | `SUPABASE_SERVICE_ROLE_KEY` | **server only** | Lets the API routes read/write `orders` and `pi_payments`. Never expose or commit it. |
 | `NEXT_PUBLIC_SUPABASE_URL` | public | Supabase project URL |
 | `NEXT_PUBLIC_PI_SANDBOX` | public | `true` = Testnet / Test-Pi, `false` = Mainnet |
+| `PI_VALIDATION_KEY` | build time (optional) | Validation key of the Pi app registered for this deployment. If set, `scripts/write-validation-key.mjs` writes it to `public/validation-key.txt` during the build (use as Build Command: `node scripts/write-validation-key.mjs && next build`). |
 | `NEXT_PUBLIC_SITE_URL` | public | Production URL, e.g. `https://moneeb-global-pi.vercel.app` (used for canonical URLs, sitemap, robots) |
 
 `NEXT_PUBLIC_*` values are read at build time: redeploy after changing them.
+
+### Checking the configuration
+
+Open `/api/health` on any deployment: it reports the network (`TESTNET (sandbox)` or `MAINNET`), whether the Pi API key is set and accepted by Pi, and whether the database is reachable. It never shows secrets. Testnet deployments also show a **TESTNET** badge in the header.
 
 ### Database
 
