@@ -27,7 +27,7 @@ export const formatPi = (n: number) => `${n.toLocaleString('en-US', { maximumFra
 // المحاصيل المعروضة في الصفحة الرئيسية (السعر من PRICE_PI)
 export const crops: { id: string; nameKey: CropKey; img: string }[] = [
   { id: 'white-sesame', nameKey: 'white', img: '/images/white-sesame.jpg' },
-  { id: 'red-sesame', nameKey: 'red', img: '/images/red-sesame.jpg' },
+  { id: 'red-sesame', nameKey: 'red', img: '/images/red-sesame.jpeg' },
   { id: 'gum-arabic', nameKey: 'gum', img: '/images/gum-arabic.jpeg' },
   { id: 'peanuts', nameKey: 'peanuts', img: '/images/peanuts.jpeg' },
   { id: 'hibiscus', nameKey: 'hibiscus', img: '/images/hibiscus.jpeg' },
