@@ -8,9 +8,29 @@ import { useLang } from '../LangProvider';
 import { usePi } from '../PiProvider';
 import { allProductIds, cropIds, equipmentIds, fertilizerIds, landIds, nameOf } from '../productNames';
 
+type Section = 'crops' | 'equipment' | 'fertilizers' | 'lands';
+const SECTIONS: Section[] = ['crops', 'equipment', 'fertilizers', 'lands'];
+
 const isProduct = (k: string) => allProductIds.includes(k);
-const idsForSection = (k: string) =>
-  equipmentIds.includes(k) ? equipmentIds : fertilizerIds.includes(k) ? fertilizerIds : landIds.includes(k) ? landIds : cropIds;
+const sectionOf = (k: string): Section =>
+  equipmentIds.includes(k) ? 'equipment'
+  : fertilizerIds.includes(k) ? 'fertilizers'
+  : landIds.includes(k) ? 'lands'
+  : 'crops';
+
+const idsBySection: Record<Section, string[]> = {
+  crops: cropIds,
+  equipment: equipmentIds,
+  fertilizers: fertilizerIds,
+  lands: landIds,
+};
+
+const SECTION_INFO: Record<Section, { labelAr: string; labelEn: string; unitAr: string; unitEn: string }> = {
+  crops: { labelAr: 'المحاصيل', labelEn: 'Crops', unitAr: 'طن', unitEn: 'ton' },
+  equipment: { labelAr: 'المعدات الزراعية', labelEn: 'Equipment', unitAr: 'قطعة', unitEn: 'piece' },
+  fertilizers: { labelAr: 'الأسمدة', labelEn: 'Fertilizers', unitAr: 'طن', unitEn: 'ton' },
+  lands: { labelAr: 'الأراضي الزراعية', labelEn: 'Agricultural Lands', unitAr: 'فدان / قطعة', unitEn: 'feddan / plot' },
+};
 
 const waUrl = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
@@ -22,24 +42,39 @@ function OrderForm() {
   const productParam = searchParams.get('product') ?? '';
   const urlProduct = isProduct(productParam) ? productParam : '';
 
+  const [section, setSection] = useState<Section>(() => sectionOf(urlProduct));
   const [form, setForm] = useState({ name: '', phone: '', country: '', city: '', product: urlProduct, quantity: '', notes: '' });
   const [msg, setMsg] = useState<{ kind: 'warn' | 'err'; text: string } | null>(null);
   const [working, setWorking] = useState(false);
   const [receipt, setReceipt] = useState<{ trackingCode: string; total: number } | null>(null);
 
-  useEffect(() => { setForm((f) => ({ ...f, product: urlProduct })); }, [urlProduct]);
+  useEffect(() => {
+    setSection(sectionOf(urlProduct));
+    setForm((f) => ({ ...f, product: urlProduct }));
+    setMsg(null);
+  }, [urlProduct]);
 
-  const ids = idsForSection(urlProduct);
-  const priced = form.product !== '' && isPriced(form.product);
+  const ids = idsBySection[section];
+  const isCropSection = section === 'crops';
+  const priced = isCropSection && form.product !== '' && isPriced(form.product);
   const qty = Number(form.quantity);
   const qtyValid = Number.isFinite(qty) && qty > 0 && qty <= MAX_TONS;
   const total = priced && qtyValid ? orderTotalPi(form.product, qty) : null;
-  const qtyHint = landIds.includes(form.product) ? tr.qAcre : equipmentIds.includes(form.product) ? tr.qPiece : fertilizerIds.includes(form.product) ? tr.qFert : tr.qTon;
+  const qtyLabel = section === 'lands' ? tr.lQtyLands : section === 'equipment' ? tr.lQtyPieces : tr.lQtyTons;
+  const qtyHint = section === 'lands' ? tr.qAcre : section === 'equipment' ? tr.qPiece : section === 'fertilizers' ? tr.qFert : tr.qTon;
+
+  const onSectionChange = (next: Section) => {
+    if (next === section) return;
+    setSection(next);
+    setForm((f) => ({ ...f, product: '', quantity: '' }));
+    setMsg(null);
+  };
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
 
   const basicsValid = () => [form.name, form.phone, form.country, form.city, form.product].every((v) => v.trim());
+  const formComplete = Boolean(basicsValid() && (isCropSection ? qtyValid : form.quantity.trim()));
 
   // ===== الدفع بـ Pi: ننشئ الطلب في الخادم (الإجمالي يُحسب هناك) ثم ندفع =====
   const payWithPi = async () => {
@@ -57,7 +92,12 @@ function OrderForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ accessToken, name: form.name, phone: form.phone, country: form.country, city: form.city, product: form.product, quantity: qty, notes: form.notes }),
       });
-      if (!res.ok) { setMsg({ kind: 'err', text: tr.orderErr }); return; }
+      if (!res.ok) {
+        // في وضع الاختبار نُظهر رمز الخطأ القادم من الخادم لتسهيل التشخيص
+        const err = await res.json().catch(() => ({}));
+        setMsg({ kind: 'err', text: SANDBOX && err?.error ? `${tr.orderErr} [${err.error}]` : tr.orderErr });
+        return;
+      }
       const { orderId, totalPi } = await res.json();
 
       const r = await pay({ amount: totalPi, memo: `Sudan Agro order ${String(orderId).slice(0, 8)}`, metadata: { orderId } });
@@ -65,7 +105,8 @@ function OrderForm() {
       setReceipt({ trackingCode: r.trackingCode, total: totalPi });
     } catch (e) {
       const cancelled = e instanceof Error && e.message === 'cancelled';
-      setMsg({ kind: 'err', text: cancelled ? tr.depCancel : tr.depFail });
+      const detail = SANDBOX && !cancelled && e instanceof Error ? ` [${e.message}]` : '';
+      setMsg({ kind: 'err', text: cancelled ? tr.depCancel : `${tr.depFail}${detail}` });
     } finally {
       setWorking(false);
     }
@@ -75,15 +116,24 @@ function OrderForm() {
   const requestQuote = () => {
     if (!basicsValid() || !form.quantity.trim()) { setMsg({ kind: 'warn', text: tr.fillAll }); return; }
     setMsg(null);
+    const info = SECTION_INFO[section];
     const text =
-      `طلب عرض سعر من Sudan Agro / Quote request\n\nالاسم: ${form.name}\nالهاتف / واتساب: ${form.phone}\nالدولة: ${form.country}\nالمدينة: ${form.city}\n` +
-      `المنتج: ${nameOf(form.product, 'ar')} / ${nameOf(form.product, 'en')}\nالكمية: ${form.quantity}\nملاحظات: ${form.notes}\nالدفع: Pi`;
+      `طلب عرض سعر من Sudan Agro / Quote request\n\n` +
+      `الاسم: ${form.name.trim()}\n` +
+      `الهاتف / واتساب: ${form.phone.trim()}\n` +
+      `الدولة: ${form.country.trim()}\n` +
+      `المدينة: ${form.city.trim()}\n` +
+      `القسم / Section: ${info.labelAr} / ${info.labelEn}\n` +
+      `المنتج / Product: ${nameOf(form.product, 'ar')} / ${nameOf(form.product, 'en')}\n` +
+      `الكمية / Quantity: ${form.quantity.trim()} (${info.unitAr} / ${info.unitEn})\n` +
+      `ملاحظات: ${form.notes.trim()}\n` +
+      `الدفع: Pi`;
     window.open(waUrl(text), '_blank', 'noopener');
   };
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (priced) void payWithPi(); else requestQuote();
+    if (isCropSection) void payWithPi(); else requestQuote();
   };
 
   if (receipt) {
@@ -93,7 +143,7 @@ function OrderForm() {
         <div className="alert alert-ok" style={{ textAlign: 'center', padding: 24 }}>
           <h2 style={{ marginTop: 0 }}>✓ {tr.depOk}</h2>
           <p>{tr.yourCode}</p>
-          <p style={{ fontSize: 28, fontWeight: 800, letterSpacing: 1 }} dir="ltr">{receipt.trackingCode}</p>
+          <p style={{ fontSize: 'clamp(20px, 7vw, 28px)', fontWeight: 800, letterSpacing: 1, whiteSpace: 'nowrap', margin: '8px 0 16px' }} dir="ltr">{receipt.trackingCode}</p>
           <div className="cta-row">
             <Link className="btn btn-primary" href={`/track/${receipt.trackingCode}`}>{tr.trackOrder}</Link>
             <a className="btn btn-wa" href={waUrl(confirmText)} target="_blank" rel="noopener noreferrer">{tr.depOkSend}</a>
@@ -112,6 +162,28 @@ function OrderForm() {
       <form className="form" onSubmit={onSubmit}>
         {SANDBOX && <div className="sandbox">{tr.sandboxNote}</div>}
 
+        <div className="field">
+          <span>{tr.lSection} *</span>
+          <div className="section-tabs" role="radiogroup" aria-label={tr.lSection}>
+            {SECTIONS.map((s) => {
+              const label = s === 'crops' ? tr.crops : tr[s];
+              const active = section === s;
+              return (
+                <button
+                  key={s}
+                  type="button"
+                  role="radio"
+                  aria-checked={active}
+                  className={`section-tab ${active ? 'active' : ''}`}
+                  onClick={() => onSectionChange(s)}
+                >
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <div className="row2">
           <label className="field">{tr.lName} *<input name="name" value={form.name} onChange={onChange} placeholder={tr.pName} required autoComplete="name" /></label>
           <label className="field">{tr.lPhone} *<input name="phone" type="tel" dir="ltr" value={form.phone} onChange={onChange} placeholder={tr.pPhone} required autoComplete="tel" /></label>
@@ -127,8 +199,8 @@ function OrderForm() {
               {ids.map((id) => (<option key={id} value={id}>{nameOf(id, lang)}</option>))}
             </select>
           </label>
-          <label className="field">{priced ? tr.lQtyTons : tr.lQty} *
-            {priced
+          <label className="field">{qtyLabel} *
+            {isCropSection
               ? <input name="quantity" type="number" inputMode="decimal" step="0.001" min="0.001" max={MAX_TONS} dir="ltr" value={form.quantity} onChange={onChange} placeholder={qtyHint} required />
               : <input name="quantity" value={form.quantity} onChange={onChange} placeholder={qtyHint} required />}
           </label>
@@ -140,20 +212,20 @@ function OrderForm() {
             <span>{tr.totalLbl}: {total !== null ? formatPi(total) : '—'}</span>
           </div>
         )}
-        {form.product && !priced && <p className="small muted" style={{ margin: 0 }}>{tr.quoteHint}</p>}
+        {!isCropSection && <p className="small muted" style={{ margin: 0 }}>{tr.quoteHint}</p>}
 
         <label className="field">{tr.lNotes}<textarea name="notes" rows={3} value={form.notes} onChange={onChange} placeholder={tr.pNotes} /></label>
 
         {msg && <div className={`alert ${msg.kind === 'warn' ? 'alert-warn' : 'alert-err'}`}>{msg.text}</div>}
 
-        {priced ? (
+        {isCropSection ? (
           <>
-            <button type="submit" className="btn btn-pi btn-block" disabled={working || busy || !ready}>π {payLabel}</button>
+            <button type="submit" className="btn btn-pi btn-block" disabled={working || busy || !ready || !formComplete}>π {payLabel}</button>
             <p className="small muted" style={{ margin: 0 }}>{user ? `π @${user.username}` : tr.depNeedPi}</p>
             <p className="small muted" style={{ margin: 0 }}>{tr.depDesc}</p>
           </>
         ) : (
-          <button type="submit" className="btn btn-wa btn-block">{tr.quoteBtn}</button>
+          <button type="submit" className="btn btn-wa btn-block" disabled={!formComplete}>{tr.quoteBtn}</button>
         )}
       </form>
     </div>

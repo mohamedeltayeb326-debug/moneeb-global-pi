@@ -5,10 +5,14 @@ import { t, langs, type Lang } from './translations';
 import { useLang } from './LangProvider';
 import { usePi } from './PiProvider';
 import { SANDBOX } from './products';
+import { useAccount } from './AccountProvider';
+import { useMt } from './market-i18n';
 
 export default function Header() {
   const { lang, setLang } = useLang();
   const { user, ready, busy, signIn } = usePi();
+  const { isAdmin } = useAccount();
+  const m = useMt();
   const [open, setOpen] = useState(false);
   const [hint, setHint] = useState(false);
   const tr = t[lang];
@@ -16,7 +20,7 @@ export default function Header() {
 
   const links: [string, string][] = [
     ['/', tr.home], ['/equipment', tr.equipment], ['/fertilizers', tr.fertilizers],
-    ['/lands', tr.lands], ['/track', tr.trackShip],
+    ['/lands', tr.lands], ['/account', m.nav.account],
   ];
 
   const onSignIn = async () => setHint(!(await signIn()));
@@ -34,6 +38,7 @@ export default function Header() {
           {links.map(([href, label]) => (
             <Link key={href} href={href} onClick={close}>{label}</Link>
           ))}
+          {isAdmin && <Link href="/admin" onClick={close}>{m.nav.admin}</Link>}
           <Link href="/order" className="btn btn-gold btn-sm" onClick={close}>{tr.order}</Link>
         </nav>
 
@@ -46,8 +51,8 @@ export default function Header() {
           <select className="lang-select" aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
             {langs.map((l) => (<option key={l.id} value={l.id}>{l.label}</option>))}
           </select>
-          <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>☰</button>
         </div>
+        <button className="menu-btn" aria-label="Menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>☰</button>
       </div>
       {hint && !user && <div className="hint-bar">{tr.openPi}</div>}
     </header>

@@ -1,5 +1,6 @@
 import { bad, hasKey, piCall } from '../_lib';
 import { asText, db, getOrder, markPaid, recordPayment, sameAmount } from '../_db';
+import { notifyPaidOrder } from '../_notify';
 
 // يكمل الدفعة على Pi ثم يحوّل الطلب إلى paid ويولّد رمز التتبع. آمن عند التكرار (idempotent).
 export async function POST(req: Request) {
@@ -37,5 +38,7 @@ export async function POST(req: Request) {
     pi_uid: asText(p.user_uid), amount: Number(p.amount), memo: asText(p.memo),
     product: order.product, txid: finalTxid, completed_at: new Date().toISOString(),
   });
+  // إشعار صاحب المتجر مرة واحدة فقط: عند أول إتمام فعلي (لا عند التكرار)
+  if (paid.ok) await notifyPaidOrder(paid.order as unknown as Record<string, unknown>);
   return Response.json({ ok: true, trackingCode, orderId: order.id });
 }
