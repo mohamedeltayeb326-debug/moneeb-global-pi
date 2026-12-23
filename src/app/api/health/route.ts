@@ -69,7 +69,7 @@ export async function GET() {
       supabaseUrlSet: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL),
       serviceRoleSet: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
       ordersTableReachable,
-      ordersError,
+      ordersError: sandbox ? ordersError : null, // لا نكشف نص الخطأ على Mainnet
       siteUrl: SITE_URL,
       validationKeyUrl: `${SITE_URL}/validation-key.txt`,
     },

@@ -92,7 +92,12 @@ function OrderForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ accessToken, name: form.name, phone: form.phone, country: form.country, city: form.city, product: form.product, quantity: qty, notes: form.notes }),
       });
-      if (!res.ok) { setMsg({ kind: 'err', text: tr.orderErr }); return; }
+      if (!res.ok) {
+        // في وضع الاختبار نُظهر رمز الخطأ القادم من الخادم لتسهيل التشخيص
+        const err = await res.json().catch(() => ({}));
+        setMsg({ kind: 'err', text: SANDBOX && err?.error ? `${tr.orderErr} [${err.error}]` : tr.orderErr });
+        return;
+      }
       const { orderId, totalPi } = await res.json();
 
       const r = await pay({ amount: totalPi, memo: `Sudan Agro order ${String(orderId).slice(0, 8)}`, metadata: { orderId } });
@@ -100,7 +105,8 @@ function OrderForm() {
       setReceipt({ trackingCode: r.trackingCode, total: totalPi });
     } catch (e) {
       const cancelled = e instanceof Error && e.message === 'cancelled';
-      setMsg({ kind: 'err', text: cancelled ? tr.depCancel : tr.depFail });
+      const detail = SANDBOX && !cancelled && e instanceof Error ? ` [${e.message}]` : '';
+      setMsg({ kind: 'err', text: cancelled ? tr.depCancel : `${tr.depFail}${detail}` });
     } finally {
       setWorking(false);
     }
@@ -137,7 +143,7 @@ function OrderForm() {
         <div className="alert alert-ok" style={{ textAlign: 'center', padding: 24 }}>
           <h2 style={{ marginTop: 0 }}>✓ {tr.depOk}</h2>
           <p>{tr.yourCode}</p>
-          <p style={{ fontSize: 28, fontWeight: 800, letterSpacing: 1 }} dir="ltr">{receipt.trackingCode}</p>
+          <p style={{ fontSize: 'clamp(20px, 7vw, 28px)', fontWeight: 800, letterSpacing: 1, whiteSpace: 'nowrap', margin: '8px 0 16px' }} dir="ltr">{receipt.trackingCode}</p>
           <div className="cta-row">
             <Link className="btn btn-primary" href={`/track/${receipt.trackingCode}`}>{tr.trackOrder}</Link>
             <a className="btn btn-wa" href={waUrl(confirmText)} target="_blank" rel="noopener noreferrer">{tr.depOkSend}</a>
