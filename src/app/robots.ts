@@ -3,7 +3,7 @@ import { SITE_URL } from './products';
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: '*', allow: '/', disallow: ['/invoice', '/track', '/api/'] },
+    rules: { userAgent: '*', allow: '/', disallow: ['/invoice', '/track', '/account', '/admin', '/api/'] },
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

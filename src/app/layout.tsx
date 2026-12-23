@@ -5,6 +5,7 @@ import Footer from './Footer';
 import WhatsAppFab from './WhatsAppFab';
 import { LangProvider } from './LangProvider';
 import { PiProvider } from './PiProvider';
+import { AccountProvider } from './AccountProvider';
 import { SITE_URL } from './products';
 
 export const metadata: Metadata = {
@@ -38,10 +39,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         <LangProvider>
           <PiProvider>
-            <Header />
-            <main>{children}</main>
-            <Footer />
-            <WhatsAppFab />
+            <AccountProvider>
+              <Header />
+              <main>{children}</main>
+              <Footer />
+              <WhatsAppFab />
+            </AccountProvider>
           </PiProvider>
         </LangProvider>
       </body>
