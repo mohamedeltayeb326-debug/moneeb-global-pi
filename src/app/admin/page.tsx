@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
 import { usePi } from '../PiProvider';
 import { useLang } from '../LangProvider';
 import { useMt } from '../market-i18n';
@@ -14,7 +15,8 @@ type Filter = 'all' | 'pending' | 'verified' | 'suppliers' | 'buyers' | 'suspend
 
 export default function AdminPage() {
   const { lang } = useLang();
-  const m = useMt().adm;
+  const mt = useMt();
+  const m = mt.adm;
   const { user, ready, busy, signIn, token } = usePi();
   const [list, setList] = useState<Acc[]>([]);
   const [state, setState] = useState<'idle' | 'loading' | 'forbidden' | 'error' | 'ready'>('idle');
@@ -83,7 +85,7 @@ export default function AdminPage() {
 
   return (
     <div className="container section">
-      <div className="page-head"><h1>{m.title}</h1><p className="muted small">{shown.length} / {list.length} {m.total}</p></div>
+      <div className="page-head"><h1>{m.title}</h1><p className="muted small">{shown.length} / {list.length} {m.total}</p><p><Link href="/admin/listings" className="btn btn-gold btn-sm">{mt.nav.reviewListings}</Link></p></div>
       <div className="checks" style={{ marginBottom: 16 }}>
         {filters.map(([k, label]) => (<button key={k} type="button" className={`check ${filter === k ? 'on' : ''}`} onClick={() => setFilter(k)}>{label}</button>))}
       </div>
@@ -96,15 +98,15 @@ export default function AdminPage() {
             <tbody>
               {shown.map((a) => (
                 <tr key={a.uid}>
-                  <td dir="ltr">@{a.piUsername}</td>
-                  <td>{a.role === 'buyer' ? m.buyer : m.supplier}</td>
-                  <td>{a.displayName}{a.companyName ? <><br /><span className="muted small">{a.companyName}</span></> : null}</td>
-                  <td>{[a.city, a.country].filter(Boolean).join(', ')}</td>
-                  <td dir="ltr">{a.phone}</td>
-                  <td className="small">{a.crops.map((c) => nameOf(c, lang)).join(', ')}</td>
-                  <td>{a.identityVerifiedAt ? <span className="pill pill-ok">✓</span> : '—'}</td>
-                  <td>{a.qualityVerifiedAt ? <span className="pill pill-gold" title={a.qualityRef ?? ''}>★ {a.qualityRef}</span> : '—'}</td>
-                  <td>
+                  <td data-label={m.thUser} dir="ltr">@{a.piUsername}</td>
+                  <td data-label={m.thRole}>{a.role === 'buyer' ? m.buyer : m.supplier}</td>
+                  <td data-label={m.thName}>{a.displayName}{a.companyName ? <><br /><span className="muted small">{a.companyName}</span></> : null}</td>
+                  <td data-label={m.thWhere}>{[a.city, a.country].filter(Boolean).join(', ')}</td>
+                  <td data-label={m.thPhone} dir="ltr">{a.phone}</td>
+                  <td data-label={m.thCrops} className="small">{a.crops.map((c) => nameOf(c, lang)).join(', ')}</td>
+                  <td data-label={m.thIdentity}>{a.identityVerifiedAt ? <span className="pill pill-ok">✓</span> : '—'}</td>
+                  <td data-label={m.thQuality}>{a.qualityVerifiedAt ? <span className="pill pill-gold" title={a.qualityRef ?? ''}>★ {a.qualityRef}</span> : '—'}</td>
+                  <td data-label={m.thActions}>
                     <div className="act">
                       {a.identityVerifiedAt
                         ? <button className="btn btn-ghost-dark btn-sm" disabled={working !== null} onClick={() => act(a.uid, 'revoke_identity')}>{m.revokeId}</button>
