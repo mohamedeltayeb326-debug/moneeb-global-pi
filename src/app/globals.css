@@ -106,3 +106,11 @@ a{color:inherit}img{max-width:100%}h1,h2,h3{line-height:1.25;margin:0 0 .5em}p{m
 .btn-ghost-dark{background:#fff;color:var(--ink);border:1px solid #cfdad2}
 .mini-input{font:inherit;font-size:13px;padding:6px 8px;border:1px solid #cfdad2;border-radius:8px;width:150px}
 @media(max-width:600px){.role-grid{grid-template-columns:1fr}}
+@media(max-width:760px){
+  .tbl thead{display:none}
+  .tbl,.tbl tbody{display:block}
+  .tbl tr{display:block;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:6px 4px}
+  .tbl td{display:flex;justify-content:space-between;gap:12px;border:0;padding:5px 8px;text-align:end}
+  .tbl td::before{content:attr(data-label);font-weight:700;color:var(--mut);text-align:start;flex:0 0 38%}
+  .tbl td .act{justify-content:flex-end}
+}
