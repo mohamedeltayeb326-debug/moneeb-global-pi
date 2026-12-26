@@ -1,5 +1,3 @@
-import { WHATSAPP_NUMBER } from './products';
-
 type Section = { h: string; p: string };
 export const privacy: Record<'en' | 'ar', { title: string; updated: string; sections: Section[] }> = {
   en: {
@@ -12,7 +10,6 @@ export const privacy: Record<'en' | 'ar', { title: string; updated: string; sect
       { h: 'Retention', p: 'We keep order records for as long as needed to deliver your order and for accounting. After delivery you can ask us to delete your personal details (name, phone and address data).' },
       { h: 'Sharing', p: 'We do not sell your data. Information is shared only with the services needed to run the app: Pi Network (sign-in and payments), Supabase (our database), a messaging service used to notify our team of new paid orders (Telegram), and our hosting provider.' },
       { h: 'Your choices', p: 'You can browse the whole site without signing in. To place a paid order you must sign in with Pi. To ask about, correct or delete your data, contact us on WhatsApp.' },
-      { h: 'Contact', p: `WhatsApp: +${WHATSAPP_NUMBER}` },
     ],
   },
   ar: {
@@ -25,7 +22,6 @@ export const privacy: Record<'en' | 'ar', { title: string; updated: string; sect
       { h: 'مدة الاحتفاظ', p: 'نحتفظ بسجلات الطلبات للمدة اللازمة لتسليم طلبك وللمحاسبة. وبعد التسليم يمكنك أن تطلب حذف بياناتك الشخصية (الاسم والهاتف والعنوان).' },
       { h: 'المشاركة', p: 'لا نبيع بياناتك. تُشارك المعلومات فقط مع الخدمات اللازمة لتشغيل التطبيق: شبكة Pi (الدخول والمدفوعات) وSupabase (قاعدة بياناتنا) وخدمة مراسلة لإبلاغ فريقنا بالطلبات المدفوعة الجديدة (Telegram) ومزوّد الاستضافة.' },
       { h: 'خياراتك', p: 'يمكنك تصفح الموقع كاملاً دون تسجيل الدخول. ولإتمام طلب مدفوع يجب تسجيل الدخول عبر Pi. وللاستفسار عن بياناتك أو تصحيحها أو حذفها تواصل معنا عبر واتساب.' },
-      { h: 'التواصل', p: `واتساب: +${WHATSAPP_NUMBER}` },
     ],
   },
 };

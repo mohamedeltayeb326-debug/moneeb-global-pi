@@ -78,7 +78,6 @@ a{color:inherit}img{max-width:100%}h1,h2,h3{line-height:1.25;margin:0 0 .5em}p{m
 /* privacy */
 .prose h2{font-size:20px;color:var(--g800);margin-top:28px}
 .img-ph{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:42px}.img-ph small{font-size:15px;color:var(--mut)}
-/* faq + floating whatsapp */
 .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:700}.faq p{margin:10px 0 0;color:var(--mut)}
 .fab{position:fixed;bottom:20px;inset-inline-end:20px;z-index:50;width:56px;height:56px;border-radius:50%;background:#22c55e;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}

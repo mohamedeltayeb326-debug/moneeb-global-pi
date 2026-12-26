@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { t } from './translations';
 import { useLang } from './LangProvider';
-import { WHATSAPP_NUMBER } from './products';
 
 export default function Footer() {
   const { lang } = useLang();
@@ -19,7 +18,6 @@ export default function Footer() {
           <Link href="/order">{tr.order}</Link>
           <Link href="/track">{tr.trackShip}</Link>
           <Link href="/privacy">{tr.privacy}</Link>
-          <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </div>
       </div>
       <div className="container small copy">{tr.footRights.replace('{y}', String(new Date().getFullYear()))}</div>

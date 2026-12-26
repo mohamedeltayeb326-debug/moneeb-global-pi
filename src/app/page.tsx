@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { t } from './translations';
-import { PRICE_PI, SANDBOX, WHATSAPP_NUMBER, crops, formatPi } from './products';
+import { PRICE_PI, SANDBOX, crops, formatPi } from './products';
 import { useLang } from './LangProvider';
 import CardImage from './CardImage';
 
@@ -21,7 +21,6 @@ export default function Home() {
           <div className="cta-row">
             <Link href="/order" className="btn btn-gold">{tr.orderNowBtn}</Link>
             <Link href="/track" className="btn btn-ghost">{tr.trackBtn}</Link>
-            <a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer" className="btn btn-wa">{tr.contactWa}</a>
           </div>
           <div className="chips">
             <span className="chip">{tr.f1}</span><span className="chip">{tr.f2}</span><span className="chip">{tr.f3}</span>

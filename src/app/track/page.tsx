@@ -7,7 +7,6 @@ import Link from "next/link";
 import { useSearchParams, useParams, useRouter } from "next/navigation";
 import { t, type Dict } from "../translations";
 import { useLang } from "../LangProvider";
-import { WHATSAPP_NUMBER } from "../products";
 import { nameOf } from "../productNames";
 
 type Tracking = { code: string; productId?: string; productName?: string; quantity?: number; unit?: string; stage: number; paidAt?: string | null };
@@ -124,7 +123,6 @@ function TrackContent() {
       </div>
 
       <p className="center muted small" style={{ marginTop: 20 }}>
-        <a className="link" href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noopener noreferrer">{tr.trHelp}</a>
       </p>
     </div>
   );

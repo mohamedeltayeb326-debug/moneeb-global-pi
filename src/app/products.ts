@@ -1,6 +1,5 @@
 export type CropKey = 'white' | 'red' | 'gum' | 'peanuts' | 'hibiscus' | 'baobab';
 
-export const WHATSAPP_NUMBER = '905550654473';
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://moneeb-global-pi.vercel.app').replace(/\/$/, '');
 export const SANDBOX = process.env.NEXT_PUBLIC_PI_SANDBOX !== 'false';
 export const MAX_TONS = 5000;
