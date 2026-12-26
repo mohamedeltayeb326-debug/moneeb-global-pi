@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { usePi } from '../PiProvider';
 import { useAccount } from '../AccountProvider';
 import { useLang } from '../LangProvider';
@@ -14,7 +15,8 @@ const empty = { displayName: '', companyName: '', country: '', city: '', phone: 
 
 export default function AccountPage() {
   const { lang } = useLang();
-  const a = useMt().acc;
+  const mt = useMt();
+  const a = mt.acc;
   const { user, ready, busy, signIn, token } = usePi();
   const { account, loading, loaded, refresh } = useAccount();
 
@@ -85,6 +87,7 @@ export default function AccountPage() {
             ? <p className="small" style={{ margin: 0 }}>{a.suspendedNote}</p>
             : !account.identityVerified && <p className="small" style={{ margin: 0 }}>{a.pendingNote}</p>}
           <p className="muted small" style={{ marginBottom: 0 }}>{a.verifyNote}</p>
+          {account.role === 'supplier' && <p style={{ marginBottom: 0 }}><Link href="/listings" className="btn btn-primary btn-sm">{mt.nav.listCrops}</Link></p>}
         </div>
       )}
 

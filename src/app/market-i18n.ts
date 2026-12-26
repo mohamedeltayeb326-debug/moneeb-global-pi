@@ -2,7 +2,7 @@ import { useLang } from './LangProvider';
 
 // نصوص وحدات السوق الجديدة: عربي وإنجليزي (بقية اللغات تعرض الإنجليزية)
 const en = {
-  nav: { account: 'My Account', admin: 'Admin' },
+  nav: { account: 'My Account', admin: 'Admin', market: 'Market', listCrops: 'List your crops', reviewListings: 'Review listings' },
   acc: {
     title: 'My Account', signinPrompt: 'Sign in with Pi to create or manage your MONEEB account.', signinBtn: 'Sign in with Pi',
     loading: 'Loading your account…', chooseRole: 'I am a…',
@@ -33,11 +33,39 @@ const en = {
     suspend: 'Suspend', unsuspend: 'Unsuspend', refPh: 'Inspection report ref.', refNeeded: 'Enter the inspection reference (3+ characters).',
     actionErr: 'The action failed. Please try again.', total: 'accounts',
   },
+  mk: {
+    title: 'Agricultural Marketplace', sub: 'Sudanese crops offered by identity-verified suppliers. Prices shown are indicative, not guaranteed.',
+    allCrops: 'All crops', regionPh: 'Search region or location', empty: 'No listings yet. Approved listings from verified suppliers appear here.',
+    loadErr: 'Could not load the marketplace.', loading: 'Loading…', qty: 'Available', minOrder: 'Minimum order', region: 'Region', location: 'Location',
+    packaging: 'Packaging', quality: 'Quality', moisture: 'Moisture / purity', indicative: 'Indicative price', per: 'per', noPrice: 'Price by quotation',
+    avail: { available: 'Available', limited: 'Limited stock', sold_out: 'Sold out' }, supplier: 'Supplier',
+    verifiedId: 'Identity verified', verifiedQ: 'Quality verified', illustrative: 'Illustrative image', ton: 'ton', kg: 'kg',
+  },
+  ls: {
+    title: 'List Your Crops', sub: 'Add the crops you can supply. Each listing is reviewed by the MONEEB team before it appears in the marketplace.',
+    signinPrompt: 'Sign in with Pi to manage your listings.', loading: 'Loading…', noAccount: 'Create a supplier account first.', notSupplier: 'Only supplier accounts can list crops.',
+    goAccount: 'Go to My Account', suspended: 'Your account is suspended.',
+    notVerifiedNote: 'Your identity is not verified yet. You can prepare listings now; they are published only after our team verifies your identity and approves them.',
+    add: 'Add a listing', edit: 'Edit', cancel: 'Cancel', submit: 'Submit for review', saveEdit: 'Save (returns to review)',
+    crop: 'Crop', titleF: 'Listing title (optional)', region: 'Production region', location: 'Warehouse / port (optional)', quantity: 'Available quantity', unit: 'Unit',
+    minOrder: 'Minimum order (optional)', price: 'Indicative price in Pi per unit (optional)', quality: 'Quality specifications', moisture: 'Moisture / purity',
+    packaging: 'Packaging options', desc: 'Description', availability: 'Availability',
+    pRegion: 'e.g. Gedaref', pLocation: 'e.g. Port Sudan warehouse', pQuality: 'e.g. Grade A', pMoisture: 'e.g. moisture 6%, purity 99%', pPack: 'e.g. 50 kg PP bags', pDesc: 'Anything else buyers should know',
+    status: { pending: 'Awaiting review', approved: 'Published', rejected: 'Rejected', paused: 'Paused' }, reason: 'Reason',
+    pause: 'Pause', resume: 'Resume', del: 'Delete', confirmDelete: 'Delete this listing?', required: 'Please fill in the required fields (marked *).',
+    saved: 'Saved. The listing is awaiting review.', errSave: 'We could not save the listing. Check the fields and try again.', yours: 'Your listings', none: 'You have no listings yet.',
+  },
+  al: {
+    title: 'Admin – Listings', accounts: 'Accounts', fAll: 'All', fPending: 'Pending', fApproved: 'Approved', fRejected: 'Rejected', fPaused: 'Paused',
+    thCrop: 'Crop', thSupplier: 'Supplier', thQty: 'Quantity', thRegion: 'Region', thStatus: 'Status', thActions: 'Actions',
+    approve: 'Approve', reject: 'Reject', unapprove: 'Unpublish', del: 'Delete', reasonPh: 'Rejection reason (required)', reasonNeeded: 'Enter a rejection reason (3+ characters).',
+    needsId: 'Supplier identity is not verified', empty: 'No listings match this filter.', actionErr: 'The action failed. Check that the supplier is identity-verified and not suspended.', confirmDelete: 'Delete this listing?',
+  },
 };
 export type MT = typeof en;
 
 const ar: MT = {
-  nav: { account: 'حسابي', admin: 'الإدارة' },
+  nav: { account: 'حسابي', admin: 'الإدارة', market: 'السوق', listCrops: 'اعرض محاصيلك', reviewListings: 'مراجعة القوائم' },
   acc: {
     title: 'حسابي', signinPrompt: 'سجّل الدخول بـ Pi لإنشاء حسابك في MONEEB أو إدارته.', signinBtn: 'تسجيل الدخول عبر Pi',
     loading: 'جارٍ تحميل حسابك…', chooseRole: 'أنا…',
@@ -46,7 +74,7 @@ const ar: MT = {
     fName: 'الاسم الكامل', fCompany: 'اسم الشركة / المزرعة (اختياري)', fCountry: 'الدولة', fCity: 'المدينة', fPhone: 'الهاتف / واتساب',
     fEmail: 'البريد الإلكتروني (اختياري)', fType: 'نوع النشاط', fCrops: 'المحاصيل', fRegions: 'مناطق الإنتاج / المواقع', fAbout: 'نبذة عن نشاطك (اختياري)',
     pName: 'اسمك الكامل', pCompany: 'مثال: تعاونية القضارف للسمسم', pCountry: 'مثال: السودان', pCity: 'مثال: بورتسودان',
-    pPhone: 'مثال: +249 9XX XXX XXX', pEmail: 'name@example.com', pRegions: 'مثال: القضارف، الجزيرة، بورتسودان', pAbout: 'عرّفنا بنشاطك',
+    pPhone: '+249 912 345 678', pEmail: 'name@example.com', pRegions: 'مثال: القضارف، الجزيرة، بورتسودان', pAbout: 'عرّفنا بنشاطك',
     selectType: 'اختر النوع',
     types: { farmer: 'مزارع', cooperative: 'تعاونية', trader: 'تاجر', exporter: 'مُصدِّر', importer: 'مستورد', distributor: 'موزّع', processor: 'مصنّع', retailer: 'تاجر تجزئة' },
     create: 'إنشاء الحساب', save: 'حفظ الملف الشخصي', editTitle: 'ملفك الشخصي', roleLocked: 'لا يمكن تغيير الدور بعد التسجيل.',
@@ -67,6 +95,34 @@ const ar: MT = {
     buyer: 'مشترٍ', supplier: 'مورّد', verifyId: 'توثيق الهوية', revokeId: 'سحب توثيق الهوية', verifyQ: 'توثيق الجودة', revokeQ: 'سحب توثيق الجودة',
     suspend: 'إيقاف', unsuspend: 'رفع الإيقاف', refPh: 'مرجع تقرير الفحص', refNeeded: 'اكتب مرجع الفحص (3 أحرف على الأقل).',
     actionErr: 'فشل الإجراء. حاول مرة أخرى.', total: 'حساب',
+  },
+  mk: {
+    title: 'السوق الزراعي', sub: 'محاصيل سودانية يعرضها موردون موثّقو الهوية. الأسعار المعروضة استرشادية وليست مضمونة.',
+    allCrops: 'كل المحاصيل', regionPh: 'ابحث بالمنطقة أو الموقع', empty: 'لا توجد قوائم بعد. تظهر هنا القوائم المعتمدة من موردين موثّقين.',
+    loadErr: 'تعذّر تحميل السوق.', loading: 'جارٍ التحميل…', qty: 'المتاح', minOrder: 'الحد الأدنى للطلب', region: 'المنطقة', location: 'الموقع',
+    packaging: 'التعبئة', quality: 'الجودة', moisture: 'الرطوبة / النقاء', indicative: 'سعر استرشادي', per: 'لكل', noPrice: 'السعر بعرض سعر',
+    avail: { available: 'متوفر', limited: 'كمية محدودة', sold_out: 'نفد' }, supplier: 'المورّد',
+    verifiedId: 'هوية موثّقة', verifiedQ: 'جودة موثّقة', illustrative: 'صورة توضيحية', ton: 'طن', kg: 'كجم',
+  },
+  ls: {
+    title: 'اعرض محاصيلك', sub: 'أضف المحاصيل التي تستطيع توريدها. يراجع فريق MONEEB كل قائمة قبل ظهورها في السوق.',
+    signinPrompt: 'سجّل الدخول بـ Pi لإدارة قوائمك.', loading: 'جارٍ التحميل…', noAccount: 'أنشئ حساب مورّد أولاً.', notSupplier: 'حسابات الموردين فقط يمكنها عرض المحاصيل.',
+    goAccount: 'اذهب إلى حسابي', suspended: 'حسابك موقوف.',
+    notVerifiedNote: 'هويتك لم تُوثَّق بعد. يمكنك تجهيز قوائمك الآن، ولا تُنشر إلا بعد أن يوثّق فريقنا هويتك ويوافق عليها.',
+    add: 'إضافة قائمة', edit: 'تعديل', cancel: 'إلغاء', submit: 'إرسال للمراجعة', saveEdit: 'حفظ (تعود للمراجعة)',
+    crop: 'المحصول', titleF: 'عنوان القائمة (اختياري)', region: 'منطقة الإنتاج', location: 'المخزن / الميناء (اختياري)', quantity: 'الكمية المتاحة', unit: 'الوحدة',
+    minOrder: 'الحد الأدنى للطلب (اختياري)', price: 'سعر استرشادي بـ Pi للوحدة (اختياري)', quality: 'مواصفات الجودة', moisture: 'الرطوبة / النقاء',
+    packaging: 'خيارات التعبئة', desc: 'الوصف', availability: 'التوفر',
+    pRegion: 'مثال: القضارف', pLocation: 'مثال: مخزن بورتسودان', pQuality: 'مثال: درجة أولى', pMoisture: 'مثال: رطوبة 6%، نقاء 99%', pPack: 'مثال: أكياس 50 كجم', pDesc: 'أي معلومات أخرى يحتاجها المشترون',
+    status: { pending: 'بانتظار المراجعة', approved: 'منشورة', rejected: 'مرفوضة', paused: 'متوقفة مؤقتاً' }, reason: 'السبب',
+    pause: 'إيقاف مؤقت', resume: 'استئناف', del: 'حذف', confirmDelete: 'حذف هذه القائمة؟', required: 'من فضلك املأ الحقول المطلوبة (المعلَّمة بـ *).',
+    saved: 'تم الحفظ. القائمة بانتظار المراجعة.', errSave: 'تعذّر حفظ القائمة. راجع الحقول وحاول مرة أخرى.', yours: 'قوائمك', none: 'ليس لديك قوائم بعد.',
+  },
+  al: {
+    title: 'الإدارة – القوائم', accounts: 'الحسابات', fAll: 'الكل', fPending: 'قيد المراجعة', fApproved: 'معتمدة', fRejected: 'مرفوضة', fPaused: 'متوقفة',
+    thCrop: 'المحصول', thSupplier: 'المورّد', thQty: 'الكمية', thRegion: 'المنطقة', thStatus: 'الحالة', thActions: 'الإجراءات',
+    approve: 'اعتماد', reject: 'رفض', unapprove: 'إلغاء النشر', del: 'حذف', reasonPh: 'سبب الرفض (مطلوب)', reasonNeeded: 'اكتب سبب الرفض (3 أحرف على الأقل).',
+    needsId: 'هوية المورّد غير موثّقة', empty: 'لا توجد قوائم مطابقة.', actionErr: 'فشل الإجراء. تأكد أن المورّد موثّق الهوية وغير موقوف.', confirmDelete: 'حذف هذه القائمة؟',
   },
 };
 

@@ -39,7 +39,6 @@ Incomplete payments found at sign-in are completed or cancelled automatically (b
 - Public tracking page that never exposes personal data (only product, quantity, stage).
 - 5 languages (English, Arabic with RTL, Turkish, Chinese, French).
 - Catalog pages for equipment, fertilizers and agricultural land; FAQ; privacy policy; 404/error pages; SEO (metadata, canonical, sitemap, robots, JSON-LD); installable web app manifest.
-- Printable invoice page (internal tool, priced in Pi).
 
 ## Getting started
 
@@ -92,7 +91,6 @@ src/app/
   order/                          order form → Pi payment → tracking code
   track/, track/[id]/             shipment tracking
   equipment/ fertilizers/ lands/  catalog pages (quote requests)
-  invoice/                        printable invoice (internal)
   privacy/                        privacy policy
   api/orders                      create order (server-side total)
   api/pi/approve|complete|cancel  payment verification and completion
