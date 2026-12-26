@@ -1,4 +1,5 @@
 'use client';
+import NotFound from '../not-found';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePi } from '../PiProvider';
@@ -61,17 +62,9 @@ export default function AdminPage() {
     }
   };
 
-  if (!user) {
-    return (
-      <div className="container narrow section center">
-        <h1 style={{ color: 'var(--g800)' }}>{m.title}</h1>
-        <p className="muted">{m.signinPrompt}</p>
-        <button className="btn btn-pi" onClick={() => void signIn()} disabled={!ready || busy}>π Pi</button>
-      </div>
-    );
-  }
+  if (!user) return <NotFound />;
   if (state === 'idle' || state === 'loading') return <div className="container section center muted">{m.loading}</div>;
-  if (state === 'forbidden') return <div className="container narrow section center"><h2>{m.notAuth}</h2></div>;
+  if (state === 'forbidden') return <NotFound />;
   if (state === 'error') return <div className="container narrow section center"><h2>{m.loadErr}</h2></div>;
 
   const shown = list.filter((a) =>

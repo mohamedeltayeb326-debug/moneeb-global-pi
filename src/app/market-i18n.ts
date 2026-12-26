@@ -74,7 +74,7 @@ const ar: MT = {
     fName: 'الاسم الكامل', fCompany: 'اسم الشركة / المزرعة (اختياري)', fCountry: 'الدولة', fCity: 'المدينة', fPhone: 'الهاتف / واتساب',
     fEmail: 'البريد الإلكتروني (اختياري)', fType: 'نوع النشاط', fCrops: 'المحاصيل', fRegions: 'مناطق الإنتاج / المواقع', fAbout: 'نبذة عن نشاطك (اختياري)',
     pName: 'اسمك الكامل', pCompany: 'مثال: تعاونية القضارف للسمسم', pCountry: 'مثال: السودان', pCity: 'مثال: بورتسودان',
-    pPhone: 'مثال: +249 9XX XXX XXX', pEmail: 'name@example.com', pRegions: 'مثال: القضارف، الجزيرة، بورتسودان', pAbout: 'عرّفنا بنشاطك',
+    pPhone: '+249 912 345 678', pEmail: 'name@example.com', pRegions: 'مثال: القضارف، الجزيرة، بورتسودان', pAbout: 'عرّفنا بنشاطك',
     selectType: 'اختر النوع',
     types: { farmer: 'مزارع', cooperative: 'تعاونية', trader: 'تاجر', exporter: 'مُصدِّر', importer: 'مستورد', distributor: 'موزّع', processor: 'مصنّع', retailer: 'تاجر تجزئة' },
     create: 'إنشاء الحساب', save: 'حفظ الملف الشخصي', editTitle: 'ملفك الشخصي', roleLocked: 'لا يمكن تغيير الدور بعد التسجيل.',
