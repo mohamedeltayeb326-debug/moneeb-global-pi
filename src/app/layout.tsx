@@ -2,7 +2,6 @@ import './globals.css';
 import type { Metadata, Viewport } from 'next';
 import Header from './Header';
 import Footer from './Footer';
-import WhatsAppFab from './WhatsAppFab';
 import { LangProvider } from './LangProvider';
 import { PiProvider } from './PiProvider';
 import { AccountProvider } from './AccountProvider';
@@ -43,7 +42,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Header />
               <main>{children}</main>
               <Footer />
-              <WhatsAppFab />
             </AccountProvider>
           </PiProvider>
         </LangProvider>

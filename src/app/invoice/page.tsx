@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { PRICE_PI, WHATSAPP_NUMBER } from "../products";
+import { PRICE_PI } from "../products";
 
 const fmt = (n: number) => n.toLocaleString("en-US", { maximumFractionDigits: 7 });
 
@@ -72,7 +72,6 @@ export default function InvoicePage() {
             </div>
             <div>
               <p><b>البائع:</b> MONEEB GLOBAL - سودان أجرو</p>
-              <p><b>واتساب:</b> {WHATSAPP_NUMBER}</p>
             </div>
           </div>
 

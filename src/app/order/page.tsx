@@ -2,8 +2,8 @@
 import { useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
-import { MAX_TONS, PRICE_PI, SANDBOX, WHATSAPP_NUMBER, formatPi, isPriced, orderTotalPi } from '../products';
 import { t } from '../translations';
+import { PRICE_PI, isPriced, MAX_TONS, orderTotalPi, SANDBOX, formatPi } from '../products';
 import { useLang } from '../LangProvider';
 import { usePi } from '../PiProvider';
 import { allProductIds, cropIds, equipmentIds, fertilizerIds, landIds, nameOf } from '../productNames';
@@ -32,7 +32,6 @@ const SECTION_INFO: Record<Section, { labelAr: string; labelEn: string; unitAr: 
   lands: { labelAr: 'الأراضي الزراعية', labelEn: 'Agricultural Lands', unitAr: 'فدان / قطعة', unitEn: 'feddan / plot' },
 };
 
-const waUrl = (text: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
 
 function OrderForm() {
   const { lang } = useLang();
@@ -128,7 +127,7 @@ function OrderForm() {
       `الكمية / Quantity: ${form.quantity.trim()} (${info.unitAr} / ${info.unitEn})\n` +
       `ملاحظات: ${form.notes.trim()}\n` +
       `الدفع: Pi`;
-    window.open(waUrl(text), '_blank', 'noopener');
+    // Quote request handled inside the app
   };
 
   const onSubmit = (e: React.FormEvent) => {
@@ -137,7 +136,6 @@ function OrderForm() {
   };
 
   if (receipt) {
-    const confirmText = `تأكيد دفع Pi / Pi payment confirmed\nرمز التتبع: ${receipt.trackingCode}\nالمنتج: ${nameOf(form.product, 'ar')} / ${nameOf(form.product, 'en')}\nالكمية: ${form.quantity}\nالإجمالي: ${formatPi(receipt.total)}`;
     return (
       <div className="container narrow section">
         <div className="alert alert-ok" style={{ textAlign: 'center', padding: 24 }}>
@@ -146,7 +144,6 @@ function OrderForm() {
           <p style={{ fontSize: 'clamp(20px, 7vw, 28px)', fontWeight: 800, letterSpacing: 1, whiteSpace: 'nowrap', margin: '8px 0 16px' }} dir="ltr">{receipt.trackingCode}</p>
           <div className="cta-row">
             <Link className="btn btn-primary" href={`/track/${receipt.trackingCode}`}>{tr.trackOrder}</Link>
-            <a className="btn btn-wa" href={waUrl(confirmText)} target="_blank" rel="noopener noreferrer">{tr.depOkSend}</a>
           </div>
         </div>
       </div>
