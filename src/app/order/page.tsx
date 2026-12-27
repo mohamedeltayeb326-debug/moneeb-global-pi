@@ -43,7 +43,7 @@ function OrderForm() {
 
   const [section, setSection] = useState<Section>(() => sectionOf(urlProduct));
   const [form, setForm] = useState({ name: '', phone: '', country: '', city: '', product: urlProduct, quantity: '', notes: '' });
-  const [msg, setMsg] = useState<{ kind: 'warn' | 'err'; text: string } | null>(null);
+  const [msg, setMsg] = useState<{ kind: 'warn' | 'err' | 'ok'; text: string } | null>(null);
   const [working, setWorking] = useState(false);
   const [receipt, setReceipt] = useState<{ trackingCode: string; total: number } | null>(null);
 
@@ -111,23 +111,29 @@ function OrderForm() {
     }
   };
 
-  // ===== منتجات بلا سعر ثابت (معدات/أسمدة/أراضٍ): طلب عرض سعر عبر واتساب (تواصل فقط، لا دفع) =====
-  const requestQuote = () => {
+  // ===== منتجات بلا سعر ثابت (معدات/أسمدة/أراضٍ): طلب عرض سعر (تواصل فقط، لا دفع) =====
+  const requestQuote = async () => {
     if (!basicsValid() || !form.quantity.trim()) { setMsg({ kind: 'warn', text: tr.fillAll }); return; }
     setMsg(null);
-    const info = SECTION_INFO[section];
-    const text =
-      `طلب عرض سعر من Sudan Agro / Quote request\n\n` +
-      `الاسم: ${form.name.trim()}\n` +
-      `الهاتف / واتساب: ${form.phone.trim()}\n` +
-      `الدولة: ${form.country.trim()}\n` +
-      `المدينة: ${form.city.trim()}\n` +
-      `القسم / Section: ${info.labelAr} / ${info.labelEn}\n` +
-      `المنتج / Product: ${nameOf(form.product, 'ar')} / ${nameOf(form.product, 'en')}\n` +
-      `الكمية / Quantity: ${form.quantity.trim()} (${info.unitAr} / ${info.unitEn})\n` +
-      `ملاحظات: ${form.notes.trim()}\n` +
-      `الدفع: Pi`;
-    // Quote request handled inside the app
+    setWorking(true);
+    try {
+      const res = await fetch('/api/quotes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: form.name, phone: form.phone, country: form.country, city: form.city, section, product: form.product, quantity: form.quantity, unit: SECTION_INFO[section].unitEn, notes: form.notes }),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        setMsg({ kind: 'err', text: err?.error ? `${tr.quoteErr} [${err.error}]` : tr.quoteErr });
+        return;
+      }
+      const { id } = await res.json();
+      setMsg({ kind: 'ok' as any, text: `${tr.quoteOk} ${String(id).slice(0, 8)}` });
+    } catch (e) {
+      setMsg({ kind: 'err', text: tr.quoteErr });
+    } finally {
+      setWorking(false);
+    }
   };
 
   const onSubmit = (e: React.FormEvent) => {
@@ -213,7 +219,7 @@ function OrderForm() {
 
         <label className="field">{tr.lNotes}<textarea name="notes" rows={3} value={form.notes} onChange={onChange} placeholder={tr.pNotes} /></label>
 
-        {msg && <div className={`alert ${msg.kind === 'warn' ? 'alert-warn' : 'alert-err'}`}>{msg.text}</div>}
+        {msg && <div className={`alert ${msg.kind === 'warn' ? 'alert-warn' : msg.kind === 'ok' ? 'alert-ok' : 'alert-err'}`}>{msg.text}</div>}
 
         {isCropSection ? (
           <>
@@ -222,7 +228,7 @@ function OrderForm() {
             <p className="small muted" style={{ margin: 0 }}>{tr.depDesc}</p>
           </>
         ) : (
-          <button type="submit" className="btn btn-wa btn-block" disabled={!formComplete}>{tr.quoteBtn}</button>
+          <button type="submit" className="btn btn-wa btn-block" disabled={working || !formComplete}>{working ? tr.depBusy : tr.quoteBtn}</button>
         )}
       </form>
     </div>

@@ -82,6 +82,34 @@ create trigger pi_payments_set_updated_at
 alter table public.pi_payments enable row level security;
 revoke all on public.pi_payments from anon, authenticated;
 
+-- ---------- quotes: طلبات عروض السعر (منتجات بلا سعر ثابت) ----------
+create table if not exists public.quotes (
+  id               uuid primary key default gen_random_uuid(),
+  buyer_name       text not null,
+  buyer_phone      text not null,
+  country          text not null,
+  city             text not null,
+  section          text not null check (section in ('equipment', 'fertilizers', 'lands')),
+  product          text not null,
+  quantity         text not null,
+  unit             text not null default 'piece',
+  notes            text,
+  status           text not null default 'pending'
+                   check (status in ('pending', 'quoted', 'closed')),
+  created_at       timestamptz not null default now(),
+  updated_at       timestamptz not null default now()
+);
+
+create index if not exists quotes_status_idx on public.quotes (status, created_at desc);
+
+drop trigger if exists quotes_set_updated_at on public.quotes;
+create trigger quotes_set_updated_at
+  before update on public.quotes
+  for each row execute function public.set_updated_at();
+
+alter table public.quotes enable row level security;
+revoke all on public.quotes from anon, authenticated;
+
 -- ---------- مراجعة سريعة (من SQL Editor) ----------
 --   select tracking_code, status, stage, product, quantity, total_pi, buyer_name, buyer_phone, city, created_at
 --   from public.orders order by created_at desc limit 50;

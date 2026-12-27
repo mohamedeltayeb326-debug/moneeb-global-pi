@@ -82,6 +82,8 @@ const en = {
   trackOrder: "Track this order",
   orderErr: "We could not create your order. Please try again.",
   invalidQty: "Enter a valid quantity.",
+  quoteOk: "Quote request received. Reference:",
+  quoteErr: "Could not send quote request. Please try again.",
 };
 
 export type Dict = { [K in keyof typeof en]: string };
@@ -156,6 +158,8 @@ const ar: Dict = {
   trackOrder: "تتبّع هذا الطلب",
   orderErr: "تعذّر إنشاء طلبك. حاول مرة أخرى.",
   invalidQty: "أدخل كمية صحيحة.",
+  quoteOk: "تم استلام طلب عرض السعر. المرجع:",
+  quoteErr: "تعذّر إرسال طلب عرض السعر. حاول مرة أخرى.",
 };
 
 const tr: Dict = {
@@ -228,6 +232,8 @@ const tr: Dict = {
   trackOrder: "Bu siparişi takip et",
   orderErr: "Siparişiniz oluşturulamadı. Lütfen tekrar deneyin.",
   invalidQty: "Geçerli bir miktar girin.",
+  quoteOk: "Teklif talebiniz alındı. Referans:",
+  quoteErr: "Teklif talebi gönderilemedi. Lütfen tekrar deneyin.",
 };
 
 const zh: Dict = {
@@ -300,6 +306,8 @@ const zh: Dict = {
   trackOrder: "追踪此订单",
   orderErr: "无法创建订单,请重试。",
   invalidQty: "请输入有效数量。",
+  quoteOk: "已收到询价请求。参考编号:",
+  quoteErr: "无法发送询价请求，请重试。",
 };
 
 const fr: Dict = {
@@ -372,6 +380,8 @@ const fr: Dict = {
   trackOrder: "Suivre cette commande",
   orderErr: "Impossible de créer votre commande. Veuillez réessayer.",
   invalidQty: "Saisissez une quantité valide.",
+  quoteOk: "Demande de devis reçue. Référence :",
+  quoteErr: "Impossible d'envoyer la demande de devis. Veuillez réessayer.",
 };
 
 export const t: Record<Lang, Dict> = { en, ar, tr, zh, fr };
