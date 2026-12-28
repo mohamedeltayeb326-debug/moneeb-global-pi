@@ -2,7 +2,7 @@ import { nameOf } from '../../productNames';
 
 // إشعار صاحب المتجر بطلب جديد مدفوع. يعمل بأي من الطريقتين (أو كلتيهما) إن ضُبطت متغيراتها:
 //  - Telegram:  TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
-//  - Webhook:   NOTIFY_WEBHOOK_URL (لربطه بـ Make / Zapier / n8n وإرسال واتساب منها)
+//  - Webhook:   NOTIFY_WEBHOOK_URL (لربطه بـ Make / Zapier / n8n)
 // الإشعار "بأفضل جهد": أي فشل فيه لا يؤثر على الدفع ولا على الاستجابة.
 async function post(url: string, body: unknown) {
   const ctrl = new AbortController();
