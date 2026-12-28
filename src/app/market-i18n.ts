@@ -2,7 +2,7 @@ import { useLang } from './LangProvider';
 
 // نصوص وحدات السوق الجديدة: عربي وإنجليزي (بقية اللغات تعرض الإنجليزية)
 const en = {
-  nav: { account: 'My Account', admin: 'Admin', market: 'Market', listCrops: 'List your crops', reviewListings: 'Review listings' },
+  nav: { account: 'My Account', admin: 'Admin', market: 'Market', listCrops: 'List your crops', reviewListings: 'Review listings', reviewQuotes: 'Review quotes' },
   acc: {
     title: 'My Account', signinPrompt: 'Sign in with Pi to create or manage your MONEEB account.', signinBtn: 'Sign in with Pi',
     loading: 'Loading your account…', chooseRole: 'I am a…',
@@ -61,11 +61,17 @@ const en = {
     approve: 'Approve', reject: 'Reject', unapprove: 'Unpublish', del: 'Delete', reasonPh: 'Rejection reason (required)', reasonNeeded: 'Enter a rejection reason (3+ characters).',
     needsId: 'Supplier identity is not verified', empty: 'No listings match this filter.', actionErr: 'The action failed. Check that the supplier is identity-verified and not suspended.', confirmDelete: 'Delete this listing?',
   },
+  aq: {
+    title: 'Admin – Quotes', listings: 'Listings', fAll: 'All', fPending: 'Pending', fQuoted: 'Quoted', fClosed: 'Closed',
+    thId: 'Reference', thSection: 'Section', thProduct: 'Product', thQty: 'Quantity', thUnit: 'Unit', thStatus: 'Status', thBuyer: 'Buyer', thPhone: 'Phone', thLocation: 'Location', thNotes: 'Notes', thActions: 'Actions',
+    statusPending: 'Pending', statusQuoted: 'Quoted', statusClosed: 'Closed',
+    empty: 'No quotes match this filter.', actionErr: 'The action failed. Try again.', confirm: 'Change this quote status?',
+  },
 };
 export type MT = typeof en;
 
 const ar: MT = {
-  nav: { account: 'حسابي', admin: 'الإدارة', market: 'السوق', listCrops: 'اعرض محاصيلك', reviewListings: 'مراجعة القوائم' },
+  nav: { account: 'حسابي', admin: 'الإدارة', market: 'السوق', listCrops: 'اعرض محاصيلك', reviewListings: 'مراجعة القوائم', reviewQuotes: 'مراجعة عروض الأسعار' },
   acc: {
     title: 'حسابي', signinPrompt: 'سجّل الدخول بـ Pi لإنشاء حسابك في MONEEB أو إدارته.', signinBtn: 'تسجيل الدخول عبر Pi',
     loading: 'جارٍ تحميل حسابك…', chooseRole: 'أنا…',
@@ -123,6 +129,12 @@ const ar: MT = {
     thCrop: 'المحصول', thSupplier: 'المورّد', thQty: 'الكمية', thRegion: 'المنطقة', thStatus: 'الحالة', thActions: 'الإجراءات',
     approve: 'اعتماد', reject: 'رفض', unapprove: 'إلغاء النشر', del: 'حذف', reasonPh: 'سبب الرفض (مطلوب)', reasonNeeded: 'اكتب سبب الرفض (3 أحرف على الأقل).',
     needsId: 'هوية المورّد غير موثّقة', empty: 'لا توجد قوائم مطابقة.', actionErr: 'فشل الإجراء. تأكد أن المورّد موثّق الهوية وغير موقوف.', confirmDelete: 'حذف هذه القائمة؟',
+  },
+  aq: {
+    title: 'الإدارة – عروض الأسعار', listings: 'القوائم', fAll: 'الكل', fPending: 'قيد الانتظار', fQuoted: 'تم السعر', fClosed: 'مغلق',
+    thId: 'المرجع', thSection: 'القسم', thProduct: 'المنتج', thQty: 'الكمية', thUnit: 'الوحدة', thStatus: 'الحالة', thBuyer: 'المشتري', thPhone: 'الهاتف', thLocation: 'الموقع', thNotes: 'ملاحظات', thActions: 'الإجراءات',
+    statusPending: 'قيد الانتظار', statusQuoted: 'تم السعر', statusClosed: 'مغلق',
+    empty: 'لا توجد عروض أسعار مطابقة.', actionErr: 'فشل الإجراء. حاول مرة أخرى.', confirm: 'تغيير حالة هذا العرض؟',
   },
 };
 

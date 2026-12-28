@@ -78,7 +78,7 @@ export default function AdminPage() {
 
   return (
     <div className="container section">
-      <div className="page-head"><h1>{m.title}</h1><p className="muted small">{shown.length} / {list.length} {m.total}</p><p><Link href="/admin/listings" className="btn btn-gold btn-sm">{mt.nav.reviewListings}</Link></p></div>
+      <div className="page-head"><h1>{m.title}</h1><p className="muted small">{shown.length} / {list.length} {m.total}</p><p><Link href="/admin/listings" className="btn btn-gold btn-sm">{mt.nav.reviewListings}</Link><Link href="/admin/quotes" className="btn btn-gold btn-sm">{mt.nav.reviewQuotes}</Link></p></div>
       <div className="checks" style={{ marginBottom: 16 }}>
         {filters.map(([k, label]) => (<button key={k} type="button" className={`check ${filter === k ? 'on' : ''}`} onClick={() => setFilter(k)}>{label}</button>))}
       </div>

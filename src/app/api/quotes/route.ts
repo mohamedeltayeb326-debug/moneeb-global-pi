@@ -1,4 +1,5 @@
 import { db } from '../pi/_db';
+import { notifyNewQuote } from '../pi/_notify';
 
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
@@ -39,5 +40,9 @@ export async function POST(req: Request) {
     console.error('quote insert failed:', error?.message);
     return Response.json({ error: 'db_error' }, { status: 500 });
   }
+
+  // إشعار بأفضل جهد: يُ await قبل إنهاء الرد، وفشله لا يؤثر على رد 201 ولا على الإنشاء.
+  try { await notifyNewQuote({ id: data[0].id, buyer_name: name, buyer_phone: phone, country, city, section, product, quantity, unit, notes: notes || null }); } catch { /* يُسجّل الخطأ داخل _notify.ts ولا يُوقِف الرد */ }
+
   return Response.json({ id: data[0].id }, { status: 201 });
 }

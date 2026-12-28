@@ -47,3 +47,35 @@ export async function notifyPaidOrder(order: Record<string, unknown>) {
   }
   await Promise.all(jobs);
 }
+
+// إشعار بطلب عرض سعر جديد (منتجات بلا سعر ثابت). "بأفضل جهد": أي فشل لا يؤثر على الرد ولا على الإنشاء.
+export async function notifyNewQuote(quote: Record<string, unknown>) {
+  const s = (k: string) => (quote[k] == null ? '' : String(quote[k]));
+  const text = [
+    '💬 طلب عرض سعر جديد',
+    `المرجع: ${s('id')}`,
+    `القسم: ${s('section')}`,
+    `المنتج: ${s('product')}`,
+    `الكمية: ${s('quantity')} ${s('unit')}`,
+    `الاسم: ${s('buyer_name')}`,
+    `الهاتف: ${s('buyer_phone')}`,
+    `${s('city')}، ${s('country')}`,
+    s('notes') ? `ملاحظات: ${s('notes')}` : '',
+  ].filter(Boolean).join('\n');
+
+  const jobs: Promise<void>[] = [];
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chat = process.env.TELEGRAM_CHAT_ID;
+  if (token && chat) {
+    const base = process.env.TELEGRAM_API_BASE_URL || 'https://api.telegram.org';
+    jobs.push(post(`${base}/bot${token}/sendMessage`, { chat_id: chat, text }));
+  }
+  const hook = process.env.NOTIFY_WEBHOOK_URL;
+  if (hook) {
+    jobs.push(post(hook, {
+      event: 'quote_requested', text,
+      quote: { id: quote.id, section: quote.section, product: quote.product, quantity: quote.quantity, unit: quote.unit, name: quote.buyer_name, phone: quote.buyer_phone, country: quote.country, city: quote.city, notes: quote.notes },
+    }));
+  }
+  await Promise.all(jobs);
+}
