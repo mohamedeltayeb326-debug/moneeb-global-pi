@@ -84,6 +84,18 @@ const en = {
   invalidQty: "Enter a valid quantity.",
   quoteOk: "Quote request received. Reference:",
   quoteErr: "Could not send quote request. Please try again.",
+  // buy requests
+  buyRequests: "Buy Requests",
+  buyRequestsHint: "Sudanese crops requested by international buyers. Contact is made through MONEEB admin; buyers' names and phones are not published.",
+  postBuyRequest: "Post a Buy Request",
+  signInToPost: "Sign in with Pi to post a buy request.",
+  openBuyRequests: "Open Buy Requests",
+  pProduct: "e.g. White Sesame",
+  pQuantity: "10",
+  pDeliveryDuration: "e.g. 2 weeks",
+  pSpecs: "e.g. Grade A, moisture 6%",
+  pDestination: "e.g. Port Sudan",
+  submitBuyRequest: "Publish Request",
 };
 
 export type Dict = { [K in keyof typeof en]: string };
@@ -160,6 +172,18 @@ const ar: Dict = {
   invalidQty: "أدخل كمية صحيحة.",
   quoteOk: "تم استلام طلب عرض السعر. المرجع:",
   quoteErr: "تعذّر إرسال طلب عرض السعر. حاول مرة أخرى.",
+  // buy requests
+  buyRequests: "طلبات الشراء",
+  buyRequestsHint: "محاصيل يطلبها مشترون دوليون. يتم التواصل عبر إدارة MONEEB؛ لا يُنشر اسم المشتري ولا هاتفه.",
+  postBuyRequest: "انشر طلب شراء",
+  signInToPost: "سجّل الدخول عبر Pi لنشر طلب شراء.",
+  openBuyRequests: "طلبات الشراء المفتوحة",
+  pProduct: "مثال: سمسم أبيض",
+  pQuantity: "10",
+  pDeliveryDuration: "مثال: أسبوعان",
+  pSpecs: "مثال: درجة أولى، رطوبة 6%",
+  pDestination: "مثال: بورتسودان",
+  submitBuyRequest: "انشر الطلب",
 };
 
 const tr: Dict = {
@@ -234,6 +258,18 @@ const tr: Dict = {
   invalidQty: "Geçerli bir miktar girin.",
   quoteOk: "Teklif talebiniz alındı. Referans:",
   quoteErr: "Teklif talebi gönderilemedi. Lütfen tekrar deneyin.",
+  // buy requests
+  buyRequests: "Alım İstekleri",
+  buyRequestsHint: "Uluslararası alıcılar tarafından istenen Sudan ürünleri. İletişim MONEEB yönetimi üzerinden sağlanır; alıcıların isim ve telefonları yayımlanmaz.",
+  postBuyRequest: "Alım İsteği Yayınla",
+  signInToPost: "Alım isteği yayınlamak için Pi ile giriş yapın.",
+  openBuyRequests: "Açık Alım İstekleri",
+  pProduct: "ör. Beyaz Susam",
+  pQuantity: "10",
+  pDeliveryDuration: "ör. 2 hafta",
+  pSpecs: "ör. A sınıfı, nem %6",
+  pDestination: "ör. Port Sudan",
+  submitBuyRequest: "İsteği Yayınla",
 };
 
 const zh: Dict = {
@@ -308,6 +344,18 @@ const zh: Dict = {
   invalidQty: "请输入有效数量。",
   quoteOk: "已收到询价请求。参考编号:",
   quoteErr: "无法发送询价请求，请重试。",
+  // buy requests
+  buyRequests: "采购请求",
+  buyRequestsHint: "国际买家请求的苏丹农产品。通过 MONEEB 管理联系，买家姓名和电话不公开。",
+  postBuyRequest: "发布采购请求",
+  signInToPost: "使用 Pi 登录以发布采购请求。",
+  openBuyRequests: "公开采购请求",
+  pProduct: "例如 白芝麻",
+  pQuantity: "10",
+  pDeliveryDuration: "例如 2 周",
+  pSpecs: "例如 A 级，水分 6%",
+  pDestination: "例如 苏丹港",
+  submitBuyRequest: "发布请求",
 };
 
 const fr: Dict = {
@@ -382,6 +430,18 @@ const fr: Dict = {
   invalidQty: "Saisissez une quantité valide.",
   quoteOk: "Demande de devis reçue. Référence :",
   quoteErr: "Impossible d'envoyer la demande de devis. Veuillez réessayer.",
+  // buy requests
+  buyRequests: "Demandes d'achat",
+  buyRequestsHint: "Produits soudanais demandés par des acheteurs internationaux. Le contact se fait via l'administration MONEEB ; noms et téléphones des acheteurs ne sont pas publiés.",
+  postBuyRequest: "Publier une demande d'achat",
+  signInToPost: "Connectez-vous avec Pi pour publier une demande d'achat.",
+  openBuyRequests: "Demandes d'achat ouvertes",
+  pProduct: "ex. Sésame blanc",
+  pQuantity: "10",
+  pDeliveryDuration: "ex. 2 semaines",
+  pSpecs: "ex. Grade A, humidité 6%",
+  pDestination: "ex. Port-Soudan",
+  submitBuyRequest: "Publier la demande",
 };
 
 export const t: Record<Lang, Dict> = { en, ar, tr, zh, fr };

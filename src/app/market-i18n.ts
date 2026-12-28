@@ -2,7 +2,7 @@ import { useLang } from './LangProvider';
 
 // نصوص وحدات السوق الجديدة: عربي وإنجليزي (بقية اللغات تعرض الإنجليزية)
 const en = {
-  nav: { account: 'My Account', admin: 'Admin', market: 'Market', listCrops: 'List your crops', reviewListings: 'Review listings', reviewQuotes: 'Review quotes' },
+  nav: { account: 'My Account', admin: 'Admin', market: 'Market', listCrops: 'List your crops', reviewListings: 'Review listings', reviewQuotes: 'Review quotes', buyRequests: 'Buy Requests' },
   acc: {
     title: 'My Account', signinPrompt: 'Sign in with Pi to create or manage your MONEEB account.', signinBtn: 'Sign in with Pi',
     loading: 'Loading your account…', chooseRole: 'I am a…',
@@ -67,11 +67,18 @@ const en = {
     statusPending: 'Pending', statusQuoted: 'Quoted', statusClosed: 'Closed',
     empty: 'No quotes match this filter.', actionErr: 'The action failed. Try again.', confirm: 'Change this quote status?',
   },
+  br: {
+    title: 'Admin – Buy Requests', fAll: 'All', fPending: 'Pending', fApproved: 'Approved', fRejected: 'Rejected', fClosed: 'Closed',
+    thId: 'Reference', thProduct: 'Product', thQty: 'Quantity', thUnit: 'Unit', thCountry: 'Country', thDuration: 'Delivery', thStatus: 'Status', thActions: 'Actions',
+    approve: 'Approve', reject: 'Reject', reasonPh: 'Rejection reason (required)', reasonNeeded: 'Enter a rejection reason (3+ characters).',
+    actionErr: 'The action failed. Try again.', empty: 'No buy requests match this filter.', loading: 'Loading…', loadErr: 'Could not load buy requests.',
+    statusPending: 'Pending', statusApproved: 'Approved', statusRejected: 'Rejected', statusClosed: 'Closed',
+  },
 };
 export type MT = typeof en;
 
 const ar: MT = {
-  nav: { account: 'حسابي', admin: 'الإدارة', market: 'السوق', listCrops: 'اعرض محاصيلك', reviewListings: 'مراجعة القوائم', reviewQuotes: 'مراجعة عروض الأسعار' },
+  nav: { account: 'حسابي', admin: 'الإدارة', market: 'السوق', listCrops: 'اعرض محاصيلك', reviewListings: 'مراجعة القوائم', reviewQuotes: 'مراجعة عروض الأسعار', buyRequests: 'طلبات الشراء' },
   acc: {
     title: 'حسابي', signinPrompt: 'سجّل الدخول بـ Pi لإنشاء حسابك في MONEEB أو إدارته.', signinBtn: 'تسجيل الدخول عبر Pi',
     loading: 'جارٍ تحميل حسابك…', chooseRole: 'أنا…',
@@ -135,6 +142,13 @@ const ar: MT = {
     thId: 'المرجع', thSection: 'القسم', thProduct: 'المنتج', thQty: 'الكمية', thUnit: 'الوحدة', thStatus: 'الحالة', thBuyer: 'المشتري', thPhone: 'الهاتف', thLocation: 'الموقع', thNotes: 'ملاحظات', thActions: 'الإجراءات',
     statusPending: 'قيد الانتظار', statusQuoted: 'تم السعر', statusClosed: 'مغلق',
     empty: 'لا توجد عروض أسعار مطابقة.', actionErr: 'فشل الإجراء. حاول مرة أخرى.', confirm: 'تغيير حالة هذا العرض؟',
+  },
+  br: {
+    title: 'الإدارة – طلبات الشراء', fAll: 'الكل', fPending: 'قيد الانتظار', fApproved: 'معتمدة', fRejected: 'مرفوضة', fClosed: 'مغلقة',
+    thId: 'المرجع', thProduct: 'المنتج', thQty: 'الكمية', thUnit: 'الوحدة', thCountry: 'الدولة', thDuration: 'مدة التسليم', thStatus: 'الحالة', thActions: 'الإجراءات',
+    approve: 'اعتماد', reject: 'رفض', reasonPh: 'سبب الرفض (مطلوب)', reasonNeeded: 'اكتب سبب الرفض (3 أحرف على الأقل).',
+    actionErr: 'فشل الإجراء. حاول مرة أخرى.', empty: 'لا توجد طلبات شراء مطابقة.', loading: 'جارٍ التحميل…', loadErr: 'تعذّر تحميل طلبات الشراء.',
+    statusPending: 'قيد الانتظار', statusApproved: 'معتمدة', statusRejected: 'مرفوضة', statusClosed: 'مغلقة',
   },
 };
 

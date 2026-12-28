@@ -79,3 +79,35 @@ export async function notifyNewQuote(quote: Record<string, unknown>) {
   }
   await Promise.all(jobs);
 }
+
+// إشعار بطلب شراء جديد في اللوحة العامة. "بأفضل جهد": أي فشل لا يؤثر على الرد ولا على الإنشاء.
+// لا يُ includ اسم/Hاتف المشتري (مخفيان عن اللوحة العامة).
+export async function notifyNewBuyRequest(buyRequest: Record<string, unknown>) {
+  const s = (k: string) => (buyRequest[k] == null ? '' : String(buyRequest[k]));
+  const text = [
+    '🛒 طلب شراء جديد',
+    `المرجع: ${s('id')}`,
+    `المنتج: ${s('product')}`,
+    `الكمية: ${s('quantity')} ${s('unit')}`,
+    `الدولة: ${s('country')}`,
+    `مدة التسليم: ${s('delivery_duration')}`,
+    s('specs') ? `المواصفات: ${s('specs')}` : '',
+    s('destination') ? `الوجهة: ${s('destination')}` : '',
+  ].filter(Boolean).join('\n');
+
+  const jobs: Promise<void>[] = [];
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chat = process.env.TELEGRAM_CHAT_ID;
+  if (token && chat) {
+    const base = process.env.TELEGRAM_API_BASE_URL || 'https://api.telegram.org';
+    jobs.push(post(`${base}/bot${token}/sendMessage`, { chat_id: chat, text }));
+  }
+  const hook = process.env.NOTIFY_WEBHOOK_URL;
+  if (hook) {
+    jobs.push(post(hook, {
+      event: 'buy_requested',
+      buyRequest: { id: buyRequest.id, product: buyRequest.product, quantity: buyRequest.quantity, unit: buyRequest.unit, country: buyRequest.country, deliveryDuration: buyRequest.delivery_duration, specs: buyRequest.specs, destination: buyRequest.destination },
+    }));
+  }
+  await Promise.all(jobs);
+}
