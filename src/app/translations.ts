@@ -96,6 +96,16 @@ const en = {
   pSpecs: "e.g. Grade A, moisture 6%",
   pDestination: "e.g. Port Sudan",
   submitBuyRequest: "Publish Request",
+  productLabel: "Product",
+  quantityLabel: "Quantity",
+  countryLabel: "Country",
+  deliveryLabel: "Delivery time",
+  destinationLabel: "Destination",
+  specsLabel: "Specifications",
+  publishedLabel: "Published",
+  unitKg: "kg",
+  noBuyRequests: "No buy requests published yet.",
+  postAsBuyerOnly: "Posting buy requests is for buyers only.",
 };
 
 export type Dict = { [K in keyof typeof en]: string };
@@ -184,6 +194,16 @@ const ar: Dict = {
   pSpecs: "مثال: درجة أولى، رطوبة 6%",
   pDestination: "مثال: بورتسودان",
   submitBuyRequest: "انشر الطلب",
+  productLabel: "المنتج",
+  quantityLabel: "الكمية",
+  countryLabel: "الدولة",
+  deliveryLabel: "مدة التسليم",
+  destinationLabel: "الوجهة",
+  specsLabel: "المواصفات",
+  publishedLabel: "تاريخ النشر",
+  unitKg: "كجم",
+  noBuyRequests: "لا توجد طلبات شراء منشورة حالياً.",
+  postAsBuyerOnly: "نشر طلبات الشراء للمشترين فقط.",
 };
 
 const tr: Dict = {
@@ -270,6 +290,16 @@ const tr: Dict = {
   pSpecs: "ör. A sınıfı, nem %6",
   pDestination: "ör. Port Sudan",
   submitBuyRequest: "İsteği Yayınla",
+  productLabel: "Ürün",
+  quantityLabel: "Miktar",
+  countryLabel: "Ülke",
+  deliveryLabel: "Teslim süresi",
+  destinationLabel: "Varış yeri",
+  specsLabel: "Özellikler",
+  publishedLabel: "Yayınlanma tarihi",
+  unitKg: "kg",
+  noBuyRequests: "Henüz yayınlanmış alım isteği yok.",
+  postAsBuyerOnly: "Alım istekleri sadece alıcılar tarafından yayınlanabilir.",
 };
 
 const zh: Dict = {
@@ -356,6 +386,16 @@ const zh: Dict = {
   pSpecs: "例如 A 级，水分 6%",
   pDestination: "例如 苏丹港",
   submitBuyRequest: "发布请求",
+  productLabel: "产品",
+  quantityLabel: "数量",
+  countryLabel: "国家",
+  deliveryLabel: "交付期限",
+  destinationLabel: "目的地",
+  specsLabel: "规格",
+  publishedLabel: "发布日期",
+  unitKg: "千克",
+  noBuyRequests: "暂无公开采购请求。",
+  postAsBuyerOnly: "发布采购请求仅限买家。",
 };
 
 const fr: Dict = {
@@ -442,6 +482,16 @@ const fr: Dict = {
   pSpecs: "ex. Grade A, humidité 6%",
   pDestination: "ex. Port-Soudan",
   submitBuyRequest: "Publier la demande",
+  productLabel: "Produit",
+  quantityLabel: "Quantité",
+  countryLabel: "Pays",
+  deliveryLabel: "Délai de livraison",
+  destinationLabel: "Destination",
+  specsLabel: "Spécifications",
+  publishedLabel: "Publié le",
+  unitKg: "kg",
+  noBuyRequests: "Aucune demande d'achat publiée pour le moment.",
+  postAsBuyerOnly: "La publication de demandes d'achat est réservée aux acheteurs.",
 };
 
 export const t: Record<Lang, Dict> = { en, ar, tr, zh, fr };

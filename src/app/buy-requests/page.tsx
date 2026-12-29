@@ -82,8 +82,8 @@ export default function BuyRequestsPage() {
             </select>
             <input required type="number" step="0.001" placeholder="10" value={form.quantity} onChange={(e) => change('quantity', e.target.value)} />
             <select value={form.unit} onChange={(e) => change('unit', e.target.value as any)}>
-              <option value="ton">طن</option>
-              <option value="kg">كجم</option>
+              <option value="ton">{tr.ton}</option>
+              <option value="kg">{tr.unitKg}</option>
             </select>
             <input required placeholder={tr.pCountry} value={form.country} onChange={(e) => change('country', e.target.value)} />
             <input required placeholder={tr.pDeliveryDuration} value={form.deliveryDuration} onChange={(e) => change('deliveryDuration', e.target.value)} />
@@ -93,28 +93,32 @@ export default function BuyRequestsPage() {
           </form>
           {msg && <div className="alert alert-err">{msg}</div>}
         </>
+      ) : account ? (
+        <p className="muted small">{tr.postAsBuyerOnly}</p>
       ) : (
         <p className="muted small">{tr.signInToPost}</p>
       )}
 
       <h3>{tr.openBuyRequests}</h3>
-      {list.length === 0 ? <p className="center muted">لا توجد طلبات شراء منشورة حالياً.</p> : (
+      {list.length === 0 ? (
+        <p className="center muted">{tr.noBuyRequests}</p>
+      ) : (
         <div className="tbl-wrap">
-          <table className="tbl">
-            <thead><tr><th>المنتج</th><th>الكمية</th><th>الوحدة</th><th>الدولة</th><th>مدة التسليم</th><th>تاريخ النشر</th></tr></thead>
-            <tbody>
-              {list.map((r) => (
-                <tr key={r.id}>
-                  <td>{r.product}</td>
-                  <td dir="ltr">{r.quantity}</td>
-                  <td>{r.unit}</td>
-                  <td>{r.country}</td>
-                  <td>{r.delivery_duration}</td>
-                  <td dir="ltr">{new Date(r.created_at).toLocaleDateString(lang === 'ar' ? 'ar-SA' : 'en-US')}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {list.map((r) => (
+            <article key={r.id} className="br-card">
+              <div className="br-kv"><span className="k">{tr.productLabel}</span><span className="v">{nameOf(r.product, lang)}</span></div>
+              <div className="br-kv"><span className="k">{tr.quantityLabel}</span><span className="v">{r.quantity} {r.unit === 'ton' ? tr.ton : tr.unitKg}</span></div>
+              <div className="br-kv"><span className="k">{tr.countryLabel}</span><span className="v">{r.country}</span></div>
+              <div className="br-kv"><span className="k">{tr.deliveryLabel}</span><span className="v">{r.delivery_duration}</span></div>
+              {r.destination && (
+                <div className="br-kv"><span className="k">{tr.destinationLabel}</span><span className="v">{r.destination}</span></div>
+              )}
+              {r.specs && (
+                <div className="br-kv"><span className="k">{tr.specsLabel}</span><span className="v">{r.specs}</span></div>
+              )}
+              <div className="br-kv"><span className="k">{tr.publishedLabel}</span><span className="v" dir="ltr">{new Date(r.created_at).toLocaleDateString(lang === 'ar' ? 'ar-SA' : 'en-US')}</span></div>
+            </article>
+          ))}
         </div>
       )}
     </div>
