@@ -82,7 +82,7 @@ export default function BuyRequestsPage() {
             </select>
             <input required type="number" step="0.001" placeholder="10" value={form.quantity} onChange={(e) => change('quantity', e.target.value)} />
             <select value={form.unit} onChange={(e) => change('unit', e.target.value as any)}>
-              <option value="ton">{tr.ton}</option>
+              <option value="ton">{tr.unitTon}</option>
               <option value="kg">{tr.unitKg}</option>
             </select>
             <input required placeholder={tr.pCountry} value={form.country} onChange={(e) => change('country', e.target.value)} />
@@ -107,7 +107,7 @@ export default function BuyRequestsPage() {
           {list.map((r) => (
             <article key={r.id} className="br-card">
               <div className="br-kv"><span className="k">{tr.productLabel}</span><span className="v">{nameOf(r.product, lang)}</span></div>
-              <div className="br-kv"><span className="k">{tr.quantityLabel}</span><span className="v">{r.quantity} {r.unit === 'ton' ? tr.ton : tr.unitKg}</span></div>
+              <div className="br-kv"><span className="k">{tr.quantityLabel}</span><span className="v">{r.quantity} {r.unit === 'ton' ? tr.unitTon : tr.unitKg}</span></div>
               <div className="br-kv"><span className="k">{tr.countryLabel}</span><span className="v">{r.country}</span></div>
               <div className="br-kv"><span className="k">{tr.deliveryLabel}</span><span className="v">{r.delivery_duration}</span></div>
               {r.destination && (
