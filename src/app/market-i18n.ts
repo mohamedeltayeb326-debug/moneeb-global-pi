@@ -63,9 +63,14 @@ const en = {
   },
   aq: {
     title: 'Admin – Quotes', listings: 'Listings', fAll: 'All', fPending: 'Pending', fQuoted: 'Quoted', fClosed: 'Closed',
-    thId: 'Reference', thSection: 'Section', thProduct: 'Product', thQty: 'Quantity', thUnit: 'Unit', thStatus: 'Status', thBuyer: 'Buyer', thPhone: 'Phone', thLocation: 'Location', thNotes: 'Notes', thActions: 'Actions',
+    thId: 'Reference', thSection: 'Section', thProduct: 'Product', thQty: 'Quantity', thUnit: 'Unit', thStatus: 'Status', thPrice: 'Price', thBuyer: 'Buyer', thPhone: 'Phone', thLocation: 'Location', thNotes: 'Notes', thActions: 'Actions',
     statusPending: 'Pending', statusQuoted: 'Quoted', statusClosed: 'Closed',
-    empty: 'No quotes match this filter.', actionErr: 'The action failed. Try again.', confirm: 'Change this quote status?',
+    pricePerUnit: 'Price per unit', validUntil: 'Valid until', priceNote: 'Terms (e.g. FOB Port Sudan)', priceNotePh: 'Optional terms', confirm: 'Set price', cancel: 'Cancel',
+    unitTon: 'ton', unitKg: 'kg', unitPiece: 'piece',
+    empty: 'No quotes match this filter.', actionErr: 'The action failed. Try again.',
+  },
+  qv: {
+    title: 'Your Quote', sub: 'Enter the phone number you used when requesting the quote.', phoneLabel: 'Phone', phonePh: '+249 912 345 678', phoneRequired: 'Enter your phone number.', invalidPhone: 'Invalid phone number.', checking: 'Checking…', checkBtn: 'Check quote', notFound: 'No matching quote found. Check your reference and phone number.', note: 'The reference number was shown to you when your request was submitted.', result: 'Quote details', product: 'Product', section: 'Section', qty: 'Quantity', price: 'Price per unit', total: 'Total', validUntil: 'Valid until', noteLabel: 'Terms', statusQuoted: 'Price has been set.', statusPending: 'Awaiting price.', back: 'Back to home',
   },
   br: {
     title: 'Admin – Buy Requests', fAll: 'All', fPending: 'Pending', fApproved: 'Approved', fRejected: 'Rejected', fClosed: 'Closed',
@@ -143,9 +148,14 @@ const ar: MT = {
   },
   aq: {
     title: 'الإدارة – عروض الأسعار', listings: 'القوائم', fAll: 'الكل', fPending: 'قيد الانتظار', fQuoted: 'تم السعر', fClosed: 'مغلق',
-    thId: 'المرجع', thSection: 'القسم', thProduct: 'المنتج', thQty: 'الكمية', thUnit: 'الوحدة', thStatus: 'الحالة', thBuyer: 'المشتري', thPhone: 'الهاتف', thLocation: 'الموقع', thNotes: 'ملاحظات', thActions: 'الإجراءات',
+    thId: 'المرجع', thSection: 'القسم', thProduct: 'المنتج', thQty: 'الكمية', thUnit: 'الوحدة', thStatus: 'الحالة', thPrice: 'السعر', thBuyer: 'المشتري', thPhone: 'الهاتف', thLocation: 'الموقع', thNotes: 'ملاحظات', thActions: 'الإجراءات',
     statusPending: 'قيد الانتظار', statusQuoted: 'تم السعر', statusClosed: 'مغلق',
-    empty: 'لا توجد عروض أسعار مطابقة.', actionErr: 'فشل الإجراء. حاول مرة أخرى.', confirm: 'تغيير حالة هذا العرض؟',
+    pricePerUnit: 'سعر الوحدة', validUntil: 'ساري حتى', priceNote: 'الشروط (مثال: تسليم ميناء بورتسودان)', priceNotePh: 'شروط اختيارية', confirm: 'تعيين السعر', cancel: 'إلغاء',
+    unitTon: 'طن', unitKg: 'كجم', unitPiece: 'قطعة',
+    empty: 'لا توجد عروض أسعار مطابقة.', actionErr: 'فشل الإجراء. حاول مرة أخرى.',
+  },
+  qv: {
+    title: 'عرض السعر الخاص بك', sub: 'أدخل رقم الهاتف الذي استخدمته عند طلب عرض السعر.', phoneLabel: 'الهاتف', phonePh: '+249 912 345 678', phoneRequired: 'من فضلك أدخل رقم هاتفك.', invalidPhone: 'رقم هاتف غير صالح.', checking: 'جارٍ التحقق…', checkBtn: 'تحقق من العرض', notFound: 'لا يوجد عرض يطابق المرجع ورقم الهاتف. تحقق منهما وحاول مرة أخرى.', note: 'ظهر لك رقم المرجع عند إرسال طلبك.', result: 'تفاصيل العرض', product: 'المنتج', section: 'القسم', qty: 'الكمية', price: 'سعر الوحدة', total: 'الإجمالي', validUntil: 'ساري حتى', noteLabel: 'الشروط', statusQuoted: 'تم تعيين السعر.', statusPending: 'منتظر تعيين السعر.', back: 'العودة إلى الصفحة الرئيسية',
   },
   br: {
     title: 'الإدارة – طلبات الشراء', fAll: 'الكل', fPending: 'قيد الانتظار', fApproved: 'معتمدة', fRejected: 'مرفوضة', fClosed: 'مغلقة',

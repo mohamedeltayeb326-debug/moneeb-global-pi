@@ -1,0 +1,47 @@
+import { db } from '../../pi/_db';
+import { bad } from '../../pi/_lib';
+
+// التحقق من تطابق المرجع ورقم الهاتف لطلب عرض سعر.
+// يعيد فقط الحقول الآمنة للعرض للطلبer: المنتج، الكمية، سعر الوحدة، الإجمالي المحسوب، العملة، الصلاحية، الشروط، الحالة.
+// لا يعيد الاسم ولا الهاتف ولا أي بيانات تواصل أخرى. خطأ واحد عام عند عدم التطابق.
+export async function POST(req: Request) {
+  const d = db();
+  if (!d) return bad('server_not_configured', 500);
+
+  const b = await req.json().catch(() => ({}));
+  const quoteId = typeof b.quote_id === 'string' ? b.quote_id : '';
+  const phone = typeof b.phone === 'string' ? b.phone : '';
+  if (!quoteId || !phone) return bad('missing_fields', 400);
+
+  const norm = (s: string) => s.replace(/\D/g, '');
+  const target = norm(phone);
+  if (!target) return bad('invalid_phone', 400);
+
+  const { data, error } = await d
+    .from('quotes')
+    .select('section, product, quantity, unit, price_per_unit, price_unit, currency, valid_until, price_note, status, buyer_phone')
+    .eq('id', quoteId)
+    .limit(1);
+  if (error) return bad('db_error', 500);
+  const row = data?.[0];
+  if (!row) return bad('not_found', 400);
+
+  // تطابق الهاتف بعد التطابق (تطبيع الأرقام فقط)
+  if (norm(row.buyer_phone) !== target) return bad('not_found', 400);
+
+  const total = row.price_per_unit != null ? Number(row.price_per_unit) * Number(row.quantity) : null;
+
+  return Response.json({
+    status: row.status,
+    section: row.section,
+    product: row.product,
+    quantity: row.quantity,
+    unit: row.unit,
+    price_per_unit: row.price_per_unit,
+    price_unit: row.price_unit,
+    currency: row.currency,
+    valid_until: row.valid_until,
+    price_note: row.price_note,
+    total: total != null ? total.toFixed(2) : null,
+  });
+}
