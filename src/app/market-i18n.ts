@@ -69,10 +69,14 @@ const en = {
   },
   br: {
     title: 'Admin – Buy Requests', fAll: 'All', fPending: 'Pending', fApproved: 'Approved', fRejected: 'Rejected', fClosed: 'Closed',
-    thId: 'Reference', thProduct: 'Product', thQty: 'Quantity', thUnit: 'Unit', thCountry: 'Country', thDuration: 'Delivery', thStatus: 'Status', thActions: 'Actions',
+    thId: 'Reference', thProduct: 'Product', thQty: 'Quantity', thUnit: 'Unit', thCountry: 'Country', thDuration: 'Delivery', thStatus: 'Status', thBuyer: 'Buyer (internal)', thContact: 'Contact (internal)', thActions: 'Actions',
     approve: 'Approve', reject: 'Reject', reasonPh: 'Rejection reason (required)', reasonNeeded: 'Enter a rejection reason (3+ characters).',
     actionErr: 'The action failed. Try again.', empty: 'No buy requests match this filter.', loading: 'Loading…', loadErr: 'Could not load buy requests.',
     statusPending: 'Pending', statusApproved: 'Approved', statusRejected: 'Rejected', statusClosed: 'Closed',
+    publishTitle: 'Publish buy request (admin)', publishProduct: 'Product', publishQuantity: 'Quantity', publishUnit: 'Unit',
+    publishCountry: 'Country', publishDuration: 'Delivery duration', publishSpecs: 'Specifications (optional)',
+    publishDestination: 'Destination (optional)', publishBuyer: 'Buyer name (internal)', publishContact: 'Buyer contact (internal)',
+    publishBtn: 'Publish', publishSuccess: 'Buy request published.', publishErr: 'Failed to publish.',
   },
 };
 export type MT = typeof en;
@@ -145,10 +149,14 @@ const ar: MT = {
   },
   br: {
     title: 'الإدارة – طلبات الشراء', fAll: 'الكل', fPending: 'قيد الانتظار', fApproved: 'معتمدة', fRejected: 'مرفوضة', fClosed: 'مغلقة',
-    thId: 'المرجع', thProduct: 'المنتج', thQty: 'الكمية', thUnit: 'الوحدة', thCountry: 'الدولة', thDuration: 'مدة التسليم', thStatus: 'الحالة', thActions: 'الإجراءات',
+    thId: 'المرجع', thProduct: 'المنتج', thQty: 'الكمية', thUnit: 'الوحدة', thCountry: 'الدولة', thDuration: 'مدة التسليم', thStatus: 'الحالة', thBuyer: 'المشتري (داخلي)', thContact: 'التواصل (داخلي)', thActions: 'الإجراءات',
     approve: 'اعتماد', reject: 'رفض', reasonPh: 'سبب الرفض (مطلوب)', reasonNeeded: 'اكتب سبب الرفض (3 أحرف على الأقل).',
     actionErr: 'فشل الإجراء. حاول مرة أخرى.', empty: 'لا توجد طلبات شراء مطابقة.', loading: 'جارٍ التحميل…', loadErr: 'تعذّر تحميل طلبات الشراء.',
     statusPending: 'قيد الانتظار', statusApproved: 'معتمدة', statusRejected: 'مرفوضة', statusClosed: 'مغلقة',
+    publishTitle: 'نشر طلب شراء (إدارة)', publishProduct: 'المنتج', publishQuantity: 'الكمية', publishUnit: 'الوحدة',
+    publishCountry: 'الدولة', publishDuration: 'مدة التسليم', publishSpecs: 'المواصفات (اختياري)',
+    publishDestination: 'الوجهة (اختياري)', publishBuyer: 'اسم المشتري (داخلي)', publishContact: 'طريقة التواصل (داخلية)',
+    publishBtn: 'نشر', publishSuccess: 'تم نشر طلب الشراء.', publishErr: 'فشل النشر.',
   },
 };
 
