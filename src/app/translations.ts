@@ -11,7 +11,7 @@ export const langs: { id: Lang; label: string }[] = [
 const en = {
   // navigation
   home: "Home", equipment: "Equipment", fertilizers: "Fertilizers", lands: "Agricultural Lands",
-  order: "Order Now", trackShip: "Track Shipment", privacy: "Privacy Policy", ton: "per ton",
+  order: "Order Now", trackShip: "Track Shipment", privacy: "Privacy Policy", terms: "Terms of Use", ton: "per ton",
   // home
   heroBadge: "Built for the Pi Network ecosystem",
   heroTitle: "Authentic Sudanese Crops, Delivered to the World",
@@ -113,7 +113,7 @@ export type Dict = { [K in keyof typeof en]: string };
 
 const ar: Dict = {
   home: "الرئيسية", equipment: "المعدات", fertilizers: "الأسمدة", lands: "الأراضي الزراعية",
-  order: "اطلب الآن", trackShip: "تتبّع الشحنة", privacy: "سياسة الخصوصية", ton: "للطن",
+  order: "اطلب الآن", trackShip: "تتبّع الشحنة", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", ton: "للطن",
   heroBadge: "مصمَّم لمنظومة شبكة Pi",
   heroTitle: "محاصيل سودانية أصلية تصل إلى العالم",
   heroSub: "سمسم وصمغ عربي وفول سوداني وكركديه وغيرها بجودة التصدير، من المزرعة إلى بورتسودان ثم إلى باب بيتك. اطلب وادفع وتتبّع عبر Pi.",
@@ -210,7 +210,7 @@ const ar: Dict = {
 
 const tr: Dict = {
   home: "Anasayfa", equipment: "Ekipman", fertilizers: "Gübreler", lands: "Tarım Arazileri",
-  order: "Şimdi Sipariş Ver", trackShip: "Sevkiyatı Takip Et", privacy: "Gizlilik Politikası", ton: "ton başına",
+  order: "Şimdi Sipariş Ver", trackShip: "Sevkiyatı Takip Et", privacy: "Gizlilik Politikası", terms: "Kullanım Şartları", ton: "ton başına",
   heroBadge: "Pi Network ekosistemi için geliştirildi",
   heroTitle: "Orijinal Sudan Ürünleri, Dünyaya Ulaşıyor",
   heroSub: "İhracat kalitesinde susam, arap zamkı, yer fıstığı, hibiskus ve daha fazlası — çiftlikten Port Sudan üzerinden kapınıza. Pi ile sipariş verin, ödeyin ve takip edin.",
@@ -307,7 +307,7 @@ const tr: Dict = {
 
 const zh: Dict = {
   home: "首页", equipment: "设备", fertilizers: "化肥", lands: "农业用地",
-  order: "立即订购", trackShip: "追踪货物", privacy: "隐私政策", ton: "每吨",
+  order: "立即订购", trackShip: "追踪货物", privacy: "隐私政策", terms: "使用条款", ton: "每吨",
   heroBadge: "为 Pi Network 生态打造",
   heroTitle: "正宗苏丹农产品,销往全球",
   heroSub: "出口品质的芝麻、阿拉伯胶、花生、玫瑰茄等——从农场经苏丹港直达您手中。使用 Pi 下单、支付和追踪。",
@@ -404,7 +404,7 @@ const zh: Dict = {
 
 const fr: Dict = {
   home: "Accueil", equipment: "Équipement", fertilizers: "Engrais", lands: "Terres agricoles",
-  order: "Commander", trackShip: "Suivre l'expédition", privacy: "Politique de confidentialité", ton: "par tonne",
+  order: "Commander", trackShip: "Suivre l'expédition", privacy: "Politique de confidentialité", terms: "Conditions d'utilisation", ton: "par tonne",
   heroBadge: "Conçu pour l'écosystème Pi Network",
   heroTitle: "Des produits soudanais authentiques, livrés dans le monde entier",
   heroSub: "Sésame, gomme arabique, arachides, hibiscus et plus encore, en qualité export — de la ferme à Port-Soudan jusqu'à chez vous. Commandez, payez et suivez avec Pi.",

@@ -18,6 +18,7 @@ export default function Footer() {
           <Link href="/order">{tr.order}</Link>
           <Link href="/track">{tr.trackShip}</Link>
           <Link href="/privacy">{tr.privacy}</Link>
+          <Link href="/terms">{tr.terms}</Link>
         </div>
       </div>
       <div className="container small copy">{tr.footRights.replace('{y}', String(new Date().getFullYear()))}</div>
