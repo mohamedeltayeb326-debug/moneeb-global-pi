@@ -1,7 +1,7 @@
 export type PriceItem = {
   name: { ar: string; en: string };
   price: number;
-  currency: string; // e.g. 'SDD', 'USD'
+  currency: string; // e.g. 'SDG', 'USD'
   unit: { ar: string; en: string };
   market: string;
   prevPrice: number;
@@ -12,7 +12,7 @@ export const prices: PriceItem[] = [
   {
     name: { ar: 'سمسم أبيض', en: 'White Sesame' },
     price: 765000,
-    currency: 'SDD',
+    currency: 'SDG',
     unit: { ar: 'جوال 45 كجم', en: '45 kg sack' },
     market: 'القضارف',
     prevPrice: 630000,

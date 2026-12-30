@@ -20,14 +20,10 @@ function Item({ item, lang }: { item: PriceItem; lang: 'ar' | 'en' }) {
       </span>
       <span className="ticker-unit">{item.unit[lang]}</span>
       <span className="ticker-market">• {item.market}</span>
-      <span className="ticker-prev">
-        • {lang === 'ar' ? 'السابق' : 'Prev'} {fmt(item.prevPrice)} {item.currency}
-      </span>
       <span className={`ticker-change ${up ? 'up' : down ? 'down' : 'flat'}`}>
         {arrow}
         {pctText}
       </span>
-      <span className="ticker-date">{item.updatedAt}</span>
     </span>
   );
 }
