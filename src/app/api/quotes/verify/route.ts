@@ -26,8 +26,12 @@ export async function POST(req: Request) {
   const row = data?.[0];
   if (!row) return bad('not_found', 400);
 
-  // تطابق الهاتف بعد التطابق (تطبيع الأرقام فقط)
-  if (norm(row.buyer_phone) !== target) return bad('not_found', 400);
+  // تطبيع الرقمين بحذف كل ما عدا الأرقام، ومقارنة آخر 9 أرقام بشرط أن يكون طول كل رقم بعد التطبيع 9 أرقام على الأقل
+  const cleanDbPhone = norm(row.buyer_phone || '');
+  if (cleanDbPhone.length < 9 || target.length < 9) return bad('not_found', 400);
+  const tailDb = cleanDbPhone.slice(-9);
+  const tailTarget = target.slice(-9);
+  if (tailDb !== tailTarget) return bad('not_found', 400);
 
   const total = row.price_per_unit != null ? Number(row.price_per_unit) * Number(row.quantity) : null;
 
