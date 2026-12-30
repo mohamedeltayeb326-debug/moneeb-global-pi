@@ -156,6 +156,7 @@ function OrderForm() {
     );
   }
 
+  const isPiBrowser = typeof window !== 'undefined' && window.Pi ? true : false;
   const payLabel = working ? tr.depBusy : tr.depBtn.replace('{amt}', total !== null ? formatPi(total).replace(' Pi', '') : '…');
 
   return (
@@ -223,7 +224,21 @@ function OrderForm() {
 
         {isCropSection ? (
           <>
-            <button type="submit" className="btn btn-pi btn-block" disabled={working || busy || !ready || !formComplete}>π {payLabel}</button>
+            {!isPiBrowser && (
+              <p className="muted small center">
+                {lang === 'ar' ? 'الدخول والدفع داخل متصفح فقط' :
+                lang === 'tr' ? "Sadece Pi Browser'da giriş ve ödeme" :
+                lang === 'zh' ? '仅在Pi Browser中登录并支付' :
+                lang === 'fr' ? 'Connexion et paiement uniquement dans Pi Browser' :
+                'Sign in and pay inside Pi Browser'}
+              </p>
+            )}
+            <button type="submit" className="btn btn-pi btn-block" disabled={working || busy || !ready || !formComplete || !isPiBrowser}>π {payLabel}</button>
+            {!isPiBrowser && (
+              <button type="button" className="btn btn-outline btn-block btn-sm" onClick={() => navigator.clipboard && navigator.clipboard.writeText(window.location.href)}>
+                {lang === 'ar' ? 'انسخ الرابط' : 'Copy link'}
+              </button>
+            )}
             <p className="small muted" style={{ margin: 0 }}>{user ? `π @${user.username}` : tr.depNeedPi}</p>
             <p className="small muted" style={{ margin: 0 }}>{tr.depDesc}</p>
           </>

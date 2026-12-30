@@ -40,6 +40,7 @@ const en = {
     packaging: 'Packaging', quality: 'Quality', moisture: 'Moisture / purity', indicative: 'Indicative price', per: 'per', noPrice: 'Price by quotation',
     avail: { available: 'Available', limited: 'Limited stock', sold_out: 'Sold out' }, supplier: 'Supplier',
     verifiedId: 'Identity verified', verifiedQ: 'Quality verified', illustrative: 'Illustrative image', ton: 'ton', kg: 'kg',
+    requestQuote: 'Request a quote',
   },
   ls: {
     title: 'List Your Crops', sub: 'Add the crops you can supply. Each listing is reviewed by the MONEEB team before it appears in the marketplace.',
@@ -125,6 +126,7 @@ const ar: MT = {
     packaging: 'التعبئة', quality: 'الجودة', moisture: 'الرطوبة / النقاء', indicative: 'سعر استرشادي', per: 'لكل', noPrice: 'السعر بعرض سعر',
     avail: { available: 'متوفر', limited: 'كمية محدودة', sold_out: 'نفد' }, supplier: 'المورّد',
     verifiedId: 'هوية موثّقة', verifiedQ: 'جودة موثّقة', illustrative: 'صورة توضيحية', ton: 'طن', kg: 'كجم',
+    requestQuote: 'اطلب عرض سعر',
   },
   ls: {
     title: 'اعرض محاصيلك', sub: 'أضف المحاصيل التي تستطيع توريدها. يراجع فريق MONEEB كل قائمة قبل ظهورها في السوق.',

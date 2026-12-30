@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: 'MONEEB GLOBAL – Sudan Agro | Sudanese crops, ordered and paid with Pi', template: '%s | MONEEB GLOBAL' },
   description:
-    'Order authentic Sudanese sesame, gum arabic, peanuts, hibiscus, equipment and fertilizers. Sign in and pay a reservation deposit with Pi, then track your shipment from the farm to Port Sudan.',
+    'Order authentic Sudanese sesame, gum arabic, peanuts, hibiscus, equipment and fertilizers. Request a price quote or pay with Pi inside the app, then track your shipment from the farm to Port Sudan.',
   other: { google: 'notranslate' },
   openGraph: {
     title: 'MONEEB GLOBAL – Sudan Agro',
