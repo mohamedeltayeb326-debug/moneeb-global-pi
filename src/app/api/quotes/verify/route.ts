@@ -35,7 +35,13 @@ export async function POST(req: Request) {
 
   let total: string | null = null;
   if (row.price_per_unit != null && row.quantity != null) {
-    const qtyNum = parseFloat(String(row.quantity).replace(/[^\d.]/g, ''));
+    // تحويل الأرقام العربية والفارسية إلى إنجليزية، واستبدال الفاصلة العشرية بنقطة
+    const normalizedQty = String(row.quantity)
+      .replace(/[٠-٩]/g, (d) => (d.charCodeAt(0) - 1632).toString())
+      .replace(/[۰-۹]/g, (d) => (d.charCodeAt(0) - 1776).toString())
+      .replace(/٫/g, '.');
+
+    const qtyNum = parseFloat(normalizedQty.replace(/[^\d.]/g, ''));
     const priceNum = Number(row.price_per_unit);
     if (!isNaN(qtyNum) && !isNaN(priceNum)) {
       total = (priceNum * qtyNum).toFixed(2);
