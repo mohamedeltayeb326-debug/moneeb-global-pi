@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useState } from 'react';
 import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import { useLang } from '../../LangProvider';
 import { useMt } from '../../market-i18n';
 
@@ -14,6 +15,7 @@ export default function QuoteVerifyPage() {
   const { lang } = useLang();
   const mt = useMt();
   const m = mt.qv;
+  const { id: quoteId } = useParams();
   const [phone, setPhone] = useState('');
   const [loading, setLoading] = useState(false);
   const [data, setData] = useState<QuoteView | null>(null);
@@ -30,7 +32,7 @@ export default function QuoteVerifyPage() {
     try {
       const r = await fetch('/api/quotes/verify', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ phone: tk }),
+        body: JSON.stringify({ quote_id: quoteId, phone: tk }),
       });
       const j = await r.json().catch(() => ({}));
       if (!r.ok) { setErr(m.notFound); return; }
