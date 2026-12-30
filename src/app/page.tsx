@@ -4,6 +4,7 @@ import { t } from './translations';
 import { PRICE_PI, SANDBOX, crops, formatPi } from './products';
 import { useLang } from './LangProvider';
 import CardImage from './CardImage';
+import Ticker from './Ticker';
 
 export default function Home() {
   const { lang } = useLang();
@@ -13,6 +14,7 @@ export default function Home() {
 
   return (
     <>
+      <Ticker />
       <section className="hero">
         <div className="container">
           <span className="badge">π {tr.heroBadge}</span>
