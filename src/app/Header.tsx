@@ -17,6 +17,8 @@ export default function Header() {
   const [hint, setHint] = useState(false);
   const tr = t[lang];
   const close = () => setOpen(false);
+  const isPiBrowser = typeof navigator !== 'undefined' && /PiBrowser/i.test(navigator.userAgent || '');
+
 
   const links: [string, string][] = [
     ['/', tr.home], ['/equipment', tr.equipment], ['/fertilizers', tr.fertilizers],
@@ -46,7 +48,7 @@ export default function Header() {
           {user ? (
             <span className="pi-chip" title={tr.signedAs}>π @{user.username}</span>
           ) : (
-            <button className="btn btn-pi btn-sm" onClick={onSignIn} disabled={!ready || busy}>π {tr.signIn}</button>
+            <button className="btn btn-pi btn-sm" onClick={onSignIn} disabled={!isPiBrowser || !ready || busy} title={isPiBrowser ? '' : tr.openPi}>π {tr.signIn}</button>
           )}
           <select className="lang-select" aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
             {langs.map((l) => (<option key={l.id} value={l.id}>{l.label}</option>))}

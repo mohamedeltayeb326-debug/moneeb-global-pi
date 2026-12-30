@@ -156,7 +156,7 @@ function OrderForm() {
     );
   }
 
-  const isPiBrowser = typeof window !== 'undefined' && window.Pi ? true : false;
+  const isPiBrowser = typeof navigator !== 'undefined' && /PiBrowser/i.test(navigator.userAgent || '');
   const payLabel = working ? tr.depBusy : tr.depBtn.replace('{amt}', total !== null ? formatPi(total).replace(' Pi', '') : '…');
 
   return (

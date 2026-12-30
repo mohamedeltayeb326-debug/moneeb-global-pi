@@ -64,14 +64,14 @@ export default function AccountPage() {
         <h1 style={{ color: 'var(--g800)' }}>{a.title}</h1>
         <p className="muted">{a.signinPrompt}</p>
         <p className="muted small">
-          {typeof window !== 'undefined' && !window.Pi ? 'Sign in and pay inside Pi Browser' :
+          {typeof navigator !== 'undefined' && !/PiBrowser/i.test(navigator.userAgent || '') ? 'Sign in and pay inside Pi Browser' :
           lang === 'ar' ? 'الدخول والدفع داخل المتصفح' :
           lang === 'tr' ? "Sadece Pi Browser'da giriş ve ödeme" :
           lang === 'zh' ? '仅在Pi Browser中登录并支付' :
           lang === 'fr' ? 'Connexion et paiement uniquement dans Pi Browser' : ''}
         </p>
-        <button className="btn btn-pi" onClick={() => void signIn()} disabled={typeof window === 'undefined' || !window.Pi}>π {a.signinBtn}</button>
-        {typeof window !== 'undefined' && !window.Pi && (
+        <button className="btn btn-pi" onClick={() => void signIn()} disabled={typeof navigator === 'undefined' || !/PiBrowser/i.test(navigator.userAgent || '')}>π {a.signinBtn}</button>
+        {typeof navigator !== 'undefined' && !/PiBrowser/i.test(navigator.userAgent || '') && (
           <button className="btn btn-outline btn-sm" onClick={() => navigator.clipboard && navigator.clipboard.writeText(window.location.href)}>
             {lang === 'ar' ? 'انسخ الرابط' : 'Copy link'}
           </button>
