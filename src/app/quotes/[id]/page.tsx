@@ -56,11 +56,11 @@ export default function QuoteVerifyPage() {
           <h2 style={{ marginTop: 0 }}>{m.result}</h2>
           <div className="row2"><strong>{m.product}</strong><span>{data.product}</span></div>
           <div className="row2"><strong>{m.section}</strong><span>{data.section}</span></div>
-          <div className="row2"><strong>{m.qty}</strong><span>{data.quantity} {data.unit}</span></div>
+          <div className="row2"><strong>{m.qty}</strong><span>{data.quantity} {data.unit === 'ton' ? (lang === 'ar' ? 'طن' : 'ton') : data.unit === 'kg' ? (lang === 'ar' ? 'كجم' : 'kg') : data.unit === 'piece' ? (lang === 'ar' ? 'قطعة' : 'piece') : data.unit}</span></div>
           {data.status === 'quoted' ? (
             <>
-              <div className="row2"><strong>{m.price}</strong><span dir="ltr">{Number(data.price_per_unit ?? 0).toFixed(2)} {data.price_unit} {data.currency}</span></div>
-              <div className="row2"><strong>{m.total}</strong><span dir="ltr">{data.total}</span></div>
+              <div className="row2"><strong>{m.price}</strong><span dir="ltr">{Number(data.price_per_unit ?? 0).toFixed(2)} {data.currency} / {data.price_unit === 'ton' ? (lang === 'ar' ? 'طن' : 'ton') : data.price_unit === 'kg' ? (lang === 'ar' ? 'كجم' : 'kg') : data.price_unit === 'piece' ? (lang === 'ar' ? 'قطعة' : 'piece') : data.price_unit}</span></div>
+              {data.total != null && <div className="row2"><strong>{m.total}</strong><span dir="ltr">{data.total}</span></div>}
               {data.valid_until && <div className="row2"><strong>{m.validUntil}</strong><span>{data.valid_until.slice(0, 10)}</span></div>}
               {data.price_note && <div className="row2"><strong>{m.noteLabel}</strong><span>{data.price_note}</span></div>}
               <p className="small muted">{m.statusQuoted}</p>

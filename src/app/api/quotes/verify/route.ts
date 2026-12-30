@@ -33,7 +33,14 @@ export async function POST(req: Request) {
   const tailTarget = target.slice(-9);
   if (tailDb !== tailTarget) return bad('not_found', 400);
 
-  const total = row.price_per_unit != null ? Number(row.price_per_unit) * Number(row.quantity) : null;
+  let total: string | null = null;
+  if (row.price_per_unit != null && row.quantity != null) {
+    const qtyNum = parseFloat(String(row.quantity).replace(/[^\d.]/g, ''));
+    const priceNum = Number(row.price_per_unit);
+    if (!isNaN(qtyNum) && !isNaN(priceNum)) {
+      total = (priceNum * qtyNum).toFixed(2);
+    }
+  }
 
   return Response.json({
     status: row.status,
@@ -46,6 +53,6 @@ export async function POST(req: Request) {
     currency: row.currency,
     valid_until: row.valid_until,
     price_note: row.price_note,
-    total: total != null ? total.toFixed(2) : null,
+    total: total != null ? total : null,
   });
 }
