@@ -1,10 +1,14 @@
 import { db } from '../../pi/_db';
 import { bad } from '../../pi/_lib';
+import { rateLimit, clientIp } from '../../_ratelimit';
 
 // التحقق من تطابق المرجع ورقم الهاتف لطلب عرض سعر.
 // يعيد فقط الحقول الآمنة للعرض للطلبer: المنتج، الكمية، سعر الوحدة، الإجمالي المحسوب، العملة، الصلاحية، الشروط، الحالة.
 // لا يعيد الاسم ولا الهاتف ولا أي بيانات تواصل أخرى. خطأ واحد عام عند عدم التطابق.
 export async function POST(req: Request) {
+  const rl = rateLimit(`quote-verify:${clientIp(req)}`, 10, 10 * 60_000);
+  if (!rl.allowed) return bad('too_many_requests', 429);
+
   const d = db();
   if (!d) return bad('server_not_configured', 500);
 

@@ -1,9 +1,13 @@
 import { db } from '../pi/_db';
 import { notifyNewQuote } from '../pi/_notify';
+import { rateLimit, clientIp } from '../_ratelimit';
 
 const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 export async function POST(req: Request) {
+  const rl = rateLimit(`quote-create:${clientIp(req)}`, 5, 60 * 60_000);
+  if (!rl.allowed) return Response.json({ error: 'too_many_requests' }, { status: 429 });
+
   const d = db();
   if (!d) return Response.json({ error: 'server_not_configured' }, { status: 500 });
 

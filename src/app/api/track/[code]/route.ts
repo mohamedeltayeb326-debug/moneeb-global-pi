@@ -1,10 +1,14 @@
 import { bad } from '../../pi/_lib';
 import { db } from '../../pi/_db';
+import { rateLimit, clientIp } from '../../_ratelimit';
 
 export const dynamic = 'force-dynamic';
 
 // واجهة التتبع العامة: تعيد الحالة فقط (بدون أي بيانات شخصية). رمز التتبع هو "المفتاح".
-export async function GET(_req: Request, { params }: { params: Promise<{ code: string }> }) {
+export async function GET(req: Request, { params }: { params: Promise<{ code: string }> }) {
+  const rl = rateLimit(`track:${clientIp(req)}`, 30, 60_000);
+  if (!rl.allowed) return bad('too_many_requests', 429);
+
   const { code: raw } = await params;
   let code = raw;
   try { code = decodeURIComponent(raw); } catch {}
