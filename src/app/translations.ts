@@ -87,6 +87,8 @@ const en = {
   // buy requests
   buyRequests: "Buy Requests",
   buyRequestsHint: "Sudanese crops requested by international buyers. Contact is made through MONEEB admin; buyers' names and phones are not published.",
+  myListings: "My Listings",
+  enterQty: "Enter quantity",
   postBuyRequest: "Post a Buy Request",
   signInToPost: "Sign in with Pi to post a buy request.",
   openBuyRequests: "Open Buy Requests",
@@ -186,6 +188,8 @@ const ar: Dict = {
   // buy requests
   buyRequests: "طلبات الشراء",
   buyRequestsHint: "محاصيل يطلبها مشترون دوليون. يتم التواصل عبر إدارة MONEEB؛ لا يُنشر اسم المشتري ولا هاتفه.",
+  myListings: "إعلاناتي",
+  enterQty: "أدخل الكمية",
   postBuyRequest: "انشر طلب شراء",
   signInToPost: "سجّل الدخول عبر Pi لنشر طلب شراء.",
   openBuyRequests: "طلبات الشراء المفتوحة",
@@ -283,6 +287,8 @@ const tr: Dict = {
   // buy requests
   buyRequests: "Alım İstekleri",
   buyRequestsHint: "Uluslararası alıcılar tarafından istenen Sudan ürünleri. İletişim MONEEB yönetimi üzerinden sağlanır; alıcıların isim ve telefonları yayımlanmaz.",
+  myListings: "İlanlarım",
+  enterQty: "Miktarı girin",
   postBuyRequest: "Alım İsteği Yayınla",
   signInToPost: "Alım isteği yayınlamak için Pi ile giriş yapın.",
   openBuyRequests: "Açık Alım İstekleri",
@@ -380,6 +386,8 @@ const zh: Dict = {
   // buy requests
   buyRequests: "采购请求",
   buyRequestsHint: "国际买家请求的苏丹农产品。通过 MONEEB 管理联系，买家姓名和电话不公开。",
+  myListings: "我的广告",
+  enterQty: "输入数量",
   postBuyRequest: "发布采购请求",
   signInToPost: "使用 Pi 登录以发布采购请求。",
   openBuyRequests: "公开采购请求",
@@ -477,6 +485,8 @@ const fr: Dict = {
   // buy requests
   buyRequests: "Demandes d'achat",
   buyRequestsHint: "Produits soudanais demandés par des acheteurs internationaux. Le contact se fait via l'administration MONEEB ; noms et téléphones des acheteurs ne sont pas publiés.",
+  myListings: "Mes annonces",
+  enterQty: "Saisir la quantité",
   postBuyRequest: "Publier une demande d'achat",
   signInToPost: "Connectez-vous avec Pi pour publier une demande d'achat.",
   openBuyRequests: "Demandes d'achat ouvertes",

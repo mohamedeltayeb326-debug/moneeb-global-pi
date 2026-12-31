@@ -157,7 +157,7 @@ function OrderForm() {
   }
 
   const isPiBrowser = typeof navigator !== 'undefined' && /PiBrowser/i.test(navigator.userAgent || '');
-  const payLabel = working ? tr.depBusy : tr.depBtn.replace('{amt}', total !== null ? formatPi(total).replace(' Pi', '') : '…');
+  const payLabel = working ? tr.depBusy : total !== null ? tr.depBtn.replace('{amt}', formatPi(total).replace(' Pi', '')) : tr.enterQty;
 
   return (
     <div className="container narrow section">

@@ -22,7 +22,7 @@ export default function Header() {
 
   const links: [string, string][] = [
     ['/', tr.home], ['/equipment', tr.equipment], ['/fertilizers', tr.fertilizers],
-    ['/lands', tr.lands], ['/market', m.nav.market], ['/buy-requests', m.nav.buyRequests], ['/account', m.nav.account],
+    ['/lands', tr.lands], ['/market', m.nav.market], ['/buy-requests', m.nav.buyRequests], ['/listings', tr.myListings], ['/account', m.nav.account],
   ];
 
   const onSignIn = async () => setHint(!(await signIn()));

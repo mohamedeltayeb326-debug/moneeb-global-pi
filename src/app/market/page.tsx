@@ -59,7 +59,7 @@ export default function MarketPage() {
 
       {state === 'loading' && <p className="center muted">{m.loading}</p>}
       {state === 'error' && <p className="center">{m.loadErr}</p>}
-      {state === 'ready' && list.length === 0 && <p className="center muted">{m.empty}</p>}
+      {state === 'ready' && list.length === 0 && <p className="center muted">{crop ? m.emptyCrop : m.empty}</p>}
 
       <div className="grid">
         {state === 'ready' && list.map((l) => (
@@ -74,16 +74,17 @@ export default function MarketPage() {
               <p style={{ margin: '4px 0' }}>
                 {l.supplier.identityVerified && <span className="pill pill-ok">✓ {m.verifiedId}</span>}{' '}
                 {l.supplier.qualityVerified && <span className="pill pill-gold">★ {m.verifiedQ}{l.supplier.qualityRef ? ` (${l.supplier.qualityRef})` : ''}</span>}
+                {l.supplier.identityVerified && <span className="pill" style={{ fontSize: 11, fontWeight: 600 }} title={m.identityNote}>{m.identityNote}</span>}
               </p>
               <p className="small" style={{ margin: 0 }}><b>{m.region}:</b> {l.region || l.supplier.country}</p>
               <p className="small" style={{ margin: 0 }}><b>{m.qty}:</b> {l.quantity} {unitLabel(l.unit)}{l.minOrder ? ` · ${m.minOrder}: ${l.minOrder} ${unitLabel(l.unit)}` : ''}</p>
               {l.packaging && <p className="small" style={{ margin: 0 }}><b>{m.packaging}:</b> {l.packaging}</p>}
-              {l.qualitySpecs && <p className="small" style={{ margin: 0 }}><b>{m.quality}:</b> {l.qualitySpecs}</p>}
-              {l.moisturePurity && <p className="small" style={{ margin: 0 }}><b>{m.moisture}:</b> {l.moisturePurity}</p>}
+              {l.supplier.qualityVerified && l.qualitySpecs && <p className="small" style={{ margin: 0 }}><b>{m.quality}:</b> {l.qualitySpecs}</p>}
+              {l.supplier.qualityVerified && l.moisturePurity && <p className="small" style={{ margin: 0 }}><b>{m.moisture}:</b> {l.moisturePurity}</p>}
               <div className="card-foot">
                 <span className="price">{l.indicativePricePi != null ? <>{formatPi(l.indicativePricePi)} <small>{m.per} {unitLabel(l.unit)} · {m.indicative}</small></> : <small>{m.noPrice}</small>}</span>
                 <button type="button" className="btn btn-sm btn-outline" onClick={() => window.location.href = `/order?product=${l.crop}`}>
-                  {m.requestQuote}
+                  {l.indicativePricePi != null ? m.request : m.requestQuote}
                 </button>
               </div>
             </div>

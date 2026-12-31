@@ -41,6 +41,9 @@ const en = {
     avail: { available: 'Available', limited: 'Limited stock', sold_out: 'Sold out' }, supplier: 'Supplier',
     verifiedId: 'Identity verified', verifiedQ: 'Quality verified', illustrative: 'Illustrative image', ton: 'ton', kg: 'kg',
     requestQuote: 'Request a quote',
+    request: 'Request',
+    emptyCrop: 'No listings for this crop yet.',
+    identityNote: 'Supplier identity is verified by the platform. The supplier name is not displayed to protect privacy.',
   },
   ls: {
     title: 'List Your Crops', sub: 'Add the crops you can supply. Each listing is reviewed by the MONEEB team before it appears in the marketplace.',
@@ -127,6 +130,9 @@ const ar: MT = {
     avail: { available: 'متوفر', limited: 'كمية محدودة', sold_out: 'نفد' }, supplier: 'المورّد',
     verifiedId: 'هوية موثّقة', verifiedQ: 'جودة موثّقة', illustrative: 'صورة توضيحية', ton: 'طن', kg: 'كجم',
     requestQuote: 'اطلب عرض سعر',
+    request: 'اطلب',
+    emptyCrop: 'لا توجد إعلانات لهذا المحصول بعد.',
+    identityNote: 'هوية المورّد موثّقة لدى المنصة. لا يُعرض اسم المورّد حفاظاً على الخصوصية.',
   },
   ls: {
     title: 'اعرض محاصيلك', sub: 'أضف المحاصيل التي تستطيع توريدها. يراجع فريق MONEEB كل قائمة قبل ظهورها في السوق.',
