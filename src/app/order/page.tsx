@@ -3,7 +3,7 @@ import { useEffect, useState, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { t } from '../translations';
-import { PRICE_PI, isPriced, MAX_TONS, orderTotalPi, SANDBOX, formatPi } from '../products';
+import { PRICE_PI, isPriced, MAX_TONS, orderTotalPi, SANDBOX, formatPi, usdPerTon } from '../products';
 import { useLang } from '../LangProvider';
 import { usePi } from '../PiProvider';
 import { allProductIds, cropIds, equipmentIds, fertilizerIds, landIds, nameOf } from '../productNames';
@@ -214,6 +214,7 @@ function OrderForm() {
           <div className="total-box">
             <span>{formatPi(PRICE_PI[form.product])} {tr.ton}</span>
             <span>{tr.totalLbl}: {total !== null ? formatPi(total) : '—'}</span>
+            {usdPerTon(form.product) && <span className="small muted" style={{ display: 'block', width: '100%' }}>≈ ${usdPerTon(form.product)} USD/ton (indicative) — payment in Pi only</span>}
           </div>
         )}
         {!isCropSection && <p className="small muted" style={{ margin: 0 }}>{tr.quoteHint}</p>}

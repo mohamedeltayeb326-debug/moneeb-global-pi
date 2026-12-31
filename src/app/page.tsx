@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { t } from './translations';
-import { PRICE_PI, SANDBOX, crops, formatPi } from './products';
+import { PRICE_PI, SANDBOX, crops, formatPi, usdPerTon } from './products';
 import { useLang } from './LangProvider';
 import CardImage from './CardImage';
 import Ticker from './Ticker';
@@ -39,7 +39,8 @@ export default function Home() {
               <div className="card-body">
                 <h3>{tr[c.nameKey]}</h3>
                 <div className="card-foot">
-                  <span className="price">{formatPi(PRICE_PI[c.id])} <small>{tr.ton}</small></span>
+                  <span className="price">{PRICE_PI[c.id] != null ? <>{formatPi(PRICE_PI[c.id])} <small>{tr.ton}</small></> : <small>{tr.quoteHint}</small>}</span>
+                  {usdPerTon(c.id) && <span className="small muted" style={{ display: 'block', marginTop: 2 }}>≈ ${usdPerTon(c.id)} USD (indicative) • payment in Pi only</span>}
                   <Link href={`/order?product=${c.id}`} className="btn btn-primary btn-sm">{tr.order}</Link>
                 </div>
               </div>
