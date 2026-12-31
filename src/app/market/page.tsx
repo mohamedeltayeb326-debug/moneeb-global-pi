@@ -16,6 +16,14 @@ type Listing = {
 
 const cropImage = (id: string) => crops.find((c) => c.id === id)?.img ?? `/images/${id}.jpg`;
 
+// "6% · 98%" → { moisture: '6', purity: '98' } | رفض التوقف: null → تُعرض كنص حر
+const moistureSplit = (v: string | null | undefined): { moisture: string; purity: string } | null => {
+  if (!v) return null;
+  const m = v.match(/^\s*(\d+(?:[.,]\d+)?)\s*%\s*[·•]\s*(\d+(?:[.,]\d+)?)\s*%\s*$/);
+  if (!m) return null;
+  return { moisture: m[1].replace(',', '.'), purity: m[2].replace(',', '.') };
+};
+
 export default function MarketPage() {
   const { lang } = useLang();
   const m = useMt().mk;
@@ -81,7 +89,12 @@ export default function MarketPage() {
               <p className="small" style={{ margin: 0 }}><b>{m.qty}:</b> {l.quantity} {unitLabel(l.unit)}{l.minOrder ? ` · ${m.minOrder}: ${l.minOrder} ${unitLabel(l.unit)}` : ''}</p>
               {l.packaging && <p className="small" style={{ margin: 0 }}><b>{m.packaging}:</b> {translatePackaging(l.packaging, lang)}</p>}
               {l.supplier.qualityVerified && l.qualitySpecs && <p className="small" style={{ margin: 0 }}><b>{m.quality}:</b> {translateQuality(l.qualitySpecs, lang)}</p>}
-              {l.supplier.qualityVerified && l.moisturePurity && <p className="small" style={{ margin: 0 }}><b>{m.moisture}:</b> {l.moisturePurity}</p>}
+              {l.supplier.qualityVerified && l.moisturePurity && (() => {
+                const parts = moistureSplit(l.moisturePurity);
+                return parts
+                  ? (<><p className="small" style={{ margin: 0 }}><b>{m.moisture}:</b> {parts.moisture}%</p><p className="small" style={{ margin: 0 }}><b>{m.purity}:</b> {parts.purity}%</p></>)
+                  : <p className="small" style={{ margin: 0 }}><b>{m.moisture}:</b> {l.moisturePurity}</p>;
+              })() }
               <div className="card-foot">
                 <span className="price">{l.indicativePricePi != null ? <>{formatPi(l.indicativePricePi)} <small>{m.per} {unitLabel(l.unit)} · {m.indicative}</small></> : <small>{m.noPrice}</small>}</span>
                 <button type="button" className="btn btn-sm btn-primary" onClick={() => window.location.href = `/order?product=${l.crop}`}>

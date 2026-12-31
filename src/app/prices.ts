@@ -9,15 +9,15 @@ export type PriceItem = {
 };
 
 export const prices: PriceItem[] = [
-  {
-    name: { ar: 'سمسم أبيض', en: 'White Sesame' },
-    price: 765000,
-    currency: 'SDG',
-    unit: { ar: 'جوال 45 كجم', en: '45 kg sack' },
-    market: 'القضارف',
-    prevPrice: 630000,
-    updatedAt: '2026-12-27',
-  },
+  // {
+  //   name: { ar: 'سمسم أبيض', en: 'White Sesame' },
+  //   price: 765000,
+  //   currency: 'SDG',
+  //   unit: { ar: 'جوال 45 كجم', en: '45 kg sack' },
+  //   market: 'القضارف',
+  //   prevPrice: 630000,
+  //   updatedAt: '2026-12-27',
+  // },
   {
     name: { ar: 'سمسم أبيض درجة أولى', en: 'White Sesame Grade A' },
     price: 1770,
