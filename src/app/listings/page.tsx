@@ -5,6 +5,7 @@ import { usePi } from '../PiProvider';
 import { useAccount } from '../AccountProvider';
 import { useLang } from '../LangProvider';
 import { useMt } from '../market-i18n';
+import { BAG_SIZES, QUALITIES, REGIONS, packagingForSize } from '../marketData';
 import { SANDBOX } from '../products';
 import { cropIds, nameOf } from '../productNames';
 
@@ -13,7 +14,7 @@ type Listing = {
   qualitySpecs: string | null; moisturePurity: string | null; packaging: string | null; indicativePricePi: number | null; description: string | null;
   availability: 'available' | 'limited' | 'sold_out'; status: 'pending' | 'approved' | 'rejected' | 'paused'; rejectReason: string | null;
 };
-const blank = { crop: 'white-sesame', title: '', region: '', location: '', quantity: '', unit: 'ton', minOrder: '', indicativePricePi: '', qualitySpecs: '', moisturePurity: '', packaging: '', description: '', availability: 'available' };
+const blank = { crop: 'white-sesame', title: '', region: '', location: '', quantity: '', unit: 'ton', minOrder: '', indicativePricePi: '', qualitySpecs: '', moisturePurity: '', packagingSize: '', description: '', availability: 'available' };
 
 export default function ListingsPage() {
   const { lang } = useLang();
@@ -48,7 +49,8 @@ export default function ListingsPage() {
   const startNew = () => { setEditing(null); setF(blank); setMsg(null); setOpen(true); };
   const startEdit = (l: Listing) => {
     setEditing(l.id); setMsg(null); setOpen(true);
-    setF({ crop: l.crop, title: l.title ?? '', region: l.region, location: l.location ?? '', quantity: String(l.quantity), unit: l.unit, minOrder: l.minOrder == null ? '' : String(l.minOrder), indicativePricePi: l.indicativePricePi == null ? '' : String(l.indicativePricePi), qualitySpecs: l.qualitySpecs ?? '', moisturePurity: l.moisturePurity ?? '', packaging: l.packaging ?? '', description: l.description ?? '', availability: l.availability });
+    const size = l.packaging?.match(/^أكياس\s*(\d+)\s*كجم$/)?.[1];
+    setF({ crop: l.crop, title: l.title ?? '', region: l.region, location: l.location ?? '', quantity: String(l.quantity), unit: l.unit, minOrder: l.minOrder == null ? '' : String(l.minOrder), indicativePricePi: l.indicativePricePi == null ? '' : String(l.indicativePricePi), qualitySpecs: l.qualitySpecs ?? '', moisturePurity: l.moisturePurity ?? '', packagingSize: size ?? '', description: l.description ?? '', availability: l.availability });
   };
 
   const submit = async (e: React.FormEvent) => {
@@ -57,7 +59,8 @@ export default function ListingsPage() {
     if (f.region.trim().length < 2 || !f.quantity) { setMsg({ kind: 'warn', text: t.required }); return; }
     setSaving(true);
     try {
-      const r = editing ? await call(`/api/listings/${editing}`, { action: 'update', listing: f }) : await call('/api/listings', f);
+      const payload = { ...f, packaging: f.packagingSize ? packagingForSize(Number(f.packagingSize)) : '' };
+      const r = editing ? await call(`/api/listings/${editing}`, { action: 'update', listing: payload }) : await call('/api/listings', payload);
       if (!r.ok) { setMsg({ kind: 'err', text: SANDBOX && r.j?.error ? `${t.errSave} [${r.j.error}]` : t.errSave }); return; }
       setOpen(false); setEditing(null); setF(blank);
       setMsg({ kind: 'ok', text: t.saved });
@@ -108,7 +111,12 @@ export default function ListingsPage() {
             <label className="field">{t.titleF}<input name="title" value={f.title} onChange={onChange} maxLength={100} /></label>
           </div>
           <div className="row2">
-            <label className="field">{t.region} *<input name="region" value={f.region} onChange={onChange} placeholder={t.pRegion} required /></label>
+            <label className="field">{t.region} *
+              <select name="region" value={f.region} onChange={onChange} required>
+                <option value="">{t.pRegion}</option>
+                {REGIONS.map((r) => (<option key={r} value={r}>{r}</option>))}
+              </select>
+            </label>
             <label className="field">{t.location}<input name="location" value={f.location} onChange={onChange} placeholder={t.pLocation} /></label>
           </div>
           <div className="row2">
@@ -121,10 +129,20 @@ export default function ListingsPage() {
             <label className="field">{t.minOrder}<input name="minOrder" type="number" step="0.001" min="0.001" dir="ltr" value={f.minOrder} onChange={onChange} /></label>
             <label className="field">{t.price}<input name="indicativePricePi" type="number" step="0.0000001" min="0" dir="ltr" value={f.indicativePricePi} onChange={onChange} /></label>
           </div>
-          <label className="field">{t.quality}<input name="qualitySpecs" value={f.qualitySpecs} onChange={onChange} placeholder={t.pQuality} /></label>
+          <label className="field">{t.quality}
+            <select name="qualitySpecs" value={f.qualitySpecs ?? ''} onChange={onChange}>
+              <option value="">{t.pQuality}</option>
+              {QUALITIES.map((q) => (<option key={q} value={q}>{q}</option>))}
+            </select>
+          </label>
           <div className="row2">
             <label className="field">{t.moisture}<input name="moisturePurity" value={f.moisturePurity} onChange={onChange} placeholder={t.pMoisture} /></label>
-            <label className="field">{t.packaging}<input name="packaging" value={f.packaging} onChange={onChange} placeholder={t.pPack} /></label>
+            <label className="field">{t.packaging}
+              <select name="packagingSize" value={f.packagingSize ?? ''} onChange={onChange}>
+                <option value="">{t.pPack}</option>
+                {BAG_SIZES.map((n) => (<option key={n} value={String(n)}>{packagingForSize(n)}</option>))}
+              </select>
+            </label>
           </div>
           <label className="field">{t.availability}
             <select name="availability" value={f.availability} onChange={onChange}>

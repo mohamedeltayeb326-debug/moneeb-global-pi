@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useLang } from '../LangProvider';
 import { useMt } from '../market-i18n';
+import { translateRegion, translateQuality, translatePackaging } from '../marketData';
 import { crops, formatPi } from '../products';
 import { cropIds, nameOf } from '../productNames';
 import CardImage from '../CardImage';
@@ -76,14 +77,14 @@ export default function MarketPage() {
                 {l.supplier.qualityVerified && <span className="pill pill-gold">★ {m.verifiedQ}{l.supplier.qualityRef ? ` (${l.supplier.qualityRef})` : ''}</span>}
                 {l.supplier.identityVerified && <span className="pill" style={{ fontSize: 11, fontWeight: 600 }} title={m.identityNote}>{m.identityNote}</span>}
               </p>
-              <p className="small" style={{ margin: 0 }}><b>{m.region}:</b> {l.region || l.supplier.country}</p>
+              <p className="small" style={{ margin: 0 }}><b>{m.region}:</b> {translateRegion(l.region, lang) || l.supplier.country}</p>
               <p className="small" style={{ margin: 0 }}><b>{m.qty}:</b> {l.quantity} {unitLabel(l.unit)}{l.minOrder ? ` · ${m.minOrder}: ${l.minOrder} ${unitLabel(l.unit)}` : ''}</p>
-              {l.packaging && <p className="small" style={{ margin: 0 }}><b>{m.packaging}:</b> {l.packaging}</p>}
-              {l.supplier.qualityVerified && l.qualitySpecs && <p className="small" style={{ margin: 0 }}><b>{m.quality}:</b> {l.qualitySpecs}</p>}
+              {l.packaging && <p className="small" style={{ margin: 0 }}><b>{m.packaging}:</b> {translatePackaging(l.packaging, lang)}</p>}
+              {l.supplier.qualityVerified && l.qualitySpecs && <p className="small" style={{ margin: 0 }}><b>{m.quality}:</b> {translateQuality(l.qualitySpecs, lang)}</p>}
               {l.supplier.qualityVerified && l.moisturePurity && <p className="small" style={{ margin: 0 }}><b>{m.moisture}:</b> {l.moisturePurity}</p>}
               <div className="card-foot">
                 <span className="price">{l.indicativePricePi != null ? <>{formatPi(l.indicativePricePi)} <small>{m.per} {unitLabel(l.unit)} · {m.indicative}</small></> : <small>{m.noPrice}</small>}</span>
-                <button type="button" className="btn btn-sm btn-outline" onClick={() => window.location.href = `/order?product=${l.crop}`}>
+                <button type="button" className="btn btn-sm btn-primary" onClick={() => window.location.href = `/order?product=${l.crop}`}>
                   {l.indicativePricePi != null ? m.request : m.requestQuote}
                 </button>
               </div>

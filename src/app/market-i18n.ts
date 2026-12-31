@@ -35,7 +35,7 @@ const en = {
   },
   mk: {
     title: 'Agricultural Marketplace', sub: 'Sudanese crops offered by identity-verified suppliers. Prices shown are indicative, not guaranteed.',
-    allCrops: 'All crops', regionPh: 'Search region or location', empty: 'No listings yet. Approved listings from verified suppliers appear here.',
+    allCrops: 'All crops', regionPh: 'Search region', empty: 'No listings yet. Approved listings from verified suppliers appear here.',
     loadErr: 'Could not load the marketplace.', loading: 'Loading…', qty: 'Available', minOrder: 'Minimum order', region: 'Region', location: 'Location',
     packaging: 'Packaging', quality: 'Quality', moisture: 'Moisture / purity', indicative: 'Indicative price', per: 'per', noPrice: 'Price by quotation',
     avail: { available: 'Available', limited: 'Limited stock', sold_out: 'Sold out' }, supplier: 'Supplier',
@@ -124,7 +124,7 @@ const ar: MT = {
   },
   mk: {
     title: 'السوق الزراعي', sub: 'محاصيل سودانية يعرضها موردون موثّقو الهوية. الأسعار المعروضة استرشادية وليست مضمونة.',
-    allCrops: 'كل المحاصيل', regionPh: 'ابحث بالمنطقة أو الموقع', empty: 'لا توجد قوائم بعد. تظهر هنا القوائم المعتمدة من موردين موثّقين.',
+    allCrops: 'كل المحاصيل', regionPh: 'ابحث بالمنطقة', empty: 'لا توجد قوائم بعد. تظهر هنا القوائم المعتمدة من موردين موثّقين.',
     loadErr: 'تعذّر تحميل السوق.', loading: 'جارٍ التحميل…', qty: 'المتاح', minOrder: 'الحد الأدنى للطلب', region: 'المنطقة', location: 'الموقع',
     packaging: 'التعبئة', quality: 'الجودة', moisture: 'الرطوبة / النقاء', indicative: 'سعر استرشادي', per: 'لكل', noPrice: 'السعر بعرض سعر',
     avail: { available: 'متوفر', limited: 'كمية محدودة', sold_out: 'نفد' }, supplier: 'المورّد',
