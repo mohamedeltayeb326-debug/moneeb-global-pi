@@ -3,6 +3,14 @@ import { useState } from 'react';
 import { useLang } from './LangProvider';
 import { prices, changePercent, type PriceItem } from './prices';
 
+const ticker: Record<string, { label: string; updated: string }> = {
+  ar: { label: 'أسعار استرشادية / Indicative prices', updated: 'آخر تحديث' },
+  en: { label: 'Indicative prices', updated: 'Last updated' },
+  tr: { label: 'Gösterge niteliğinde fiyatlar', updated: 'Son güncelleme' },
+  zh: { label: '仅供参考价格', updated: '最后更新' },
+  fr: { label: 'Prix indicatifs', updated: 'Dernière mise à jour' },
+};
+
 const fmt = (n: number) => n.toLocaleString('en-US');
 
 function Item({ item, lang }: { item: PriceItem; lang: 'ar' | 'en' }) {
@@ -30,6 +38,7 @@ function Item({ item, lang }: { item: PriceItem; lang: 'ar' | 'en' }) {
 
 export default function Ticker() {
   const { lang } = useLang();
+  const t = ticker[lang];
   const isAr = lang === 'ar';
   const langKey = isAr ? 'ar' : 'en';
   const [paused, setPaused] = useState(false);
@@ -46,9 +55,7 @@ export default function Ticker() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <span className="ticker-label">
-        أسعار استرشادية <span aria-hidden="true">/</span> Indicative prices
-      </span>
+      <span className="ticker-label">{t.label}</span>
       <div className="ticker-viewport">
         <div className="ticker-track">
           {[0, 1].map((copy) => (
@@ -61,7 +68,7 @@ export default function Ticker() {
         </div>
       </div>
       <span className="ticker-date">
-        {isAr ? 'آخر تحديث' : 'Last updated'}: {latest}
+        {t.updated}: {latest}
       </span>
     </div>
   );

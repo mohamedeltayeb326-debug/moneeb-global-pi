@@ -4,7 +4,7 @@ import { useLang } from '../LangProvider';
 
 export default function PrivacyPage() {
   const { lang } = useLang();
-  const p = privacy[lang === 'ar' ? 'ar' : 'en'];
+  const p = privacy[lang];
   return (
     <div className="container narrow section prose">
       <h1 style={{ color: 'var(--g800)' }}>{p.title}</h1>

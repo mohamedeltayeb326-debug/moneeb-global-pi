@@ -4,7 +4,7 @@ import { useLang } from '../LangProvider';
 
 export default function TermsPage() {
   const { lang } = useLang();
-  const t = terms[lang === 'ar' ? 'ar' : 'en'];
+  const t = terms[lang];
   return (
     <div className="container narrow section prose">
       <h1 style={{ color: 'var(--g800)' }}>{t.title}</h1>

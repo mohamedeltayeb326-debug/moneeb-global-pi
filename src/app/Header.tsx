@@ -30,11 +30,13 @@ export default function Header() {
   return (
     <header className="site-header no-print">
       <div className="container bar">
+      <div className="brand-wrap">
         <Link href="/" className="brand" onClick={close}>
           <img src="/images/logo.png" alt="Sudan Agro" width={44} height={44} />
           <span>MONEEB GLOBAL<small>Sudan Agro</small></span>
         </Link>
         {SANDBOX && <span className="net-badge" title="Pi Testnet (sandbox)">TESTNET</span>}
+      </div>
 
         <nav className={`nav ${open ? 'open' : ''}`}>
           {links.map(([href, label]) => (
