@@ -27,11 +27,11 @@ export async function GET(req: Request) {
   const listings = rows
     .map((r) => ({ r, s: byUid.get(String(r.supplier_uid)) }))
     .filter(({ s }) => s && s.identity_verified_at && !s.suspended)
-    .filter(({ r }) => !region || `${r.region} ${r.location ?? ''}`.toLowerCase().includes(region))
+    .filter(({ r }) => !region || (r.region as string).toLowerCase().includes(region))
     .map(({ r, s }) => ({
       ...listingToClient(r),
       supplier: {
-        name: (s!.company_name as string) || (s!.display_name as string), country: s!.country, city: s!.city ?? null,
+        country: s!.country,
         identityVerified: true, qualityVerified: Boolean(s!.quality_verified_at), qualityRef: s!.quality_verified_at ? s!.quality_ref ?? null : null,
       },
     }));

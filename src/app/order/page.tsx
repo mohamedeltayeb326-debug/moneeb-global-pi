@@ -214,7 +214,7 @@ function OrderForm() {
           <div className="total-box">
             <span>{formatPi(PRICE_PI[form.product])} {tr.ton}</span>
             <span>{tr.totalLbl}: {total !== null ? formatPi(total) : '—'}</span>
-            {usdPerTon(form.product) && <span className="small muted" style={{ display: 'block', width: '100%' }}>≈ ${usdPerTon(form.product)} USD/ton (indicative) — payment in Pi only</span>}
+            {usdPerTon(form.product) && <span className="small muted" style={{ display: 'block', width: '100%' }}>{tr.usdIndicative.replace('${usd}', String(usdPerTon(form.product)))}</span>}
           </div>
         )}
         {!isCropSection && <p className="small muted" style={{ margin: 0 }}>{tr.quoteHint}</p>}

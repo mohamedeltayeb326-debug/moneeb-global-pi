@@ -7,10 +7,10 @@ import { cropIds, nameOf } from '../productNames';
 import CardImage from '../CardImage';
 
 type Listing = {
-  id: string; crop: string; title: string | null; region: string; location: string | null; quantity: number; unit: 'ton' | 'kg';
+  id: string; crop: string; title: string | null; region: string; quantity: number; unit: 'ton' | 'kg';
   minOrder: number | null; qualitySpecs: string | null; moisturePurity: string | null; packaging: string | null;
   indicativePricePi: number | null; availability: 'available' | 'limited' | 'sold_out';
-  supplier: { name: string; country: string; city: string | null; identityVerified: boolean; qualityVerified: boolean; qualityRef: string | null };
+  supplier: { country: string; identityVerified: boolean; qualityVerified: boolean; qualityRef: string | null };
 };
 
 const cropImage = (id: string) => crops.find((c) => c.id === id)?.img ?? `/images/${id}.jpg`;
@@ -71,12 +71,11 @@ export default function MarketPage() {
               <p style={{ margin: '4px 0' }}>
                 <span className={`pill ${l.availability === 'sold_out' ? 'pill-bad' : l.availability === 'limited' ? 'pill-gold' : 'pill-ok'}`}>{m.avail[l.availability]}</span>
               </p>
-              <p className="small" style={{ margin: 0 }}><b>{m.supplier}:</b> {l.supplier.name} — {[l.supplier.city, l.supplier.country].filter(Boolean).join(', ')}</p>
               <p style={{ margin: '4px 0' }}>
                 {l.supplier.identityVerified && <span className="pill pill-ok">✓ {m.verifiedId}</span>}{' '}
                 {l.supplier.qualityVerified && <span className="pill pill-gold">★ {m.verifiedQ}{l.supplier.qualityRef ? ` (${l.supplier.qualityRef})` : ''}</span>}
               </p>
-              <p className="small" style={{ margin: 0 }}><b>{m.region}:</b> {l.region}{l.location ? ` — ${l.location}` : ''}</p>
+              <p className="small" style={{ margin: 0 }}><b>{m.region}:</b> {l.region || l.supplier.country}</p>
               <p className="small" style={{ margin: 0 }}><b>{m.qty}:</b> {l.quantity} {unitLabel(l.unit)}{l.minOrder ? ` · ${m.minOrder}: ${l.minOrder} ${unitLabel(l.unit)}` : ''}</p>
               {l.packaging && <p className="small" style={{ margin: 0 }}><b>{m.packaging}:</b> {l.packaging}</p>}
               {l.qualitySpecs && <p className="small" style={{ margin: 0 }}><b>{m.quality}:</b> {l.qualitySpecs}</p>}

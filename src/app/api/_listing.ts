@@ -32,7 +32,7 @@ export function parseListing(b: Row): { value: Row } | { error: string } {
   return {
     value: {
       crop, region, quantity, unit, min_order: minOrder, indicative_price_pi: price, availability,
-      title: str(b.title, 100) || null, location: str(b.location, 120) || null,
+      title: str(b.title, 100) || null,
       quality_specs: str(b.qualitySpecs, 500) || null, moisture_purity: str(b.moisturePurity, 200) || null,
       packaging: str(b.packaging, 200) || null, description: str(b.description, 800) || null,
     },
@@ -41,7 +41,7 @@ export function parseListing(b: Row): { value: Row } | { error: string } {
 
 export function listingToClient(r: Row) {
   return {
-    id: r.id, crop: r.crop, title: r.title ?? null, region: r.region, location: r.location ?? null,
+    id: r.id, crop: r.crop, title: r.title ?? null, region: r.region,
     quantity: Number(r.quantity), unit: r.unit, minOrder: r.min_order == null ? null : Number(r.min_order),
     qualitySpecs: r.quality_specs ?? null, moisturePurity: r.moisture_purity ?? null, packaging: r.packaging ?? null,
     indicativePricePi: r.indicative_price_pi == null ? null : Number(r.indicative_price_pi),
