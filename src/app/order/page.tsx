@@ -76,7 +76,11 @@ function OrderForm() {
   const formComplete = Boolean(basicsValid() && (isCropSection ? qtyValid : form.quantity.trim()));
 
   // ===== الدفع بـ Pi: ننشئ الطلب في الخادم (الإجمالي يُحسب هناك) ثم ندفع =====
-  const payWithPi = async () => {
+  // الدفع عبر Pi معطّل حتى تفعيله من بيئة التشغيل (محفظة التطبيق غير متصلة بعد).
+  // عند التعطيل: يُنشأ الطلب فقط ويُعامل كطلب عرض سعر، ولا يُستدعى createPayment إطلاقاً.
+  const paymentsEnabled = process.env.NEXT_PUBLIC_PI_PAYMENTS_ENABLED === 'true';
+
+  const submitOrder = async () => {
     if (!basicsValid()) { setMsg({ kind: 'warn', text: tr.fillAll }); return; }
     if (!qtyValid) { setMsg({ kind: 'warn', text: tr.invalidQty }); return; }
     setMsg(null);
@@ -98,6 +102,12 @@ function OrderForm() {
         return;
       }
       const { orderId, totalPi } = await res.json();
+
+      // الدفع معطّل: نُنشئ الطلب فقط ونتوقف قبل createPayment
+      if (!paymentsEnabled) {
+        setMsg({ kind: 'ok', text: tr.paymentsDisabledNote });
+        return;
+      }
 
       const r = await pay({ amount: totalPi, memo: `Sudan Agro order ${String(orderId).slice(0, 8)}`, metadata: { orderId } });
       if (!r.trackingCode) { setMsg({ kind: 'err', text: tr.depFail }); return; }
@@ -138,7 +148,7 @@ function OrderForm() {
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isCropSection) void payWithPi(); else requestQuote();
+    if (isCropSection) void submitOrder(); else requestQuote();
   };
 
   if (receipt) {
@@ -157,7 +167,7 @@ function OrderForm() {
   }
 
   const isPiBrowser = typeof navigator !== 'undefined' && /PiBrowser/i.test(navigator.userAgent || '');
-  const payLabel = working ? tr.depBusy : total !== null ? tr.depBtn.replace('{amt}', formatPi(total).replace(' Pi', '')) : tr.enterQty;
+  const payLabel = working ? tr.depBusy : paymentsEnabled ? (total !== null ? tr.depBtn.replace('{amt}', formatPi(total).replace(' Pi', '')) : tr.enterQty) : tr.submitQuoteRequest;
 
   return (
     <div className="container narrow section">
@@ -235,6 +245,7 @@ function OrderForm() {
               </p>
             )}
             <button type="submit" className="btn btn-pi btn-block" disabled={working || busy || !ready || !formComplete || !isPiBrowser}>π {payLabel}</button>
+{!paymentsEnabled && <p className="small muted" style={{ margin: 0 }}>{tr.paymentsDisabledNote}</p>}
             {!isPiBrowser && (
               <button type="button" className="btn btn-outline btn-block btn-sm" onClick={() => navigator.clipboard && navigator.clipboard.writeText(window.location.href)}>
                 {lang === 'ar' ? 'انسخ الرابط' : 'Copy link'}
