@@ -45,12 +45,13 @@ export default function BuyRequestsPage() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!token) return;
+    const tk = token();
+    if (!tk) return;
     setMsg('');
     setWorking(true);
     try {
       const r = await fetch('/api/buy-requests', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tk}` },
         body: JSON.stringify({
           product: form.product, quantity: form.quantity, unit: form.unit,
           country: form.country, deliveryDuration: form.deliveryDuration,
