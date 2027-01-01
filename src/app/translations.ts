@@ -46,6 +46,7 @@ const en = {
   depFail: "Payment could not be completed. Please try again.", depCancel: "Payment cancelled.",
   paymentsDisabledNote: "Online Pi payment is being activated. Your order will be treated as a quote request and our team will contact you.",
   submitQuoteRequest: "Submit quote request",
+  submitOffer: "Submit offer", alreadyOffered: "You already offered on this request.", offerSent: "Offer sent for review.", offerFailed: "Failed to submit offer.", piEquivalentHint: "≈ {pi} Pi/ton", buyOffersAdmin: "Buy offers", offerPriceLabel: "Offer price", quantityOfferedLabel: "Quantity offered", supplierUsernameLabel: "Supplier", statusLabel: "Status", approve: "Approve", reject: "Reject",
   // track
   trTitle: "Track Your Shipment", trAsk: "Enter your tracking code, e.g. SD-48291", trBtn: "Track", trTry: "Try the example: SD-48291",
   trLoading: "Loading your shipment…", trErrT: "Could not load data", trErrD: "There was a connection problem. Please try again shortly.",
@@ -155,6 +156,7 @@ const ar: Dict = {
   depFail: "تعذّر إتمام الدفع. حاول مرة أخرى.", depCancel: "تم إلغاء الدفع.",
   paymentsDisabledNote: "الدفع بـ Pi عبر الإنترنت قيد التفعيل. سيتم اعتبار طلبك طلب عرض سعر وسنتواصل معك.",
   submitQuoteRequest: "أرسل طلب عرض السعر",
+  submitOffer: "قدّم عرضاً", alreadyOffered: "لقد قدّمت عرضاً على هذا الطلب.", offerSent: "تم إرسال العرض للمراجعة.", offerFailed: "فشل إرسال العرض.", piEquivalentHint: "≈ {pi} Pi/ton", buyOffersAdmin: "عروض الشراء", offerPriceLabel: "سعر العرض", quantityOfferedLabel: "الكمية المعروضة", supplierUsernameLabel: "المورد", statusLabel: "الحالة", approve: "اعتماد", reject: "رفض",
   trTitle: "تتبّع شحنتك", trAsk: "أدخل رمز التتبّع، مثال: SD-48291", trBtn: "تتبّع", trTry: "جرّب المثال: SD-48291",
   trLoading: "جارٍ تحميل شحنتك…", trErrT: "تعذّر تحميل البيانات", trErrD: "حدثت مشكلة في الاتصال. حاول مرة أخرى بعد قليل.",
   trBack: "رجوع", trNfT: "رمز غير صحيح", trNfD: "تأكد من الرمز الذي وصلك، مثال: SD-48291.",
@@ -261,6 +263,7 @@ const tr: Dict = {
   depFail: "Ödeme tamamlanamadı. Lütfen tekrar deneyin.", depCancel: "Ödeme iptal edildi.",
   paymentsDisabledNote: "Çevrim içi Pi ödemesi etkinleştiriliyor. Siparişiniz teklif talebi olarak değerlendirilecek ve ekibimiz sizinle iletişime geçecektir.",
   submitQuoteRequest: "Teklif isteyin",
+  submitOffer: "Teklif ver", alreadyOffered: "Bu isteğe zaten teklif verdiniz.", offerSent: "Teklif incelemeye gönderildi.", offerFailed: "Teklif gönderilemedi.", piEquivalentHint: "≈ {pi} Pi/ton", buyOffersAdmin: "Satın alma teklifleri", offerPriceLabel: "Teklif fiyatı", quantityOfferedLabel: "Teklif edilen miktar", supplierUsernameLabel: "Tedarikçi", statusLabel: "Durum", approve: "Onayla", reject: "Reddet",
   trTitle: "Sevkiyatınızı Takip Edin", trAsk: "Takip kodunuzu girin, ör. SD-48291", trBtn: "Takip et", trTry: "Örneği deneyin: SD-48291",
   trLoading: "Sevkiyatınız yükleniyor…", trErrT: "Veriler yüklenemedi", trErrD: "Bağlantı sorunu oluştu. Lütfen kısa süre sonra tekrar deneyin.",
   trBack: "Geri", trNfT: "Geçersiz kod", trNfD: "Kodu kontrol edin, ör. SD-48291.",
@@ -436,8 +439,8 @@ const zh: Dict = {
   targetPriceLabel: "目标价格 (美元/吨)",
   targetPriceHint: "约合每吨 {pi} Pi",
   fobUsdTon: "美元/吨 FOB",
+  submitOffer: "提交报价", alreadyOffered: "您已对此请求报价。", offerSent: "报价已发送审核。", offerFailed: "提交报价失败。", piEquivalentHint: "≈ {pi} Pi/吨", buyOffersAdmin: "采购报价", offerPriceLabel: "报价价格", quantityOfferedLabel: "报价数量", supplierUsernameLabel: "供应商", statusLabel: "状态", approve: "批准", reject: "拒绝",
 };
-
 const fr: Dict = {
   home: "Accueil", equipment: "Équipement", fertilizers: "Engrais", lands: "Terres agricoles",
   order: "Commander", trackShip: "Suivre l'expédition", privacy: "Politique de confidentialité", terms: "Conditions d'utilisation", ton: "par tonne",
@@ -542,6 +545,7 @@ const fr: Dict = {
   targetPriceLabel: "Prix cible (USD/tonne)",
   targetPriceHint: "Env. {pi} Pi par tonne",
   fobUsdTon: "USD/tonne FOB",
+  submitOffer: "Soumettre une offre", alreadyOffered: "Vous avez déjà fait une offre sur cette demande.", offerSent: "Offre envoyée pour examen.", offerFailed: "Échec de l'envoi de l'offre.", piEquivalentHint: "≈ {pi} Pi/tonne", buyOffersAdmin: "Offres d'achat", offerPriceLabel: "Prix de l'offre", quantityOfferedLabel: "Quantité offerte", supplierUsernameLabel: "Fournisseur", statusLabel: "Statut", approve: "Approuver", reject: "Refuser",
 };
 
 export const t: Record<Lang, Dict> = { en, ar, tr, zh, fr };

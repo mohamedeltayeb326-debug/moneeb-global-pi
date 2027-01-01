@@ -106,8 +106,46 @@ export async function notifyNewBuyRequest(buyRequest: Record<string, unknown>) {
   const hook = process.env.NOTIFY_WEBHOOK_URL;
   if (hook) {
     jobs.push(post(hook, {
-      event: 'buy_requested',
-      buyRequest: { id: buyRequest.id, product: buyRequest.product, quantity: buyRequest.quantity, unit: buyRequest.unit, country: buyRequest.country, deliveryDuration: buyRequest.delivery_duration, specs: buyRequest.specs, destination: buyRequest.destination, targetPriceUsdPerTon: buyRequest.target_price_usd_per_ton ?? undefined },
+      event: 'buy_requested', text,
+      buyRequest: { id: buyRequest.id, product: buyRequest.product, quantity: buyRequest.quantity, unit: buyRequest.unit, country: buyRequest.country, deliveryDuration: buyRequest.delivery_duration, targetPriceUsd: buyRequest.target_price_usd_per_ton, specs: buyRequest.specs, destination: buyRequest.destination },
+    }));
+  }
+  await Promise.all(jobs);
+}
+
+// إشعار بعرض شراء جديد من مورد. "بأفضل جهد": أي فشل لا يؤثر على الرد ولا على الإنشاء.
+export async function notifyNewBuyOffer(offer: Record<string, unknown>) {
+  const s = (k: string) => (offer[k] == null ? '' : String(offer[k]));
+  const text = [
+    '💰 عرض سعر جديد (مورد)',
+    `المنتج: ${s('product')}`,
+    `الطلب المرجعي: ${s('request_id')}`,
+    `المورد: @${s('supplier_username')}`,
+    `السعر: ${s('price_usd_per_ton')} USD/ton`,
+    `الكمية المعروضة: ${s('quantity_offered')}`,
+    `مدة التسليم: ${s('delivery_duration')}`,
+    s('notes') ? `ملاحظات: ${s('notes')}` : '',
+  ].filter(Boolean).join('\n');
+
+  const jobs: Promise<void>[] = [];
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+  const chat = process.env.TELEGRAM_CHAT_ID;
+  if (token && chat) {
+    const base = process.env.TELEGRAM_API_BASE_URL || 'https://api.telegram.org';
+    jobs.push(post(`${base}/bot${token}/sendMessage`, { chat_id: chat, text }));
+  }
+  const hook = process.env.NOTIFY_WEBHOOK_URL;
+  if (hook) {
+    jobs.push(post(hook, {
+      event: 'buy_offer_submitted', text,
+      offer: {
+        product: offer.product,
+        requestId: offer.request_id,
+        supplierUsername: offer.supplier_username,
+        priceUsd: offer.price_usd_per_ton,
+        quantity: offer.quantity_offered,
+        delivery: offer.delivery_duration,
+      },
     }));
   }
   await Promise.all(jobs);

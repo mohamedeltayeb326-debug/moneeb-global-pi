@@ -22,10 +22,14 @@ export default function BuyRequestsPage() {
   const { user, token } = usePi();
   const { account } = useAccount();
   const isBuyer = Boolean(account && account.role === 'buyer');
+  const isSupplier = Boolean(account && account.role === 'supplier');
 
   const [list, setList] = useState<BR[]>([]);
   const [state, setState] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
   const [form, setForm] = useState({ ...initialForm });
+  const [offerOpen, setOfferOpen] = useState<string | null>(null);
+  const [offerForm, setOfferForm] = useState({ priceUsdPerTon: '', quantityOffered: '', deliveryDuration: '', notes: '' });
+  const [offerMsg, setOfferMsg] = useState('');
   const [msg, setMsg] = useState('');
   const [working, setWorking] = useState(false);
 
@@ -66,6 +70,35 @@ export default function BuyRequestsPage() {
   };
 
   const piEquivalent = (usd: number) => (usd / PI_USD_REFERENCE).toFixed(2);
+
+  const submitOffer = async (r: BR, e: React.FormEvent) => {
+    e.preventDefault();
+    const tk = token();
+    if (!tk) return;
+    setOfferMsg('');
+    setWorking(true);
+    try {
+      const res = await fetch(`/api/buy-requests/${r.id}/offers`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${tk}` },
+        body: JSON.stringify({
+          priceUsdPerTon: Number(offerForm.priceUsdPerTon),
+          quantityOffered: Number(offerForm.quantityOffered),
+          deliveryDuration: offerForm.deliveryDuration,
+          notes: offerForm.notes || undefined,
+        }),
+      });
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        if (j?.error === 'offer_exists') setOfferMsg(tr.alreadyOffered);
+        else setOfferMsg(tr.offerFailed);
+        return;
+      }
+      setOfferMsg(tr.offerSent);
+      setOfferOpen(null);
+      setOfferForm({ priceUsdPerTon: '', quantityOffered: '', deliveryDuration: '', notes: '' });
+    } catch { setOfferMsg(tr.offerFailed); } finally { setWorking(false); }
+  };
 
   if (state === 'idle' || state === 'loading') return <div className="container section center muted">…</div>;
   if (state === 'error') return <div className="container narrow section center"><h2>{tr.errT}</h2><p>{tr.errD}</p></div>;
@@ -134,6 +167,24 @@ export default function BuyRequestsPage() {
                 <div className="br-kv"><span className="k">{tr.specsLabel}</span><span className="v">{r.specs}</span></div>
               )}
               <div className="br-kv"><span className="k">{tr.publishedLabel}</span><span className="v" dir="ltr">{new Date(r.created_at).toLocaleDateString(lang === 'ar' ? 'ar-SA' : 'en-US')}</span></div>
+              {isSupplier && (
+                <>
+                  <button className="btn btn-gold" onClick={() => setOfferOpen(offerOpen === r.id ? null : r.id)}>{tr.submitOffer}</button>
+                  {offerOpen === r.id && (
+                    <form onSubmit={(e) => submitOffer(r, e)} className="grid" style={{ gap: 10, marginTop: 12 }}>
+                      <input required type="number" step="0.01" placeholder="1700" value={offerForm.priceUsdPerTon} onChange={(e) => setOfferForm((f) => ({ ...f, priceUsdPerTon: e.target.value }))} />
+                      {Number(offerForm.priceUsdPerTon) > 0 && (
+                        <div className="muted small">{tr.piEquivalentHint.replace('{pi}', piEquivalent(Number(offerForm.priceUsdPerTon)))}</div>
+                      )}
+                      <input required type="number" step="0.001" placeholder="10" value={offerForm.quantityOffered} onChange={(e) => setOfferForm((f) => ({ ...f, quantityOffered: e.target.value }))} />
+                      <input required placeholder={tr.pDeliveryDuration} value={offerForm.deliveryDuration} onChange={(e) => setOfferForm((f) => ({ ...f, deliveryDuration: e.target.value }))} />
+                      <textarea placeholder={tr.lNotes} value={offerForm.notes} onChange={(e) => setOfferForm((f) => ({ ...f, notes: e.target.value }))} />
+                      <button type="submit" className="btn btn-gold" disabled={working}>{tr.submitOffer}</button>
+                    </form>
+                  )}
+                </>
+              )}
+              {offerMsg && <div className="alert alert-err">{offerMsg}</div>}
             </article>
           ))}
         </div>
