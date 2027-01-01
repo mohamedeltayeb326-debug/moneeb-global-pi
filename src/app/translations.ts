@@ -109,6 +109,9 @@ const en = {
   unitKg: "kg",
   noBuyRequests: "No buy requests published yet.",
   postAsBuyerOnly: "Posting buy requests is for buyers only.",
+  targetPriceLabel: "Target price (USD/ton)",
+  targetPriceHint: "Approx. {pi} Pi per ton",
+  fobUsdTon: "USD/ton FOB",
 };
 
 export type Dict = { [K in keyof typeof en]: string };
@@ -210,6 +213,9 @@ const ar: Dict = {
   unitKg: "كجم",
   noBuyRequests: "لا توجد طلبات شراء منشورة حالياً.",
   postAsBuyerOnly: "نشر طلبات الشراء للمشترين فقط.",
+  targetPriceLabel: "السعر المستهدف (دولار/طن)",
+  targetPriceHint: "حوالي {pi} Pi للطن",
+  fobUsdTon: "دولار/طن FOB",
 };
 
 const tr: Dict = {
@@ -309,6 +315,9 @@ const tr: Dict = {
   unitKg: "kg",
   noBuyRequests: "Henüz yayınlanmış alım isteği yok.",
   postAsBuyerOnly: "Alım istekleri sadece alıcılar tarafından yayınlanabilir.",
+  targetPriceLabel: "Hedef fiyat (USD/ton)",
+  targetPriceHint: "Ton başına yaklaşık {pi} Pi",
+  fobUsdTon: "USD/ton FOB",
 };
 
 const zh: Dict = {
@@ -408,6 +417,9 @@ const zh: Dict = {
   unitKg: "千克",
   noBuyRequests: "暂无公开采购请求。",
   postAsBuyerOnly: "发布采购请求仅限买家。",
+  targetPriceLabel: "目标价格 (美元/吨)",
+  targetPriceHint: "约合每吨 {pi} Pi",
+  fobUsdTon: "美元/吨 FOB",
 };
 
 const fr: Dict = {
@@ -507,6 +519,9 @@ const fr: Dict = {
   unitKg: "kg",
   noBuyRequests: "Aucune demande d'achat publiée pour le moment.",
   postAsBuyerOnly: "La publication de demandes d'achat est réservée aux acheteurs.",
+  targetPriceLabel: "Prix cible (USD/tonne)",
+  targetPriceHint: "Env. {pi} Pi par tonne",
+  fobUsdTon: "USD/tonne FOB",
 };
 
 export const t: Record<Lang, Dict> = { en, ar, tr, zh, fr };

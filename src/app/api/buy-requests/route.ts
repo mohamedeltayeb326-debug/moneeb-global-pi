@@ -12,7 +12,7 @@ export async function GET(req: Request) {
   if (!d) return bad('server_not_configured', 500);
   const { data, error } = await d
     .from('buy_requests')
-    .select('id, product, quantity, unit, country, delivery_duration, specs, destination, status, created_at')
+    .select('id, product, quantity, unit, country, delivery_duration, specs, destination, target_price_usd_per_ton, status, created_at')
     .eq('status', 'approved')
     .order('created_at', { ascending: false })
     .limit(300);
@@ -40,15 +40,17 @@ export async function POST(req: Request) {
   const deliveryDuration = str(b.deliveryDuration, 80);
   const specs = str(b.specs, 500) || null;
   const destination = str(b.destination, 200) || null;
+  const targetPriceUsdPerTon = Number(b.targetPriceUsdPerTon) || null;
 
   if (!product || !country || !deliveryDuration) return bad('missing_fields', 400);
   if (!cropIds.includes(product)) return bad('invalid_product', 400);
   if (!Number.isFinite(quantity) || quantity <= 0) return bad('invalid_quantity', 400);
   if (!['ton', 'kg'].includes(unit)) return bad('invalid_unit', 400);
+  if (targetPriceUsdPerTon !== null && (targetPriceUsdPerTon <= 0 || targetPriceUsdPerTon >= 100000)) return bad('invalid_target_price', 400);
 
   const { data, error } = await d.from('buy_requests').insert({
-    buyer_uid: user.uid, product, quantity, unit, country, delivery_duration: deliveryDuration, specs, destination,
-  }).select('id, product, quantity, unit, country, delivery_duration, specs, destination, status, created_at');
+    buyer_uid: user.uid, product, quantity, unit, country, delivery_duration: deliveryDuration, specs, destination, target_price_usd_per_ton: targetPriceUsdPerTon,
+  }).select('id, product, quantity, unit, country, delivery_duration, specs, destination, target_price_usd_per_ton, status, created_at');
 
   if (error || !data?.[0]) { console.error('buy request insert failed:', error?.message); return bad('db_error', 500); }
 

@@ -93,6 +93,7 @@ export async function notifyNewBuyRequest(buyRequest: Record<string, unknown>) {
     `مدة التسليم: ${s('delivery_duration')}`,
     s('specs') ? `المواصفات: ${s('specs')}` : '',
     s('destination') ? `الوجهة: ${s('destination')}` : '',
+    buyRequest.target_price_usd_per_ton != null ? `السعر المستهدف: ${buyRequest.target_price_usd_per_ton} USD/ton` : '',
   ].filter(Boolean).join('\n');
 
   const jobs: Promise<void>[] = [];
@@ -106,7 +107,7 @@ export async function notifyNewBuyRequest(buyRequest: Record<string, unknown>) {
   if (hook) {
     jobs.push(post(hook, {
       event: 'buy_requested',
-      buyRequest: { id: buyRequest.id, product: buyRequest.product, quantity: buyRequest.quantity, unit: buyRequest.unit, country: buyRequest.country, deliveryDuration: buyRequest.delivery_duration, specs: buyRequest.specs, destination: buyRequest.destination },
+      buyRequest: { id: buyRequest.id, product: buyRequest.product, quantity: buyRequest.quantity, unit: buyRequest.unit, country: buyRequest.country, deliveryDuration: buyRequest.delivery_duration, specs: buyRequest.specs, destination: buyRequest.destination, targetPriceUsdPerTon: buyRequest.target_price_usd_per_ton ?? undefined },
     }));
   }
   await Promise.all(jobs);

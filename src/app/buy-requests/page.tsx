@@ -6,14 +6,15 @@ import { useAccount } from '../AccountProvider';
 import { useLang } from '../LangProvider';
 import { t } from '../translations';
 import { cropIds, nameOf } from '../productNames';
+import { PI_USD_REFERENCE } from '../products';
 
 type BR = {
   id: string; product: string; quantity: number | string; unit: string;
-  country: string; delivery_duration: string; specs: string | null; destination: string | null;
+  country: string; delivery_duration: string; specs: string | null; destination: string | null; target_price_usd_per_ton: number | null;
   status: string; created_at: string;
 };
 
-const initialForm = { product: '', quantity: '', unit: 'ton' as const, country: '', deliveryDuration: '', specs: '', destination: '' };
+const initialForm = { product: '', quantity: '', unit: 'ton' as const, country: '', deliveryDuration: '', specs: '', destination: '', targetPriceUsdPerTon: '' };
 
 export default function BuyRequestsPage() {
   const { lang } = useLang();
@@ -54,6 +55,7 @@ export default function BuyRequestsPage() {
           product: form.product, quantity: form.quantity, unit: form.unit,
           country: form.country, deliveryDuration: form.deliveryDuration,
           specs: form.specs || undefined, destination: form.destination || undefined,
+          targetPriceUsdPerTon: form.targetPriceUsdPerTon || undefined,
         }),
       });
       if (!r.ok) { setMsg(tr.orderErr || 'فشل الإرسال'); return; }
@@ -61,6 +63,8 @@ export default function BuyRequestsPage() {
       void load();
     } catch { setMsg(tr.orderErr || 'فشل الإرسال'); } finally { setWorking(false); }
   };
+
+  const piEquivalent = (usd: number) => (usd / PI_USD_REFERENCE).toFixed(2);
 
   if (state === 'idle' || state === 'loading') return <div className="container section center muted">…</div>;
   if (state === 'error') return <div className="container narrow section center"><h2>{tr.errT}</h2><p>{tr.errD}</p></div>;
@@ -85,6 +89,13 @@ export default function BuyRequestsPage() {
               <option value="ton">{tr.unitTon}</option>
               <option value="kg">{tr.unitKg}</option>
             </select>
+            <div>
+              <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>{tr.targetPriceLabel}</label>
+              <input required type="number" step="0.01" placeholder="1700" value={form.targetPriceUsdPerTon} onChange={(e) => change('targetPriceUsdPerTon', e.target.value)} />
+              {Number(form.targetPriceUsdPerTon) > 0 && (
+                <div className="muted small">{tr.targetPriceHint.replace('{pi}', piEquivalent(Number(form.targetPriceUsdPerTon)))}</div>
+              )}
+            </div>
             <input required placeholder={tr.pCountry} value={form.country} onChange={(e) => change('country', e.target.value)} />
             <input required placeholder={tr.pDeliveryDuration} value={form.deliveryDuration} onChange={(e) => change('deliveryDuration', e.target.value)} />
             <input placeholder={tr.pSpecs} value={form.specs} onChange={(e) => change('specs', e.target.value)} />
@@ -110,6 +121,9 @@ export default function BuyRequestsPage() {
               <div className="br-kv"><span className="k">{tr.quantityLabel}</span><span className="v">{r.quantity} {r.unit === 'ton' ? tr.unitTon : tr.unitKg}</span></div>
               <div className="br-kv"><span className="k">{tr.countryLabel}</span><span className="v">{r.country}</span></div>
               <div className="br-kv"><span className="k">{tr.deliveryLabel}</span><span className="v">{r.delivery_duration}</span></div>
+              {r.target_price_usd_per_ton != null && (
+                <div className="br-kv"><span className="k">{tr.targetPriceLabel}</span><span className="v" dir="ltr">{r.target_price_usd_per_ton.toLocaleString('en-US')} {tr.fobUsdTon} / {piEquivalent(r.target_price_usd_per_ton)} Pi/ton</span></div>
+              )}
               {r.destination && (
                 <div className="br-kv"><span className="k">{tr.destinationLabel}</span><span className="v">{r.destination}</span></div>
               )}

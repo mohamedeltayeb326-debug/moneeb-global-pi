@@ -9,6 +9,7 @@ import { useMt } from '../../market-i18n';
 type BR = {
   id: string; buyer_uid: string | null; product: string; quantity: number | string; unit: string;
   country: string; delivery_duration: string; specs: string | null; destination: string | null;
+  target_price_usd_per_ton: number | null;
   status: 'pending' | 'approved' | 'rejected' | 'closed';
   rejection_reason: string | null; reviewed_by: string | null; reviewed_at: string | null;
   created_at: string;
@@ -126,7 +127,7 @@ export default function AdminBuyRequestsPage() {
       {shown.length === 0 ? <p className="center muted">{m.empty}</p> : (
         <div className="tbl-wrap">
           <table className="tbl">
-            <thead><tr><th>{m.thId}</th><th>{m.thProduct}</th><th>{m.thQty}</th><th>{m.thUnit}</th><th>{m.thCountry}</th><th>{m.thDuration}</th><th>{m.thBuyer}</th><th>{m.thContact}</th><th>{m.thStatus}</th><th>{m.thActions}</th></tr></thead>
+            <thead><tr><th>{m.thId}</th><th>{m.thProduct}</th><th>{m.thQty}</th><th>{m.thUnit}</th><th>Target Price</th><th>{m.thCountry}</th><th>{m.thDuration}</th><th>{m.thBuyer}</th><th>{m.thContact}</th><th>{m.thStatus}</th><th>{m.thActions}</th></tr></thead>
             <tbody>
               {shown.map((r) => (
                 <tr key={r.id}>
@@ -134,6 +135,7 @@ export default function AdminBuyRequestsPage() {
                   <td data-label={m.thProduct}>{r.product}</td>
                   <td data-label={m.thQty} dir="ltr">{r.quantity}</td>
                   <td data-label={m.thUnit}>{r.unit}</td>
+                  <td data-label="Target Price" dir="ltr">{r.target_price_usd_per_ton != null ? r.target_price_usd_per_ton.toLocaleString('en-US') : '—'}</td>
                   <td data-label={m.thCountry}>{r.country}</td>
                   <td data-label={m.thDuration}>{r.delivery_duration}</td>
                   <td data-label={m.thBuyer}>{r.source === 'admin' ? (r.buyer_label ?? '—') : (r.accounts?.pi_username ?? '—')}</td>
