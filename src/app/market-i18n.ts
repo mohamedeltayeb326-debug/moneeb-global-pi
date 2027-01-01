@@ -2,7 +2,7 @@ import { useLang } from './LangProvider';
 
 // نصوص وحدات السوق الجديدة: عربي وإنجليزي (بقية اللغات مترجمة الآن)
 const en = {
-  nav: { account: 'My Account', admin: 'Admin', market: 'Market', listCrops: 'List your crops', reviewListings: 'Review listings', reviewQuotes: 'Review quotes', buyRequests: 'Buy Requests' },
+  nav: { account: 'My Account', admin: 'Admin', market: 'Market', listCrops: 'List your crops', reviewListings: 'Review listings', reviewQuotes: 'Review quotes', buyRequests: 'Buy Requests', reviewBuyRequests: 'Review buy requests' },
   acc: {
     title: 'My Account', signinPrompt: 'Sign in with Pi to create or manage your MONEEB account.', signinBtn: 'Sign in with Pi',
     loading: 'Loading your account…', chooseRole: 'I am a…',
@@ -85,13 +85,13 @@ const en = {
     publishTitle: 'Publish buy request (admin)', publishProduct: 'Product', publishQuantity: 'Quantity', publishUnit: 'Unit',
     publishCountry: 'Country', publishDuration: 'Delivery duration', publishSpecs: 'Specifications (optional)',
     publishDestination: 'Destination (optional)', publishBuyer: 'Buyer name (internal)', publishContact: 'Buyer contact (internal)',
-    publishBtn: 'Publish', publishSuccess: 'Buy request published.', publishErr: 'Failed to publish.',
+    publishBtn: 'Publish', publishSuccess: 'Buy request published.', publishErr: 'Failed to publish.', publishTargetPrice: 'Target price (USD/ton, optional)',
   },
 };
 export type MT = typeof en;
 
 const tr: MT = {
-  nav: { account: 'Hesabım', admin: 'Yönetim', market: 'Pazar', listCrops: 'Ürünlerinizi Listeleyin', reviewListings: 'İlanları İnceleyin', reviewQuotes: 'Teklifleri İnceleyin', buyRequests: 'Alım Talepleri' },
+  nav: { account: 'Hesabım', admin: 'Yönetim', market: 'Pazar', listCrops: 'Ürünlerinizi Listeleyin', reviewListings: 'İlanları İnceleyin', reviewQuotes: 'Teklifleri İnceleyin', buyRequests: 'Alım Talepleri', reviewBuyRequests: 'Alım taleplerini incele' },
   acc: {
     title: 'Hesabım', signinPrompt: 'MONEEB hesabınızı oluşturmak veya yönetmek için Pi ile oturum açın.', signinBtn: 'Pi ile giriş yapın',
     loading: 'Hesabınız yükleniyor…', chooseRole: 'Kimlisiniz…',
@@ -174,12 +174,12 @@ const tr: MT = {
     publishTitle: 'Alım talebi yayımlayın (yönetim)', publishProduct: 'Ürün', publishQuantity: 'Miktar', publishUnit: 'Birim',
     publishCountry: 'Ülke', publishDuration: 'Teslim süresi', publishSpecs: 'Özellikler (isteğe bağlı)',
     publishDestination: 'Hedef (isteğe bağlı)', publishBuyer: 'Alıcı adı (içeride)', publishContact: 'Alıcı iletişim (içeride)',
-    publishBtn: 'Yayımla', publishSuccess: 'Alım talebi yayımlandı.', publishErr: 'Yayınlama başarısız oldu.',
+    publishBtn: 'Yayımla', publishSuccess: 'Alım talebi yayımlandı.', publishErr: 'Yayınlama başarısız oldu.', publishTargetPrice: 'Hedef fiyat (USD/ton, isteğe bağlı)',
   },
 };
 
 const zh: MT = {
-  nav: { account: '我的账户', admin: '管理', market: '市场', listCrops: '列出您的作物', reviewListings: '审核列表', reviewQuotes: '审核报价', buyRequests: '采购请求' },
+  nav: { account: '我的账户', admin: '管理', market: '市场', listCrops: '列出您的作物', reviewListings: '审核列表', reviewQuotes: '审核报价', buyRequests: '采购请求', reviewBuyRequests: '审核采购请求' },
   acc: {
     title: '我的账户', signinPrompt: '使用 Pi 登录以创建或管理您的 MONEEB 账户。', signinBtn: '使用 Pi 登录',
     loading: '正在加载您的账户…', chooseRole: '我是…',
@@ -262,12 +262,12 @@ const zh: MT = {
     publishTitle: '发布采购请求（管理）', publishProduct: '产品', publishQuantity: '数量', publishUnit: '单位',
     publishCountry: '国家', publishDuration: '交付期限', publishSpecs: '规格（可选）',
     publishDestination: '目的地（可选）', publishBuyer: '买家名称（内部）', publishContact: '买家联系（内部）',
-    publishBtn: '发布', publishSuccess: '采购请求已发布。', publishErr: '发布失败。',
+    publishBtn: '发布', publishSuccess: '采购请求已发布。', publishErr: '发布失败。', publishTargetPrice: '目标价格 (美元/吨，选填)',
   },
 };
 
 const fr: MT = {
-  nav: { account: 'Mon compte', admin: 'Administration', market: 'Marché', listCrops: 'Lister vos récoltes', reviewListings: 'Examiner les annonces', reviewQuotes: 'Examiner les devis', buyRequests: 'Demandes d’achat' },
+  nav: { account: 'Mon compte', admin: 'Administration', market: 'Marché', listCrops: 'Lister vos récoltes', reviewListings: 'Examiner les annonces', reviewQuotes: 'Examiner les devis', buyRequests: 'Demandes d’achat', reviewBuyRequests: 'Examiner les demandes d’achat' },
   acc: {
     title: 'Mon compte', signinPrompt: 'Connectez-vous avec Pi pour créer ou gérer votre compte MONEEB.', signinBtn: 'Se connecter avec Pi',
     loading: 'Chargement de votre compte…', chooseRole: 'Je suis un…',
@@ -350,12 +350,12 @@ const fr: MT = {
     publishTitle: 'Publier une demande d’achat (administration)', publishProduct: 'Produit', publishQuantity: 'Quantité', publishUnit: 'Unité',
     publishCountry: 'Pays', publishDuration: 'Délai de livraison', publishSpecs: 'Spécifications (facultatif)',
     publishDestination: 'Destination (facultatif)', publishBuyer: 'Nom de l’acheteur (interne)', publishContact: 'Contact de l’acheteur (interne)',
-    publishBtn: 'Publier', publishSuccess: 'Demande d’achat publiée.', publishErr: 'Échec de la publication.',
+    publishBtn: 'Publier', publishSuccess: 'Demande d’achat publiée.', publishErr: 'Échec de la publication.', publishTargetPrice: 'Prix cible (USD/tonne, optionnel)',
   },
 };
 
 const ar: MT = {
-  nav: { account: 'حسابي', admin: 'الإدارة', market: 'السوق', listCrops: 'اعرض محاصيلك', reviewListings: 'مراجعة القوائم', reviewQuotes: 'مراجعة عروض الأسعار', buyRequests: 'طلبات الشراء' },
+  nav: { account: 'حسابي', admin: 'الإدارة', market: 'السوق', listCrops: 'اعرض محاصيلك', reviewListings: 'مراجعة القوائم', reviewQuotes: 'مراجعة عروض الأسعار', buyRequests: 'طلبات الشراء', reviewBuyRequests: 'مراجعة طلبات الشراء' },
   acc: {
     title: 'حسابي', signinPrompt: 'سجّل الدخول بـ Pi لإنشاء حسابك في MONEEB أو إدارته.', signinBtn: 'تسجيل الدخول عبر Pi',
     loading: 'جارٍ تحميل حسابك…', chooseRole: 'أنا…',
@@ -438,7 +438,7 @@ const ar: MT = {
     publishTitle: 'نشر طلب شراء (إدارة)', publishProduct: 'المنتج', publishQuantity: 'الكمية', publishUnit: 'الوحدة',
     publishCountry: 'الدولة', publishDuration: 'مدة التسليم', publishSpecs: 'المواصفات (اختياري)',
     publishDestination: 'الوجهة (اختياري)', publishBuyer: 'اسم المشتري (داخلي)', publishContact: 'طريقة التواصل (داخلية)',
-    publishBtn: 'نشر', publishSuccess: 'تم نشر طلب الشراء.', publishErr: 'فشل النشر.',
+    publishBtn: 'نشر', publishSuccess: 'تم نشر طلب الشراء.', publishErr: 'فشل النشر.', publishTargetPrice: 'السعر المستهدف (دولار/طن، اختياري)',
   },
 };
 

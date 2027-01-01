@@ -43,7 +43,9 @@ export async function POST(req: Request) {
   const destination = str(b.destination, 200) || null;
   const buyerLabel = str(b.buyerLabel, 120) || null;
   const buyerContact = str(b.buyerContact, 120) || null;
-
+const tpRaw = b.targetPriceUsdPerTon ?? b.target_price_usd_per_ton;
+const targetPrice = tpRaw != null && tpRaw !== '' ? Number(tpRaw) : null;
+if (targetPrice != null && (!Number.isFinite(targetPrice) || targetPrice <= 0 || targetPrice >= 100000)) return bad('invalid_target_price', 400);
   if (!product || !country || !deliveryDuration) return bad('missing_fields', 400);
   if (!cropIds.includes(product)) return bad('invalid_product', 400);
   if (!Number.isFinite(quantity) || quantity <= 0) return bad('invalid_quantity', 400);
@@ -52,7 +54,7 @@ export async function POST(req: Request) {
   const now = new Date().toISOString();
   const { data, error } = await d.from('buy_requests').insert({
     buyer_uid: null, source: 'admin', buyer_label: buyerLabel, buyer_contact: buyerContact,
-    product, quantity, unit, country, delivery_duration: deliveryDuration, specs, destination,
+    product, quantity, unit, country, delivery_duration: deliveryDuration, specs, destination, target_price_usd_per_ton: targetPrice,
     status: 'approved', reviewed_by: admin.username, reviewed_at: now,
   }).select('id, product, quantity, unit, country, delivery_duration, specs, destination, status, created_at');
 

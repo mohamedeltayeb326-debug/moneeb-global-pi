@@ -90,9 +90,9 @@ export default function BuyRequestsPage() {
               <option value="ton">{tr.unitTon}</option>
               <option value="kg">{tr.unitKg}</option>
             </select>
-            <div>
+            <div style={{ width: '100%' }}>
               <label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>{tr.targetPriceLabel}</label>
-              <input required type="number" step="0.01" placeholder="1700" value={form.targetPriceUsdPerTon} onChange={(e) => change('targetPriceUsdPerTon', e.target.value)} />
+              <input required type="number" step="0.01" placeholder="1700" style={{ width: '100%' }} value={form.targetPriceUsdPerTon} onChange={(e) => change('targetPriceUsdPerTon', e.target.value)} />
               {Number(form.targetPriceUsdPerTon) > 0 && (
                 <div className="muted small">{tr.targetPriceHint.replace('{pi}', piEquivalent(Number(form.targetPriceUsdPerTon)))}</div>
               )}
@@ -107,6 +107,8 @@ export default function BuyRequestsPage() {
         </>
       ) : account ? (
         <p className="muted small">{tr.postAsBuyerOnly}</p>
+      ) : user ? (
+        <p className="muted small">{tr.completeBuyerProfile} <Link href="/account">{tr.goToAccount}</Link></p>
       ) : (
         <p className="muted small">{tr.signInToPost}</p>
       )}

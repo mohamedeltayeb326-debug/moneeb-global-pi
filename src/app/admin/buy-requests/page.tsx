@@ -29,8 +29,8 @@ export default function AdminBuyRequestsPage() {
   const [reasons, setReasons] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState('');
   const [working, setWorking] = useState<string | null>(null);
-  const [publish, setPublish] = useState<{ product: string; quantity: string; unit: string; country: string; deliveryDuration: string; specs: string; destination: string; buyerLabel: string; buyerContact: string }>({
-    product: '', quantity: '', unit: 'ton', country: '', deliveryDuration: '', specs: '', destination: '', buyerLabel: '', buyerContact: '',
+  const [publish, setPublish] = useState<{ product: string; quantity: string; unit: string; country: string; deliveryDuration: string; specs: string; destination: string; buyerLabel: string; buyerContact: string; targetPriceUsdPerTon: string }>({
+    product: '', quantity: '', unit: 'ton', country: '', deliveryDuration: '', specs: '', destination: '', buyerLabel: '', buyerContact: '', targetPriceUsdPerTon: '',
   });
 
   const load = useCallback(async () => {
@@ -83,11 +83,12 @@ export default function AdminBuyRequestsPage() {
           destination: publish.destination.trim() || null,
           buyerLabel: publish.buyerLabel.trim() || null,
           buyerContact: publish.buyerContact.trim() || null,
+          targetPriceUsdPerTon: publish.targetPriceUsdPerTon || undefined,
         }),
       });
       if (!r.ok) { setMsg(m.publishErr); setWorking(null); return; }
       setMsg(m.publishSuccess);
-      setPublish({ product: '', quantity: '', unit: 'ton', country: '', deliveryDuration: '', specs: '', destination: '', buyerLabel: '', buyerContact: '' });
+      setPublish({ product: '', quantity: '', unit: 'ton', country: '', deliveryDuration: '', specs: '', destination: '', buyerLabel: '', buyerContact: '', targetPriceUsdPerTon: '' });
       await load();
     } catch { setMsg(m.publishErr); } finally { setWorking(null); }
   };
@@ -118,6 +119,7 @@ export default function AdminBuyRequestsPage() {
           <div><label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>{m.publishDestination}</label><input className="mini-input" value={publish.destination} onChange={(e) => setPublish((p) => ({ ...p, destination: e.target.value }))} /></div>
           <div><label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>{m.publishBuyer}</label><input className="mini-input" value={publish.buyerLabel} onChange={(e) => setPublish((p) => ({ ...p, buyerLabel: e.target.value }))} /></div>
           <div><label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>{m.publishContact}</label><input className="mini-input" value={publish.buyerContact} onChange={(e) => setPublish((p) => ({ ...p, buyerContact: e.target.value }))} /></div>
+<div><label style={{ display: 'block', fontSize: 12, marginBottom: 4 }}>{m.publishTargetPrice}</label><input className="mini-input" type="number" step="0.01" value={publish.targetPriceUsdPerTon} onChange={(e) => setPublish((p) => ({ ...p, targetPriceUsdPerTon: e.target.value }))} /></div>
         </div>
         <div style={{ marginTop: 8 }}>
           <button className="btn btn-primary" disabled={working === 'publish'} onClick={handlePublish}>{working === 'publish' ? m.loading : m.publishBtn}</button>
@@ -147,7 +149,7 @@ export default function AdminBuyRequestsPage() {
                       {r.status !== 'rejected' && (
                         <>
                           <input className="mini-input" placeholder={m.reasonPh} value={reasons[r.id] ?? ''} onChange={(e) => setReasons((s) => ({ ...s, [r.id]: e.target.value }))} />
-                          <button className="btn btn-gold btn-sm" disabled={working !== null} onClick={() => { const rs = (reasons[r.id] ?? '').trim(); if (rs.length < 3) { setMsg(m.reasonNeeded); return; } void act(r.id, 'reject'); }}>{m.reject}</button>
+                          <button className="btn btn-gold btn-sm" disabled={working !== null || (reasons[r.id] ?? '').trim().length < 3} onClick={() => void act(r.id, 'reject')}>{m.reject}</button>
                         </>
                       )}
                     </div>
