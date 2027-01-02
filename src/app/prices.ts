@@ -1,29 +1,20 @@
 export type PriceItem = {
-  name: { ar: string; en: string };
+  name: Record<'ar' | 'en' | 'tr' | 'zh' | 'fr', string>;
   price: number;
   currency: string; // e.g. 'SDG', 'USD'
-  unit: { ar: string; en: string };
-  market: string;
+  unit: Record<'ar' | 'en' | 'tr' | 'zh' | 'fr', string>;
+  market: Record<'ar' | 'en' | 'tr' | 'zh' | 'fr', string>;
   prevPrice: number;
   updatedAt: string; // YYYY-MM-DD
 };
 
 export const prices: PriceItem[] = [
-  // {
-  //   name: { ar: 'سمسم أبيض', en: 'White Sesame' },
-  //   price: 765000,
-  //   currency: 'SDG',
-  //   unit: { ar: 'جوال 45 كجم', en: '45 kg sack' },
-  //   market: 'القضارف',
-  //   prevPrice: 630000,
-  //   updatedAt: '2026-12-27',
-  // },
   {
-    name: { ar: 'سمسم أبيض درجة أولى', en: 'White Sesame Grade A' },
+    name: { ar: 'سمسم أبيض درجة أولى', en: 'White Sesame Grade A', tr: 'Beyaz Susam 1. Sınıf', zh: '白芝麻 一级', fr: 'Sésame blanc Grade A' },
     price: 1770,
     currency: 'USD',
-    unit: { ar: 'طن', en: 'ton' },
-    market: 'FOB بورتسودان',
+    unit: { ar: 'طن', en: 'ton', tr: 'ton', zh: '吨', fr: 'tonne' },
+    market: { ar: 'FOB بورتسودان', en: 'FOB Port Sudan', tr: 'FOB Port Sudan', zh: 'FOB 苏丹港', fr: 'FOB Port-Soudan' },
     prevPrice: 1770,
     updatedAt: '2026-12-29',
   },

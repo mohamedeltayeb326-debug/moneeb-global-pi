@@ -2,8 +2,9 @@
 import { useState } from 'react';
 import { useLang } from './LangProvider';
 import { prices, changePercent, type PriceItem } from './prices';
+import type { Lang } from './translations';
 
-const ticker: Record<string, { label: string; updated: string }> = {
+const ticker: Record<Lang, { label: string; updated: string }> = {
   ar: { label: 'أسعار استرشادية / Indicative prices', updated: 'آخر تحديث' },
   en: { label: 'Indicative prices', updated: 'Last updated' },
   tr: { label: 'Gösterge niteliğinde fiyatlar', updated: 'Son güncelleme' },
@@ -13,7 +14,7 @@ const ticker: Record<string, { label: string; updated: string }> = {
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 
-function Item({ item, lang }: { item: PriceItem; lang: 'ar' | 'en' }) {
+function Item({ item, lang }: { item: PriceItem; lang: Lang }) {
   const pct = changePercent(item.price, item.prevPrice);
   const up = pct !== null && pct > 0;
   const down = pct !== null && pct < 0;
@@ -27,7 +28,7 @@ function Item({ item, lang }: { item: PriceItem; lang: 'ar' | 'en' }) {
         {fmt(item.price)} {item.currency}
       </span>
       <span className="ticker-unit">{item.unit[lang]}</span>
-      <span className="ticker-market">• {item.market}</span>
+      <span className="ticker-market">• {item.market[lang]}</span>
       <span className={`ticker-change ${up ? 'up' : down ? 'down' : 'flat'}`}>
         {arrow}
         {pctText}
@@ -40,7 +41,6 @@ export default function Ticker() {
   const { lang } = useLang();
   const t = ticker[lang];
   const isAr = lang === 'ar';
-  const langKey = isAr ? 'ar' : 'en';
   const [paused, setPaused] = useState(false);
   const latest = prices.reduce((max, p) => (p.updatedAt > max ? p.updatedAt : max), prices[0].updatedAt);
 
@@ -61,7 +61,7 @@ export default function Ticker() {
           {[0, 1].map((copy) => (
             <div className="ticker-group" key={copy}>
               {prices.map((item) => (
-                <Item key={`${copy}-${item.updatedAt}-${item.price}`} item={item} lang={langKey} />
+                <Item key={`${copy}-${item.updatedAt}-${item.price}`} item={item} lang={lang} />
               ))}
             </div>
           ))}
