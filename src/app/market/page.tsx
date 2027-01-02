@@ -96,7 +96,7 @@ export default function MarketPage() {
                   : <p className="small" style={{ margin: 0 }}><b>{m.moisture}:</b> {l.moisturePurity}</p>;
               })() }
               <div className="card-foot">
-                <span className="price">{l.indicativePricePi != null ? <>{formatPi(l.indicativePricePi)} <small>{m.per} {unitLabel(l.unit)} · {m.indicative}</small></> : <small>{m.noPrice}</small>}</span>
+                <span className="price">{l.indicativePricePi != null ? <>{formatPi(l.indicativePricePi)} <small style={{ whiteSpace: 'nowrap' }}>{m.per} {unitLabel(l.unit)} · {m.indicative}</small></> : <small>{m.noPrice}</small>}</span>
                 <button type="button" className="btn btn-sm btn-primary" onClick={() => window.location.href = `/order?product=${l.crop}`}>
                   {l.indicativePricePi != null ? m.request : m.requestQuote}
                 </button>

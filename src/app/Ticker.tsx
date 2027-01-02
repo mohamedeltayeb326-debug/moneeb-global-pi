@@ -67,9 +67,6 @@ export default function Ticker() {
           ))}
         </div>
       </div>
-      <span className="ticker-date">
-        {t.updated}: {latest}
-      </span>
     </div>
   );
 }

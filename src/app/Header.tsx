@@ -50,7 +50,10 @@ export default function Header() {
           {user ? (
             <span className="pi-chip" title={tr.signedAs}>π @{user.username}</span>
           ) : (
-            <button className="btn btn-pi btn-sm" onClick={onSignIn} disabled={!isPiBrowser || !ready || busy} title={isPiBrowser ? '' : tr.openPi}>π {tr.signIn}</button>
+            <>
+              <button className="btn btn-pi btn-sm" onClick={onSignIn} disabled={!isPiBrowser || !ready || busy} title={isPiBrowser ? '' : tr.openPi}>π {tr.signIn}</button>
+              {!isPiBrowser && <span className="pi-locked" style={{ marginInlineStart: 6, fontSize: 12, opacity: 0.85 }}>{tr.signInLocked}</span>}
+            </>
           )}
           <select className="lang-select" aria-label="Language" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>
             {langs.map((l) => (<option key={l.id} value={l.id}>{l.label}</option>))}

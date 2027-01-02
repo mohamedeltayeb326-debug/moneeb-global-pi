@@ -63,10 +63,10 @@ export default function BuyRequestsPage() {
           targetPriceUsdPerTon: form.targetPriceUsdPerTon || undefined,
         }),
       });
-      if (!r.ok) { setMsg(tr.orderErr || 'فشل الإرسال'); return; }
+      if (!r.ok) { setMsg(tr.orderErr); return; }
       setForm({ ...initialForm });
       void load();
-    } catch { setMsg(tr.orderErr || 'فشل الإرسال'); } finally { setWorking(false); }
+    } catch { setMsg(tr.orderErr); } finally { setWorking(false); }
   };
 
   const piEquivalent = (usd: number) => (usd / PI_USD_REFERENCE).toFixed(2);
@@ -105,8 +105,7 @@ export default function BuyRequestsPage() {
 
   return (
     <div className="container section">
-      <h2>{tr.buyRequests}</h2>
-      <p className="muted small">{tr.buyRequestsHint}</p>
+      <div className="page-head"><h1>{tr.buyRequests}</h1><p className="muted">{tr.buyRequestsHint}</p></div>
 
       {isBuyer ? (
         <>

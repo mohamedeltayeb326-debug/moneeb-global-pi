@@ -28,13 +28,20 @@ export async function GET(req: Request) {
     .map((r) => ({ r, s: byUid.get(String(r.supplier_uid)) }))
     .filter(({ s }) => s && s.identity_verified_at && !s.suspended)
     .filter(({ r }) => !region || (r.region as string).toLowerCase().includes(region))
-    .map(({ r, s }) => ({
-      ...listingToClient(r),
-      supplier: {
-        country: s!.country,
-        identityVerified: true, qualityVerified: Boolean(s!.quality_verified_at), qualityRef: s!.quality_verified_at ? s!.quality_ref ?? null : null,
-      },
-    }));
+    .map(({ r, s }) => {
+      const qv = Boolean(s!.quality_verified_at);
+      const base = listingToClient(r);
+      const { rejectReason, status, createdAt, ...publicBase } = base;
+      return {
+        ...publicBase,
+        qualitySpecs: qv ? base.qualitySpecs : null,
+        moisturePurity: qv ? base.moisturePurity : null,
+        supplier: {
+          country: s!.country,
+          identityVerified: true, qualityVerified: qv, qualityRef: qv ? s!.quality_ref ?? null : null,
+        },
+      };
+    });
 
   return Response.json({ listings }, { headers: { 'Cache-Control': 'public, s-maxage=30, stale-while-revalidate=120' } });
 }

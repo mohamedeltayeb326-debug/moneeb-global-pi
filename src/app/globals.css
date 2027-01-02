@@ -150,4 +150,4 @@ a{color:inherit}img{max-width:100%}h1,h2,h3{line-height:1.25;margin:0 0 .5em}p{m
   100%{transform:translateX(-50%)}
 }
 [data-dir="rtl"] .ticker-track{animation-direction:reverse}
-@media(max-width:640px){.ticker{padding:6px 10px;font-size:12px}.ticker-group{gap:18px;padding-inline-end:18px}}
+@media(max-width:640px){.ticker{padding:6px 10px;font-size:12px;flex-wrap:wrap;row-gap:4px}.ticker-label{order:1}.ticker-date{order:2;margin-inline-start:auto}.ticker-viewport{order:3;flex:1 1 100%}.ticker-group{gap:18px;padding-inline-end:18px}}

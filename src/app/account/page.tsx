@@ -74,7 +74,7 @@ export default function AccountPage() {
         <button className="btn btn-pi" onClick={() => void signIn()} disabled={typeof navigator === 'undefined' || !/PiBrowser/i.test(navigator.userAgent || '')}>π {a.signinBtn}</button>
         {typeof navigator !== 'undefined' && !/PiBrowser/i.test(navigator.userAgent || '') && (
           <button className="btn btn-outline btn-sm" onClick={() => navigator.clipboard && navigator.clipboard.writeText(window.location.href)}>
-            {lang === 'ar' ? 'انسخ الرابط' : 'Copy link'}
+            {t[lang].copyLink}
           </button>
         )}
       </div>

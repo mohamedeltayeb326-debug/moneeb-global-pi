@@ -26,7 +26,7 @@ export async function POST(req: Request) {
   if (!name || !country || !city || !product || !quantity) {
     return Response.json({ error: 'missing_fields' }, { status: 400 });
   }
-  if (!['equipment', 'fertilizers', 'lands'].includes(section)) {
+  if (!['crops', 'equipment', 'fertilizers', 'lands'].includes(section)) {
     return Response.json({ error: 'invalid_section' }, { status: 400 });
   }
   // phone: at least 9 digits

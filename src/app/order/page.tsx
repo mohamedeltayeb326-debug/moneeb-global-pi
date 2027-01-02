@@ -148,7 +148,7 @@ function OrderForm() {
 
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isCropSection) void submitOrder(); else requestQuote();
+    if (isCropSection && priced) void submitOrder(); else requestQuote();
   };
 
   if (receipt) {
@@ -233,7 +233,7 @@ function OrderForm() {
 
         {msg && <div className={`alert ${msg.kind === 'warn' ? 'alert-warn' : msg.kind === 'ok' ? 'alert-ok' : 'alert-err'}`}>{msg.text}</div>}
 
-        {isCropSection ? (
+        {isCropSection && priced ? (
           <>
             {!isPiBrowser && (
               <p className="muted small center">
@@ -248,7 +248,7 @@ function OrderForm() {
 {!paymentsEnabled && <p className="small muted" style={{ margin: 0 }}>{tr.paymentsDisabledNote}</p>}
             {!isPiBrowser && (
               <button type="button" className="btn btn-outline btn-block btn-sm" onClick={() => navigator.clipboard && navigator.clipboard.writeText(window.location.href)}>
-                {lang === 'ar' ? 'انسخ الرابط' : 'Copy link'}
+                {tr.copyLink}
               </button>
             )}
             <p className="small muted" style={{ margin: 0 }}>{user ? `π @${user.username}` : tr.depNeedPi}</p>

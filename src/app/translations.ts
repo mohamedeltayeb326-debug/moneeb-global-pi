@@ -12,6 +12,7 @@ const en = {
   // navigation
   home: "Home", equipment: "Equipment", fertilizers: "Fertilizers", lands: "Agricultural Lands",
   order: "Order Now", trackShip: "Track Shipment", privacy: "Privacy Policy", terms: "Terms of Use", ton: "per ton",
+  copyLink: "Copy link",
   // home
   heroBadge: "Built for the Pi Network ecosystem",
   heroTitle: "Authentic Sudanese Crops, Delivered to the World",
@@ -30,6 +31,7 @@ const en = {
   white: "White Sesame", red: "Red Sesame", gum: "Gum Arabic", peanuts: "Peanuts", hibiscus: "Hibiscus", baobab: "Baobab",
   adasia: "Lentils / Cowpeas", senna: "Senna", driedLemon: "Dried Lemon",
   signIn: "Sign in with Pi", openPi: "Open this page in Pi Browser to sign in", signedAs: "Signed in as",
+  signInLocked: "Sign in only in Pi Browser",
   footTag: "Sudanese agricultural exports, equipment and land — powered by Pi.",
   footDisc: "Independent app built for the Pi Network ecosystem; not an official Pi Core Team product.",
   footRights: "© {y} MONEEB GLOBAL – Sudan Agro. All rights reserved.",
@@ -124,6 +126,7 @@ export type Dict = { [K in keyof typeof en]: string };
 const ar: Dict = {
   home: "الرئيسية", equipment: "المعدات", fertilizers: "الأسمدة", lands: "الأراضي الزراعية",
   order: "اطلب الآن", trackShip: "تتبّع الشحنة", privacy: "سياسة الخصوصية", terms: "شروط الاستخدام", ton: "للطن",
+  copyLink: "انسخ الرابط",
   heroBadge: "مصمَّم لمنظومة شبكة Pi",
   heroTitle: "محاصيل سودانية أصلية تصل إلى العالم",
   heroSub: "سمسم وصمغ عربي وفول سوداني وكركديه وغيرها بجودة التصدير، من المزرعة إلى بورتسودان ثم إلى باب بيتك. اطلب وادفع وتتبّع عبر Pi.",
@@ -141,6 +144,7 @@ const ar: Dict = {
   white: "سمسم أبيض", red: "سمسم أحمر", gum: "صمغ عربي", peanuts: "فول سوداني", hibiscus: "كركديه", baobab: "باوباب",
   adasia: "عدسية / لوبيا", senna: "سنا مكي", driedLemon: "ليمون مجفف",
   signIn: "تسجيل الدخول عبر Pi", openPi: "افتح الصفحة في متصفح Pi لتسجيل الدخول", signedAs: "مسجَّل باسم",
+  signInLocked: "التسجيل في متصفح Pi فقط",
   footTag: "صادرات زراعية سودانية ومعدات وأراضٍ — بدعم من Pi.",
   footDisc: "تطبيق مستقل مصمَّم لمنظومة شبكة Pi، وليس منتجاً رسمياً من فريق Pi الأساسي.",
   footRights: "© {y} MONEEB GLOBAL – Sudan Agro. جميع الحقوق محفوظة.",
@@ -231,6 +235,7 @@ const ar: Dict = {
 const tr: Dict = {
   home: "Anasayfa", equipment: "Ekipman", fertilizers: "Gübreler", lands: "Tarım Arazileri",
   order: "Şimdi Sipariş Ver", trackShip: "Sevkiyatı Takip Et", privacy: "Gizlilik Politikası", terms: "Kullanım Şartları", ton: "ton başına",
+  copyLink: "Bağlantıyı kopyala",
   heroBadge: "Pi Network ekosistemi için geliştirildi",
   heroTitle: "Orijinal Sudan Ürünleri, Dünyaya Ulaşıyor",
   heroSub: "İhracat kalitesinde susam, arap zamkı, yer fıstığı, hibiskus ve daha fazlası — çiftlikten Port Sudan üzerinden kapınıza. Pi ile sipariş verin, ödeyin ve takip edin.",
@@ -248,6 +253,7 @@ const tr: Dict = {
   white: "Beyaz Susam", red: "Kırmızı Susam", gum: "Arap Zamkı", peanuts: "Yer Fıstığı", hibiscus: "Hibiskus", baobab: "Baobab",
   adasia: "Mercimek / Börülce", senna: "Sinameki", driedLemon: "Kurutulmuş Limon",
   signIn: "Pi ile giriş yap", openPi: "Giriş yapmak için sayfayı Pi Browser'da açın", signedAs: "Giriş yapan",
+  signInLocked: "Pi Browser'da giriş yap",
   footTag: "Sudan tarım ihracatı, ekipman ve arazi — Pi ile güçlendirildi.",
   footDisc: "Pi Network ekosistemi için geliştirilmiş bağımsız bir uygulamadır; Pi Core Team'in resmi ürünü değildir.",
   footRights: "© {y} MONEEB GLOBAL – Sudan Agro. Tüm hakları saklıdır.",
@@ -338,6 +344,7 @@ const tr: Dict = {
 const zh: Dict = {
   home: "首页", equipment: "设备", fertilizers: "化肥", lands: "农业用地",
   order: "立即订购", trackShip: "追踪货物", privacy: "隐私政策", terms: "使用条款", ton: "每吨",
+  copyLink: "复制链接",
   heroBadge: "为 Pi Network 生态打造",
   heroTitle: "正宗苏丹农产品,销往全球",
   heroSub: "出口品质的芝麻、阿拉伯胶、花生、玫瑰茄等——从农场经苏丹港直达您手中。使用 Pi 下单、支付和追踪。",
@@ -355,6 +362,7 @@ const zh: Dict = {
   white: "白芝麻", red: "红芝麻", gum: "阿拉伯胶", peanuts: "花生", hibiscus: "玫瑰茄", baobab: "猴面包树",
   adasia: "小扁豆 / 豇豆", senna: "番泻叶", driedLemon: "柠檬干",
   signIn: "使用 Pi 登录", openPi: "请在 Pi Browser 中打开本页面以登录", signedAs: "当前账户",
+  signInLocked: "仅限 Pi Browser 登录",
   footTag: "苏丹农产品出口、设备与土地服务——由 Pi 驱动。",
   footDisc: "本应用是为 Pi Network 生态开发的独立应用,并非 Pi Core Team 官方产品。",
   footRights: "© {y} MONEEB GLOBAL – Sudan Agro。保留所有权利。",
@@ -444,6 +452,7 @@ const zh: Dict = {
 const fr: Dict = {
   home: "Accueil", equipment: "Équipement", fertilizers: "Engrais", lands: "Terres agricoles",
   order: "Commander", trackShip: "Suivre l'expédition", privacy: "Politique de confidentialité", terms: "Conditions d'utilisation", ton: "par tonne",
+  copyLink: "Copier le lien",
   heroBadge: "Conçu pour l'écosystème Pi Network",
   heroTitle: "Des produits soudanais authentiques, livrés dans le monde entier",
   heroSub: "Sésame, gomme arabique, arachides, hibiscus et plus encore, en qualité export — de la ferme à Port-Soudan jusqu'à chez vous. Commandez, payez et suivez avec Pi.",
@@ -461,6 +470,7 @@ const fr: Dict = {
   white: "Sésame blanc", red: "Sésame rouge", gum: "Gomme arabique", peanuts: "Arachide", hibiscus: "Hibiscus", baobab: "Baobab",
   adasia: "Lentilles / Niébé", senna: "Séné", driedLemon: "Citron séché",
   signIn: "Se connecter avec Pi", openPi: "Ouvrez cette page dans Pi Browser pour vous connecter", signedAs: "Connecté en tant que",
+  signInLocked: "Connexion réservée à Pi Browser",
   footTag: "Exportations agricoles soudanaises, équipements et terres — propulsé par Pi.",
   footDisc: "Application indépendante conçue pour l'écosystème Pi Network ; ce n'est pas un produit officiel de la Pi Core Team.",
   footRights: "© {y} MONEEB GLOBAL – Sudan Agro. Tous droits réservés.",
